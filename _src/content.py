@@ -276,6 +276,38 @@ UI = {
 
 GAMES = [
     {
+        "slug": "reboot-inc",
+        "package": "com.kysystemstudio.rebootinc",
+        "kind": "game",
+        "new": True,
+        "icon": "https://play-lh.googleusercontent.com/z7rzkuF9uI_MViVcemgNCPbFCh4WyKZyilln91s15xXOPnRTW6h0GN_ERcFhPZ-VUvo08CE0AEOAZGx100WFc-s",
+        "shots_key": "rebootinc",
+        "youtube": None,
+        "en": {
+            "name": "Reboot Inc.: Tech Tycoon",
+            "short": "Retire, rewind to 1975, and build your tech empire all over again.",
+            "body": [
+                "You built a tech empire. Then you retired. Then you woke up in 1975. Reboot Inc. is a pixel-art tycoon game where every retirement is a fresh start: begin in a tiny garage with a soldering iron and a dream, and grow it into a campus that shapes the future.",
+                "Invent 50 years of gadgets, from radios and calculators to game consoles, flip phones, smartphones and drones, by mixing a product category with a concept and finding the combos the market loves. Hire and train your staff, research and patent new technology, build factories, and race nine fictional rival companies to the top of the yearly world ranking.",
+                "When you're ready, or when the money runs out, retire and rewind to 1975. You keep your memories of hit combos and trends, spend regression points on permanent upgrades and bring a trusted coworker along, so every run starts a little wiser.",
+            ],
+            "features": ["50 years of gadgets, from radios to drones", "Hire, train and promote your staff",
+                         "Research, patents and royalties", "Your own factories and production lines",
+                         "Retire, rewind to 1975 and keep permanent upgrades", "Plays offline, optional rewarded ads only"],
+        },
+        "ko": {
+            "name": "Reboot Inc.: Tech Tycoon",
+            "short": "은퇴했더니 1975년으로 회귀! 작은 차고에서 다시 테크 제국을 세워 보세요.",
+            "body": [
+                "테크 제국을 세웠다. 은퇴했다. 눈을 떠 보니 1975년이었다. Reboot Inc.는 은퇴할 때마다 처음부터 다시 시작하는 픽셀아트 타이쿤 게임입니다. 인두 하나와 꿈 하나뿐인 작은 차고에서 시작해 미래를 바꾸는 캠퍼스까지 회사를 키워 보세요.",
+                "라디오와 계산기부터 게임기, 폴더폰, 스마트폰, 드론까지 50년 동안의 전자제품을 발명합니다. 분야를 고르고 콘셉트를 섞어 시장이 사랑하는 조합을 찾아내세요. 직원을 뽑아 키우고, 기술을 연구해 특허를 내고, 공장을 지어 9개의 가상 경쟁사와 매년 세계 순위를 다툽니다.",
+                "준비가 되면(또는 돈이 바닥나면) 은퇴하고 1975년으로 돌아갑니다. 대박 조합과 유행의 기억을 간직하고, 회귀 포인트로 영구 강화를 사고, 믿을 만한 동료를 데려가 매번 조금 더 현명하게 시작하세요.",
+            ],
+            "features": ["라디오부터 드론까지 50년의 전자제품", "직원 채용, 교육, 승진", "기술 연구, 특허, 로열티",
+                         "직접 짓는 공장과 생산 라인", "1975년으로 회귀하며 쌓이는 영구 강화", "오프라인 플레이, 광고는 선택형 보상 광고만"],
+        },
+    },
+    {
         "slug": "pass-or-splash",
         "package": "com.kysystemstudio.wallgame",
         "kind": "game",
@@ -560,6 +592,14 @@ WEB_GAMES = [
 
 # Newest first. Set "draft": True to keep an entry off the site until it's true.
 NEWS = [
+    {
+        "date": "2026-11-30",
+        "game": "reboot-inc",
+        "en": {"title": "Reboot Inc.: Tech Tycoon is out on Google Play",
+               "body": "Our new pixel-art tycoon game is here. You built a tech empire, retired and woke up in 1975: start again in a tiny garage, invent 50 years of gadgets and rewind a little wiser every time."},
+        "ko": {"title": "Reboot Inc.: Tech Tycoon 출시",
+               "body": "새 픽셀아트 타이쿤 게임이 나왔습니다. 테크 제국을 세우고 은퇴했더니 1975년으로 회귀! 작은 차고에서 다시 시작해 50년 동안의 전자제품을 발명하고, 회귀할 때마다 조금 더 현명하게 회사를 키워 보세요."},
+    },
     {
         "date": "2027-02-05",
         "game": None,
@@ -1788,7 +1828,7 @@ ABOUT = {
             "ggook's studio (KY System Studio) is a small independent studio in Seoul, Korea. We make simple, friendly mobile games and learning apps: the kind you can pick up in a minute, understand without a tutorial and come back to every day.",
         ]),
         ("What we make", [
-            "Quick games you can play with one finger: Hilltop Roll and Updraft are arcade games about rolling and flying as far as you can, Pass or Splash is a puzzle game where you solve the question on a wall before it hits you, and Bust Below is an idle game where your cops keep working while you're away.",
+            "Quick games you can play with one finger: Hilltop Roll and Updraft are arcade games about rolling and flying as far as you can, Pass or Splash is a puzzle game where you solve the question on a wall before it hits you, Bust Below is an idle game where your cops keep working while you're away, and Reboot Inc. is a pixel-art tycoon game where you build a tech company from a 1975 garage and start over every time you retire.",
             "Learning apps for people who want to study a little every day: Korean Word Quiz and Learn Korean – Hangul for learners of Korean, and World History Quiz for anyone who likes history.",
             "Browser games you can play right here without installing anything, including Flag Quiz and Capital Quiz, and 계산만물상, a set of free calculators in Korean for take-home pay, severance, loans, units and dates.",
         ]),
@@ -1798,7 +1838,7 @@ ABOUT = {
             "If you find a mistake in any of our questions, please email us and we'll correct it.",
         ]),
         ("Our story so far", [
-            "We released our first app on Google Play in April 2025. In autumn 2026 we released Hilltop Roll, Bust Below and Pass or Splash, rebuilt Learn Korean – Hangul from the ground up, gave Korean Word Quiz and World History Quiz a new look, opened this website and added our first browser-only games. You can follow every update on our News page.",
+            "We released our first app on Google Play in April 2025. In autumn 2026 we released Hilltop Roll, Bust Below, Pass or Splash and Reboot Inc., rebuilt Learn Korean – Hangul from the ground up, gave Korean Word Quiz and World History Quiz a new look, opened this website and added our first browser-only games. You can follow every update on our News page.",
         ]),
         ("How we keep our games free", [
             "Our games are free to play and supported by ads. We keep things light: no accounts, no sign-ups, and your progress stays on your device. Our Privacy Policy explains exactly what data our apps and this website use.",
@@ -1812,7 +1852,7 @@ ABOUT = {
             "ggook's studio(KY System Studio)는 서울에 있는 작은 독립 스튜디오입니다. 잠깐이면 시작할 수 있고, 설명 없이도 이해되고, 매일 다시 찾게 되는 간단하고 친근한 모바일 게임과 학습 앱을 만듭니다.",
         ]),
         ("만드는 것", [
-            "손가락 하나로 즐기는 짧은 게임: 언덕을 굴러 내려가는 Hilltop Roll과 종이비행기를 멀리 날리는 Updraft 같은 아케이드 게임, 다가오는 벽의 문제를 풀어 정답 구멍으로 빠져나가는 퍼즐 게임 Pass or Splash, 게임을 꺼 두어도 경찰들이 알아서 일하는 방치형 게임 Bust Below가 있습니다.",
+            "손가락 하나로 즐기는 짧은 게임: 언덕을 굴러 내려가는 Hilltop Roll과 종이비행기를 멀리 날리는 Updraft 같은 아케이드 게임, 다가오는 벽의 문제를 풀어 정답 구멍으로 빠져나가는 퍼즐 게임 Pass or Splash, 게임을 꺼 두어도 경찰들이 알아서 일하는 방치형 게임 Bust Below, 1975년 차고에서 테크 회사를 키우고 은퇴할 때마다 다시 시작하는 픽셀아트 타이쿤 게임 Reboot Inc.가 있습니다.",
             "매일 조금씩 공부하고 싶은 분들을 위한 학습 앱: 한국어를 배우는 분들을 위한 Korean Word Quiz와 Learn Korean – Hangul, 역사를 좋아하는 분들을 위한 World History Quiz가 있습니다.",
             "설치 없이 이 사이트에서 바로 하는 국기 퀴즈, 수도 퀴즈 같은 브라우저 게임과, 연봉 실수령액, 퇴직금, 대출 이자, 단위 변환, 날짜를 계산하는 무료 계산기 모음 계산만물상도 운영합니다.",
         ]),
@@ -1822,7 +1862,7 @@ ABOUT = {
             "문제에서 틀린 내용을 발견하시면 이메일로 알려 주세요. 확인 후 바로잡겠습니다.",
         ]),
         ("지금까지의 이야기", [
-            "2025년 4월 Google Play에 첫 앱을 출시했습니다. 2026년 가을에는 Hilltop Roll, Bust Below, Pass or Splash를 출시하고, Learn Korean – Hangul을 처음부터 다시 만들었으며, Korean Word Quiz와 World History Quiz의 디자인을 새로 바꾸고, 이 홈페이지와 첫 브라우저 전용 게임을 열었습니다. 모든 업데이트는 소식 페이지에서 볼 수 있습니다.",
+            "2025년 4월 Google Play에 첫 앱을 출시했습니다. 2026년 가을에는 Hilltop Roll, Bust Below, Pass or Splash, Reboot Inc.를 출시하고, Learn Korean – Hangul을 처음부터 다시 만들었으며, Korean Word Quiz와 World History Quiz의 디자인을 새로 바꾸고, 이 홈페이지와 첫 브라우저 전용 게임을 열었습니다. 모든 업데이트는 소식 페이지에서 볼 수 있습니다.",
         ]),
         ("무료로 운영하는 방법", [
             "모든 게임은 광고로 운영되는 무료 게임입니다. 계정이나 가입 없이 바로 즐길 수 있고, 기록은 기기에만 저장됩니다. 앱과 웹사이트가 어떤 정보를 사용하는지는 개인정보처리방침에 자세히 적어 두었습니다.",
@@ -1911,9 +1951,9 @@ TERMS = {
 FAQ = {
     "en": [
         ("Do I need an account?",
-         "No. None of our games need an account or sign-up. Your scores and progress are saved only on your device."),
+         "No. None of our games need an account or sign-up. Most of them save your scores and progress only on your device. Updraft: Paper Plane Launch and Reboot Inc.: Tech Tycoon also back up your progress to the cloud, and their sign-in (Google Play Games in Updraft, a username in Reboot Inc.) is optional."),
         ("How do I delete my data?",
-         "Our games don't collect personal information on our servers. Your progress is stored on your device, so uninstalling the app (or clearing its data in Android settings) deletes it. Ads are served by Google AdMob; you can reset or delete your advertising ID in your device's Google settings. If you have any other request, email us."),
+         "Most of our games keep your progress only on your device, so uninstalling the app (or clearing its data in Android settings) deletes it. Updraft and Reboot Inc. also keep a cloud backup: to delete it, email us as described under “Data Deletion Requests” in our Privacy Policy (for Reboot Inc., include the player ID shown in Menu → Account & Cloud). Ads are served by Google AdMob; you can reset or delete your advertising ID in your device's Google settings. If you have any other request, email us."),
         ("Why are there ads?",
          "Ads keep our games free. Some games also offer optional rewarded ads, for example to continue a run or get a hint, which you only watch if you choose to."),
         ("How do I change my ad consent (privacy settings)?",
@@ -1925,9 +1965,9 @@ FAQ = {
     ],
     "ko": [
         ("계정이 필요한가요?",
-         "아니요. 모든 게임은 계정이나 가입 없이 즐길 수 있습니다. 점수와 진행 상황은 기기에만 저장됩니다."),
+         "아니요. 모든 게임은 계정이나 가입 없이 즐길 수 있습니다. 대부분의 게임은 점수와 진행 상황을 기기에만 저장합니다. Updraft: Paper Plane Launch와 Reboot Inc.: Tech Tycoon은 진행 상황을 클라우드에도 백업하며, 로그인(Updraft는 Google Play 게임즈, Reboot Inc.는 사용자 이름)은 선택입니다."),
         ("내 데이터를 삭제하려면 어떻게 하나요?",
-         "저희 게임은 서버에 개인정보를 수집하지 않습니다. 진행 상황은 기기에 저장되므로 앱을 삭제하거나 Android 설정에서 앱 데이터를 지우면 함께 삭제됩니다. 광고는 Google AdMob이 제공하며, 기기의 Google 설정에서 광고 ID를 재설정하거나 삭제할 수 있습니다. 그 밖의 요청은 이메일로 보내 주세요."),
+         "대부분의 게임은 진행 상황을 기기에만 저장하므로 앱을 삭제하거나 Android 설정에서 앱 데이터를 지우면 함께 삭제됩니다. Updraft와 Reboot Inc.는 클라우드 백업도 있어서, 이를 지우려면 개인정보처리방침의 ‘데이터 삭제 요청’에 따라 이메일을 보내 주세요(Reboot Inc.는 메뉴 → 계정·클라우드에 표시되는 플레이어 ID를 적어 주세요). 광고는 Google AdMob이 제공하며, 기기의 Google 설정에서 광고 ID를 재설정하거나 삭제할 수 있습니다. 그 밖의 요청은 이메일로 보내 주세요."),
         ("왜 광고가 나오나요?",
          "광고 덕분에 게임을 무료로 제공할 수 있습니다. 일부 게임은 이어하기나 힌트처럼 원할 때만 보는 보상형 광고도 제공합니다."),
         ("광고 동의(개인정보 설정)를 바꾸려면?",
@@ -1942,6 +1982,60 @@ FAQ = {
 # Game page guides: "How to play" steps, tips and a per-game FAQ, merged into each game's page.
 # Only state what the game really does; when a game changes, update its guide here too.
 GUIDES = {
+    "reboot-inc": {
+        "en": {
+            "howto": [
+                "Start in 1975 in a tiny garage. Pick a product category, mix in a concept and develop your first gadget.",
+                "Hire engineers, designers, planners, QA testers, researchers and line workers, then train and promote them.",
+                "Research technologies before your rivals, file patents to earn royalties, and move from outsourcing to your own factories.",
+                "Every year ends with an expo and a world sales ranking. When you're ready, or the money runs out, retire and rewind to 1975.",
+            ],
+            "tips": [
+                "Pay attention to which category and concept combos sell. You keep your memories of hit combos and trends when you reboot.",
+                "Look after your best people. Rival companies try to poach them, and the pressure grows once you reach #1.",
+                "Spend regression points on permanent upgrades and bring a trusted coworker along, so each new run starts stronger.",
+                "Patents pay royalties, so it pays to research key technologies before the nine rival companies do.",
+            ],
+            "faq": [
+                ("Can I play offline?",
+                 "Yes. Reboot Inc. plays offline, and cloud save keeps your company safe across devices."),
+                ("Are there forced ads?",
+                 "No. Ads are optional: only rewarded ads you choose to watch, with no banners or pop-ups."),
+                ("What do I keep when I retire?",
+                 "You go back to 1975, but you keep your memories of hit combos and trends, regression points for permanent upgrades, a trusted coworker you bring along and your Hall of Fame."),
+                ("Are the companies in the game real?",
+                 "No. All the companies in the game are fictional parodies. Any resemblance to real companies is for laughs only."),
+                ("Which languages does it support?",
+                 "English and Korean."),
+            ],
+        },
+        "ko": {
+            "howto": [
+                "1975년, 작은 차고에서 시작합니다. 제품 분야를 고르고 콘셉트를 섞어 첫 전자제품을 개발하세요.",
+                "엔지니어, 디자이너, 기획자, QA 테스터, 연구원, 생산직을 뽑아 교육하고 승진시키세요.",
+                "경쟁사보다 먼저 기술을 연구하고 특허를 내 로열티를 받으세요. 처음엔 외주로 생산하다가 직접 공장을 지을 수 있습니다.",
+                "매년 말에는 박람회와 세계 판매 순위가 기다립니다. 준비가 되면(또는 돈이 바닥나면) 은퇴하고 1975년으로 돌아가세요.",
+            ],
+            "tips": [
+                "어떤 분야와 콘셉트 조합이 잘 팔리는지 눈여겨보세요. 회귀해도 대박 조합과 유행의 기억은 남습니다.",
+                "에이스 직원을 잘 챙기세요. 경쟁사가 스카우트를 시도하고, 1위에 오르면 견제가 더 심해집니다.",
+                "회귀 포인트로 영구 강화를 사고 믿을 만한 동료를 데려가면 다음 회차를 더 강하게 시작할 수 있습니다.",
+                "특허는 로열티로 돌아옵니다. 9개 경쟁사보다 먼저 핵심 기술을 연구해 두세요.",
+            ],
+            "faq": [
+                ("오프라인에서도 할 수 있나요?",
+                 "네. 오프라인으로 플레이할 수 있고, 클라우드 저장으로 기기를 바꿔도 회사가 그대로 유지됩니다."),
+                ("강제 광고가 있나요?",
+                 "아니요. 광고는 직접 눌러서 보는 보상형 광고만 있고, 배너나 팝업 광고는 없습니다."),
+                ("은퇴하면 무엇이 남나요?",
+                 "1975년으로 돌아가지만 대박 조합과 유행의 기억, 영구 강화에 쓰는 회귀 포인트, 함께 데려가는 동료, 명예의 전당은 남습니다."),
+                ("게임 속 회사는 실제 회사인가요?",
+                 "아니요. 게임에 나오는 모든 회사는 가상의 패러디입니다. 실제 회사와 닮은 점은 웃자고 넣은 것일 뿐입니다."),
+                ("어떤 언어를 지원하나요?",
+                 "영어와 한국어를 지원합니다."),
+            ],
+        },
+    },
     "pass-or-splash": {
         "en": {
             "howto": [
