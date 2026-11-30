@@ -1,75 +1,83 @@
 {
  "/": {
   "date": "2026-11-30",
-  "hash": "1d986d96519f69ca5a2c2a0f0481db2a57829d77"
+  "hash": "bdc60f512b103a34cbf366fd4159a2e091a48fb4"
  },
  "/about/": {
   "date": "2026-11-30",
-  "hash": "32c7b0014ebe98c17a3980f941dbcc135e037597"
+  "hash": "08af225f7dfb0492e10fd2f0a6c6f3be98ad5917"
  },
  "/games/bust-below/": {
   "date": "2026-11-30",
-  "hash": "ffe41363a01542b2228edf3f96ed23448b785062"
+  "hash": "819eccab4df7ab3db6d6ebffe45a19978c081c90"
  },
  "/games/hilltop-roll/": {
   "date": "2026-11-30",
-  "hash": "6fcc0d36b731153bd87a7bbdae644acd04631fd7"
+  "hash": "70883bf196aff372d8f01d01d0375f5b08add4bc"
  },
  "/games/korean-word-quiz/": {
   "date": "2026-11-30",
-  "hash": "9231a0f3a5d234097fbb021c9e4bf60b8645b792"
+  "hash": "77f4029b590dd10b7144f2c6d4a1cbdecedbc316"
  },
  "/games/learn-korean-hangul/": {
   "date": "2026-11-30",
-  "hash": "5aad532931eefb484107f9c06739db1b766a7a1f"
+  "hash": "6ce11070049af4707e86ec86d34186b7ea805678"
  },
  "/games/pass-or-splash/": {
   "date": "2026-11-30",
-  "hash": "cd1f22998adf053944757f1dd8b6f77b21377ff2"
+  "hash": "e1d2afb8d17cce46899970216581c7ea3ab290e3"
+ },
+ "/games/reboot-inc/": {
+  "date": "2026-11-30",
+  "hash": "3030f7bad7bd054a9f1b0ffefffd191adc404311"
  },
  "/games/updraft/": {
   "date": "2026-11-30",
-  "hash": "86d255d70ff0b258bddaa8436702d213620c3c30"
+  "hash": "f2e2659209e330c3394d168137f07eb993f71a94"
  },
  "/games/world-history-quiz/": {
   "date": "2026-11-30",
-  "hash": "0ecb08dccbe396b3d934868d9a353457054525b7"
+  "hash": "114d5bd89598e42a7b0e55fdc409ff0977c83b6e"
  },
  "/ko/": {
   "date": "2026-11-30",
-  "hash": "8596a5a37e29a63bbb4181e8fd3830b62b89d608"
+  "hash": "380eb1b30d5c7120acb851804163f646d7ec9f36"
  },
  "/ko/about/": {
   "date": "2026-11-30",
-  "hash": "7aaaca259b640a9c7d2ac8bbceec552ac2ffd1eb"
+  "hash": "90661b6caf24eccbf2d5d0da26410eb7b4f20789"
  },
  "/ko/games/bust-below/": {
   "date": "2026-11-30",
-  "hash": "022a3c2177b6471f8275938bbc5e66311fa9608c"
+  "hash": "f7634ddd6468589ec61694c578a96ce81c01737a"
  },
  "/ko/games/hilltop-roll/": {
   "date": "2026-11-30",
-  "hash": "b99b2e62aaef36d672cd40e62a4e9337bb451e41"
+  "hash": "2ccdeade6aebebdcb0e555b2e314be8c7c92f797"
  },
  "/ko/games/korean-word-quiz/": {
   "date": "2026-11-30",
-  "hash": "fb30441e7821fe40319241206d72c265150dde18"
+  "hash": "7e508a50cc2fe93f473de9aba59039633cec3140"
  },
  "/ko/games/learn-korean-hangul/": {
   "date": "2026-11-30",
-  "hash": "147eb4a30f6ddb0e90188ae901eca1ca398181bc"
+  "hash": "24be4afba8e7b6184994795701a612c8af215ba6"
  },
  "/ko/games/pass-or-splash/": {
   "date": "2026-11-30",
-  "hash": "8a341887b64a431f4993cd6bbd90188377e7f3ca"
+  "hash": "f2ae84e14da4dd15f69d553375c5381dd76d5b31"
+ },
+ "/ko/games/reboot-inc/": {
+  "date": "2026-11-30",
+  "hash": "b5b4be222a661459048421740eef21887201db8e"
  },
  "/ko/games/updraft/": {
   "date": "2026-11-30",
-  "hash": "c73161fbc9f962200214d9787c3f9b2583f4e26d"
+  "hash": "fb65ff7df0e9e5b2c1c93dd4f5582a88224f1a25"
  },
  "/ko/games/world-history-quiz/": {
   "date": "2026-11-30",
-  "hash": "af34039c8d6c94f0611a74d0ae679954492ee91b"
+  "hash": "7a34ba2ea59190c888bc6c505f23036b4ec98aa1"
  },
  "/ko/history/": {
   "date": "2026-11-30",
@@ -409,11 +417,11 @@
  },
  "/ko/news/": {
   "date": "2026-11-30",
-  "hash": "28f5debde5cb9d6e0f9ac330405084050492109f"
+  "hash": "1384d626ecfa6dd4aef47aaa7ba161e17a9a70e1"
  },
  "/ko/news/archive/": {
   "date": "2026-11-30",
-  "hash": "c87689361eae0f9a9e600a5305a9343b0845deac"
+  "hash": "5da4de249f226a157def36c5c2e4cc76c0790a2c"
  },
  "/ko/play/": {
   "date": "2026-11-30",
@@ -465,11 +473,11 @@
  },
  "/ko/privacy/": {
   "date": "2026-11-30",
-  "hash": "d237d95a937706dcca072164b8e8877051d6b560"
+  "hash": "4084c5f8b5b7f6ac1b23199b03d2381421334859"
  },
  "/ko/support/": {
   "date": "2026-11-30",
-  "hash": "1681bca4672b5975fe04e0177c8f7ae1f3b4073b"
+  "hash": "d46e6e9bb8bef5190c45894943fc42ccd76037ce"
  },
  "/ko/terms/": {
   "date": "2026-11-30",
@@ -561,11 +569,11 @@
  },
  "/news/": {
   "date": "2026-11-30",
-  "hash": "289f69ccd096a38ec0e005145663216043871360"
+  "hash": "855363b075ab22d62076d68adc9dbf23a272c7db"
  },
  "/news/archive/": {
   "date": "2026-11-30",
-  "hash": "8a5cff8b5f0523fbab271963f677f35f48869b60"
+  "hash": "371bedb4d3cd126bde84891998706a43ac04ba22"
  },
  "/play/": {
   "date": "2026-11-30",
@@ -621,11 +629,11 @@
  },
  "/privacy.html": {
   "date": "2026-11-30",
-  "hash": "bb8a2d8bb728d24c4e389da3d01d6ae883da9b86"
+  "hash": "419f2f5d41012adb3a08dba9a49ebb39b8a341c7"
  },
  "/support/": {
   "date": "2026-11-30",
-  "hash": "7619d88b4563d889bdd3d314a5240f948f945805"
+  "hash": "6860fe1dcfae6c111b1ddbd59a5e6c79d5b1c28f"
  },
  "/terms/": {
   "date": "2026-11-30",
