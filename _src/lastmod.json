@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-11-30",
-  "hash": "bdc60f512b103a34cbf366fd4159a2e091a48fb4"
+  "date": "2026-12-01",
+  "hash": "e2f2dfe56bb36e377469436fa5ea2067494ace75"
  },
  "/about/": {
   "date": "2026-11-30",
@@ -416,12 +416,12 @@
   "hash": "c860d6abbd2086b6204b04bace3074ec18802570"
  },
  "/ko/news/": {
-  "date": "2026-11-30",
-  "hash": "1384d626ecfa6dd4aef47aaa7ba161e17a9a70e1"
+  "date": "2026-12-01",
+  "hash": "3f0e21b41a667082d9d7369e026734d42f3e2255"
  },
  "/ko/news/archive/": {
-  "date": "2026-11-30",
-  "hash": "5da4de249f226a157def36c5c2e4cc76c0790a2c"
+  "date": "2026-12-01",
+  "hash": "c1135b9ba1a917932ccd1a1cd68162c9d4562a2b"
  },
  "/ko/play/": {
   "date": "2026-11-30",
@@ -484,8 +484,8 @@
   "hash": "8ca6cf65fd4db1be563a13e96b59210d13a55a42"
  },
  "/learn/": {
-  "date": "2026-11-30",
-  "hash": "5396ac0944a5ed9e2b19c130d6bffbfb3acd844e"
+  "date": "2026-12-01",
+  "hash": "6c5817fc0b155a08fd65248c932a5d198c98473d"
  },
  "/learn/batchim/": {
   "date": "2026-11-30",
@@ -500,8 +500,8 @@
   "hash": "71f4c8d2c0a3d78748f9d6268aaf4b778763285b"
  },
  "/learn/hospital-and-pharmacy/": {
-  "date": "2026-11-30",
-  "hash": "132eca0d4eee1d82eb45785eff767018dda7b37d"
+  "date": "2026-12-01",
+  "hash": "7b697a8b35dc9e98bf046db33a78e1d96b5b9f4f"
  },
  "/learn/how-hangul-works/": {
   "date": "2026-11-30",
@@ -532,8 +532,8 @@
   "hash": "40ef438b284460c43d7763802701036a02aaaf2d"
  },
  "/learn/korean-question-words/": {
-  "date": "2026-11-30",
-  "hash": "90a62a2cf21020cba229fba2fbf9f8cf63480527"
+  "date": "2026-12-01",
+  "hash": "2c1c45003ec719cb2e674ac6838d199b826409d8"
  },
  "/learn/korean-vowels/": {
   "date": "2026-11-30",
@@ -543,13 +543,17 @@
   "date": "2026-11-30",
   "hash": "2580c930e2b019cdb8b2994ce01384a677a08b67"
  },
+ "/learn/past-tense/": {
+  "date": "2026-12-01",
+  "hash": "0b02698967a73c01a00a83ae0a09d17242e86c13"
+ },
  "/learn/plain-aspirated-tense/": {
   "date": "2026-11-30",
   "hash": "f56349db0fc1ece5e0ada74ba970afb95a421cf3"
  },
  "/learn/polite-present-tense/": {
-  "date": "2026-11-30",
-  "hash": "1e74da7fdd1d34a4ebc9fa498a21db8e54a0f5e8"
+  "date": "2026-12-01",
+  "hash": "485261ff123d7c94b81d2b23986e75302d5b010a"
  },
  "/learn/shopping-in-korean/": {
   "date": "2026-11-30",
@@ -568,12 +572,12 @@
   "hash": "ca95c9e4c786753b6d26257c64e2f1352f8508fb"
  },
  "/news/": {
-  "date": "2026-11-30",
-  "hash": "855363b075ab22d62076d68adc9dbf23a272c7db"
+  "date": "2026-12-01",
+  "hash": "745e9ce4ffaeaa5f5433ce5c66492d2eba16b03a"
  },
  "/news/archive/": {
-  "date": "2026-11-30",
-  "hash": "371bedb4d3cd126bde84891998706a43ac04ba22"
+  "date": "2026-12-01",
+  "hash": "94df8e35a89f0a876bf01506d34cf42f1ecc9677"
  },
  "/play/": {
   "date": "2026-11-30",
