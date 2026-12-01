@@ -6,6 +6,7 @@ import html
 import json
 import os
 import re
+import shutil
 import sys
 from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime
@@ -65,12 +66,19 @@ def ld_json(data):
 
 ICON_SPEAK = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z'
               'M14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>')
-# Plays {{say:...}} words with the browser's Korean voice; buttons are hidden where speech isn't available.
+# Plays {{say:...}} words with the browser's Korean voice ({{ja:...}}: Japanese voice); buttons are hidden where speech
+# isn't available, and Japanese ones where the browser has no Japanese voice.
 SAY_SCRIPT = """<script>(function(){var d=document.documentElement;
-if(!('speechSynthesis' in window)){d.classList.add('no-tts');return;}
+if(!('speechSynthesis' in window)){d.classList.add('no-tts');}else{
+function v(){var l=speechSynthesis.getVoices();if(l.length)d.classList.toggle('no-ja-tts',!l.some(function(x){return /^ja/i.test(x.lang);}));}
+v();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',v);}
 document.addEventListener('click',function(ev){var b=ev.target.closest('.say');if(!b)return;
-var u=new SpeechSynthesisUtterance(b.getAttribute('data-say'));u.lang='ko-KR';u.rate=0.8;
+var f=b.getAttribute('data-audio');if(f){if(window.__sayAudio)window.__sayAudio.pause();window.__sayAudio=new Audio(f);window.__sayAudio.play();return;}
+if(!('speechSynthesis' in window))return;
+var u=new SpeechSynthesisUtterance(b.getAttribute('data-say'));u.lang=b.getAttribute('data-lang')||'ko-KR';u.rate=0.8;
 speechSynthesis.cancel();speechSynthesis.speak(u);});})();</script>"""
+# Japanese text on the Japanese guides and Kana Quiz uses Noto Sans JP (Japanese glyph shapes for kanji).
+JA_FONT = ('<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">')
 
 
 # Eras of the World History Quiz, used to group the history reading list: (anchor, name, range, last year).
@@ -150,6 +158,25 @@ def build_feed(path, title, description, link, items, lang):
         f.write(xml)
 
 
+# Recorded Japanese audio: _src/japanese/audio/<key>.mp3, made by _src/japanese/make_audio.py (Google Cloud
+# Text-to-Speech). A {{ja:...}} button plays its file when there is one, and the browser's Japanese voice otherwise.
+JA_AUDIO_SRC = os.path.join(os.path.dirname(__file__), "japanese", "audio")
+JA_AUDIO_USED = set()
+
+
+def ja_audio_key(text):
+    return hashlib.sha1(text.strip().encode("utf-8")).hexdigest()[:12]
+
+
+def ja_audio(text):
+    """ data-audio="..." for a Japanese listen button, if its recording exists (and remember it for copying)."""
+    key = ja_audio_key(text)
+    if not os.path.exists(os.path.join(JA_AUDIO_SRC, key + ".mp3")):
+        return ""
+    JA_AUDIO_USED.add(key)
+    return f' data-audio="/ko/japanese/audio/{key}.mp3"'
+
+
 def load_articles(section="learn", lang="en"):
     """Hangul guides: _src/learn/<slug>.html, each starting with an HTML comment holding JSON metadata
     (title, description, date, updated, order). {{say:한글}} becomes a listen button."""
@@ -161,13 +188,18 @@ def load_articles(section="learn", lang="en"):
         text = open(os.path.join(folder, name), encoding="utf-8").read()
         m = re.match(r"\s*<!--(.*?)-->(.*)", text, re.S)
         if not m:
-            sys.exit(f"_src/learn/{name} has no metadata comment")
+            sys.exit(f"_src/{section}/{name} has no metadata comment")
         meta = json.loads(m.group(1))
         if meta["date"] > TODAY:
             continue
+        listen = "Listen" if lang == "en" else "듣기"
         body = re.sub(r"\{\{say:([^}]+)\}\}",
-                      lambda k: f'<button type="button" class="say" data-say="{e(k.group(1))}" aria-label="Listen: {e(k.group(1))}">{ICON_SPEAK}</button>',
+                      lambda k: f'<button type="button" class="say" data-say="{e(k.group(1))}" aria-label="{listen}: {e(k.group(1))}">{ICON_SPEAK}</button>',
                       m.group(2))
+        body = re.sub(r"\{\{ja:([^}]+)\}\}",
+                      lambda k: f'<button type="button" class="say" data-say="{e(k.group(1))}" data-lang="ja-JP" lang="ja"{ja_audio(k.group(1))} '
+                                f'aria-label="{listen}: {e(k.group(1))}">{ICON_SPEAK}</button>',
+                      body)
         text = re.sub(r"<[^>]+>", " ", body)
         # Reading time: about 200 words a minute in English, about 500 characters a minute in Korean.
         size = len(re.sub(r"\s", "", text)) / 500 if lang == "ko" else len(text.split()) / 200
@@ -177,6 +209,7 @@ def load_articles(section="learn", lang="en"):
 
 ARTICLES = load_articles()          # Hangul guides, English, /learn/
 HISTORY = load_articles("history", "ko")  # world history reading, Korean, /ko/history/
+JAPANESE = load_articles("japanese", "ko")  # Japanese basics for Korean speakers, /ko/japanese/
 
 
 def published_news():
@@ -191,6 +224,8 @@ def privacy_url(lang):
 def web_href(w, lang):
     """Link to a browser-only game: site-page games have a page per language (unless English only), the others one
     page at /play/<slug>/."""
+    if w.get("ko_only"):
+        return url("ko", f"play/{w['slug']}/")
     localized = (w.get("site_page") and not w.get("en_only")) or w.get("ko_page")
     return url(lang, f"play/{w['slug']}/") if localized else f"/play/{w['slug']}/"
 
@@ -219,6 +254,7 @@ def page(lang, path, title, description, body, active=None, head_extra="", og_im
     nav_items = [("play", t["nav_play"], url(lang, "play/")), ("games", t["nav_games"], url(lang) + "#games"),
                  ("learn", t["nav_learn"], "/learn/"),
                  *([("history", t["nav_history"], url(lang, "history/"))] if lang == "ko" else []),
+                 *([("japanese", t["nav_japanese"], url(lang, "japanese/"))] if lang == "ko" and JAPANESE else []),
                  *([("calc", t["nav_calc"], STUDIO["calc"])] if STUDIO["calc_linked"] else []),
                  ("news", t["nav_news"], url(lang, "news/")),
                  ("about", t["nav_about"], url(lang, "about/")), ("support", t["nav_support"], url(lang, "support/"))]
@@ -334,7 +370,7 @@ def build_home(lang):
     teaser_section = f'<section class="section container teasers">\n{chr(10).join(teasers)}\n</section>' if teasers else ""
     # What the site offers, with live counts, then the most recent guides.
     counts = {"games": len(GAMES), "guides": len(ARTICLES), "history": len(HISTORY),
-              "web": sum(1 for g in GAMES if g.get("web")) + len(WEB_GAMES)}
+              "web": sum(1 for g in GAMES if g.get("web")) + sum(1 for w in WEB_GAMES if not (w.get("ko_only") and lang == "en"))}
     links = {"games": "#games", "guides": "/learn/", "history": url("ko", "history/"), "web": url(lang, "play/")}
     points = "".join(f'<li><a href="{links[key]}"><strong>{e(label)}</strong></a>: {e(text.format(**counts))}</li>'
                      for key, label, text in t["home_points"])
@@ -347,6 +383,9 @@ def build_home(lang):
     if HISTORY:
         more.append(f'''<a class="card guide-card" href="{url('ko', 'history/')}" hreflang="ko"><span class="title">{e(UI['ko']['history_title'])}</span>
     <span class="desc">{e(t['home_more_history'])}</span></a>''')
+    if JAPANESE and lang == "ko":
+        more.append(f'''<a class="card guide-card" href="{url('ko', 'japanese/')}"><span class="title">{e(t['japanese_title'])}</span>
+    <span class="desc">{e(t['home_more_japanese'])}</span></a>''')
     body = f"""<section class="hero container">
   <img class="logo" src="/assets/logo-256.png" alt="{e(STUDIO['name'])} logo" width="116" height="116">
   <h1>{e(STUDIO['name'])}</h1>
@@ -496,7 +535,7 @@ def web_game_cards(lang, exclude=None, details=True):
   <a class="text-link" href="{e(play_url(g, "website", lang))}" target="_blank" rel="noopener">{ICON_PLAY} {e(t['play_get_app'])}</a></div></div>
 </div>
 """
-    for g in (w for w in WEB_GAMES if w["slug"] != exclude):
+    for g in (w for w in WEB_GAMES if w["slug"] != exclude and not (w.get("ko_only") and lang == "en")):
         c = g[lang]
         cards += f"""<div class="card play-card">
   <img src="{g['icon']}" alt="" width="76" height="76" loading="lazy">
@@ -893,6 +932,177 @@ def build_hangul_quiz():
          "to syllables with final consonants and real words, with a short note after every answer.",
          body, active="play", translated=False, head_extra=head, og_image="/play/hangul-quiz/og-image.png")
     return ["/play/hangul-quiz/"]
+
+
+# Kana Quiz stages (same order and names as STAGES in _src/kana_quiz/app.js): (name, what it covers, guide slug)
+KQ_STAGES = [("히라가나 1", "あ행부터 さ행까지", "hiragana"), ("히라가나 2", "た행부터 は행까지", "hiragana"),
+             ("히라가나 3", "ま행부터 ん까지", "hiragana"), ("가타카나 1", "ア행부터 サ행까지", "katakana"),
+             ("가타카나 2", "タ행부터 ハ행까지", "katakana"), ("가타카나 3", "マ행부터 ン까지", "katakana"),
+             ("탁음·반탁음", "が, ざ, だ, ば, ぱ행", "dakuon-youon"), ("요음", "きゃ, しゅ, ちょ처럼 작은 ゃ·ゅ·ょ가 붙은 소리", "dakuon-youon"),
+             ("헷갈리는 글자", "さ·ち, ぬ·め, ね·れ·わ, シ·ツ, ソ·ン처럼 모양이 비슷한 글자", "katakana"),
+             ("단어 읽기", "ねこ, さくら, テレビ, コーヒー 같은 기초 단어", "")]
+# Japanese guides that teach what a Kana Quiz stage tests: guide slug -> stage numbers (1-based)
+KQ_GUIDE_STAGES = {"japanese-scripts": [1], "hiragana": [1, 2, 3], "katakana": [4, 5, 6, 9], "dakuon-youon": [7, 8],
+                   "sokuon-long-vowels": [10]}
+
+
+def kana_quiz_card(slug=None):
+    """'Test yourself' card under the Japanese guides: buttons to the matching Kana Quiz stages, or the quiz itself."""
+    t = UI["ko"]
+    stages = KQ_GUIDE_STAGES.get(slug, [])
+    buttons = "".join(f'<a class="btn" href="{url("ko", "play/kana-quiz/")}#stage-{n}">'
+                      f'{e(t["japanese_quiz_cta"].format(n=n, name=KQ_STAGES[n - 1][0]))} →</a>' for n in stages)
+    if not buttons:
+        buttons = f'<a class="btn" href="{url("ko", "play/kana-quiz/")}">{e(t["play_now"])} →</a>'
+    return (f'<div class="card prose guide quiz-cta"><h2>{e(t["japanese_practice"])}</h2>'
+            f'<p><strong>가나 퀴즈</strong>: {e(t["japanese_practice_text"])}</p>'
+            f'<div class="hero-actions" style="margin-top:14px">{buttons}</div></div>')
+
+
+def build_japanese():
+    """Japanese basics for Korean speakers at /ko/japanese/, from _src/japanese/<slug>.html (same format as the guides)."""
+    if not JAPANESE:
+        return []
+    t = UI["ko"]
+    base = url("ko", "japanese/")
+    paras = "".join(f"<p>{e(p)}</p>" for p in t["japanese_intro"])
+    topics = {k: (name, lead) for k, name, lead in t["japanese_topics"]}
+    for a in JAPANESE:
+        if a.get("topic") not in topics:
+            sys.exit(f"_src/japanese/{a['slug']}.html needs a \"topic\": one of {', '.join(topics)}")
+    groups = [(k, name, lead, [a for a in JAPANESE if a["topic"] == k]) for k, name, lead in t["japanese_topics"]]
+    groups = [g for g in groups if g[3]]
+    jump = "".join(f'<a href="#topic-{k}">{e(name)} <span>{len(items)}</span></a>' for k, name, lead, items in groups)
+    sections = "".join(f"""
+<section class="section container" id="topic-{k}" data-group>
+  <div class="section-head"><h2>{e(name)}</h2><p>{e(t['japanese_count'].format(n=len(items)))}</p></div>
+  <p class="group-lead">{e(lead)}</p>
+  <div class="guide-list">
+{chr(10).join(article_card(a, "ko", base, "ko") for a in items)}
+  </div>
+</section>""" for k, name, lead, items in groups)
+    body = f"""<section class="container"><h1 class="page-title">{e(t['japanese_title'])}</h1>
+<p class="page-lead">{e(t['japanese_lead'])}</p></section>
+<section class="section container"><div class="card prose">{paras}</div></section>
+<section class="section container"><nav class="jump" aria-label="{e(t['japanese_list'])}">{jump}</nav></section>{sections}
+<section class="section container">{kana_quiz_card()}</section>"""
+    og = "/play/kana-quiz/og-image.png"
+    page("ko", "japanese/", t["japanese_title"], t["japanese_desc"].format(n=len(JAPANESE)), body, active="japanese",
+         translated=False, og_image=og, head_extra=breadcrumbs("ko", [(t["japanese_title"], None)])[1] + JA_FONT)
+    urls = [base]
+    for i, a in enumerate(JAPANESE):
+        prev = JAPANESE[i - 1] if i > 0 else None
+        nxt = JAPANESE[i + 1] if i + 1 < len(JAPANESE) else None
+        pager = ""
+        if prev:
+            pager += f'<a class="prev" href="{base}{prev["slug"]}/"><span>← {e(t["prev_article"])}</span>{e(prev["title"])}</a>'
+        if nxt:
+            pager += f'<a class="next" href="{base}{nxt["slug"]}/"><span>{e(t["next_article"])} →</span>{e(nxt["title"])}</a>'
+        path = f"japanese/{a['slug']}/"
+        nav, crumbs_ld = breadcrumbs("ko", [(t["japanese_title"], base), (topics[a["topic"]][0], f"{base}#topic-{a['topic']}"),
+                                            (a["title"], None)])
+        body = f"""<section class="container article-head">
+  {nav}
+  <h1 class="page-title">{e(a['title'])}</h1>
+  <p class="article-meta"><time datetime="{a['date']}">{a['date']}</time> · {e(t['read_time_same'].format(n=a['minutes']))} · {e(STUDIO['name'])}</p>
+</section>
+<section class="section container"><article class="card article">
+{a['body']}
+</article></section>
+<section class="section container">{kana_quiz_card(a["slug"])}</section>
+<section class="section container"><nav class="pager">{pager}</nav></section>
+{related_section(t["related_japanese"], chr(10).join(article_card(x, "ko", base, "ko") for x in related([x for x in JAPANESE if x["topic"] == a["topic"]], a)))}"""
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"],
+              "description": a["description"], "inLanguage": "ko",
+              "datePublished": a["date"], "dateModified": a.get("updated", a["date"]),
+              "mainEntityOfPage": f"{STUDIO['domain']}{url('ko', path)}",
+              "author": {"@type": "Organization", "name": STUDIO["name"], "url": STUDIO["domain"] + "/"},
+              "publisher": {"@type": "Organization", "name": STUDIO["name"],
+                            "logo": {"@type": "ImageObject", "url": f"{STUDIO['domain']}/assets/logo-256.png"}}}
+        page("ko", path, a["title"], a["description"], body, active="japanese", translated=False,
+             head_extra=ld_json(ld) + crumbs_ld + JA_FONT + SAY_SCRIPT, og_image=og)
+        urls.append(url("ko", path))
+    return urls
+
+
+def copy_ja_audio():
+    """Copies the recordings used by the Japanese guides and Kana Quiz to /ko/japanese/audio/ (and removes old ones)."""
+    out = os.path.join(ROOT, "ko", "japanese", "audio")
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    if JA_AUDIO_USED:
+        os.makedirs(out)
+        for key in sorted(JA_AUDIO_USED):
+            shutil.copyfile(os.path.join(JA_AUDIO_SRC, key + ".mp3"), os.path.join(out, key + ".mp3"))
+
+
+def build_kana_quiz():
+    """The Kana Quiz browser game: one Korean page (like the Japanese guides). Script from _src/kana_quiz/, styles from
+    the Hangul Quiz (quiz.css) plus _src/kana_quiz/kana.css."""
+    out = os.path.join(ROOT, "play", "kana-quiz")
+    os.makedirs(out, exist_ok=True)
+    ver = {}
+    for name, src in (("app.js", "kana_quiz/app.js"), ("quiz.css", "hangul_quiz/quiz.css"), ("kana.css", "kana_quiz/kana.css")):
+        text = open(os.path.join(ROOT, "_src", src), encoding="utf-8").read()
+        with open(os.path.join(out, name), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+        ver[name] = hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
+    t = UI["ko"]
+    jp = url("ko", "japanese/")
+    # recordings for the kana and words in the quiz (same texts as quiz_texts() in _src/japanese/make_audio.py)
+    quiz_src = open(os.path.join(ROOT, "_src", "kana_quiz", "app.js"), encoding="utf-8").read()
+    quiz_texts = set(re.findall(r"'([\u3040-\u30ffー]+)'", quiz_src)) | {b + y for b in "きしちにひみりぎじびぴ" for y in "ゃゅょ"}
+    audio = {}
+    for text in sorted(quiz_texts):
+        attr = ja_audio(text)
+        if attr:
+            audio[text] = f"/ko/japanese/audio/{ja_audio_key(text)}.mp3"
+    audio_js = f"<script>window.KANA_AUDIO={json.dumps(audio, ensure_ascii=False)};</script>" if audio else ""
+
+    def guide_link(slug):
+        a = next((x for x in JAPANESE if x["slug"] == slug), None)
+        return f' 복습: <a href="{jp}{slug}/">{e(a["title"])}</a>' if a else ""
+    stages = "".join(f'<li><strong>{e(name)}</strong>: {e(what)}.{guide_link(slug)}</li>' for name, what, slug in KQ_STAGES)
+    more = (f'<section class="section container hq-wrap"><div class="section-head"><h2>{e(t["play_more"])}</h2>'
+            f'<a href="{url("ko", "play/")}">{e(t["play_all"])} →</a></div>'
+            f'<div class="games">{web_game_cards("ko", exclude="kana-quiz", details=False)}</div></section>')
+    body = f"""<div class="hq">
+<section class="container hq-wrap">
+  <nav class="crumbs" aria-label="이동 경로"><a href="{url('ko', 'play/')}">{e(t['play_title'])}</a><span aria-hidden="true">›</span><span>가나 퀴즈</span></nav>
+  <h1 class="page-title">가나 퀴즈</h1>
+  <p class="page-lead">히라가나와 가타카나부터 탁음, 요음, 단어 읽기까지 10단계로 일본어 문자를 익혀요.</p>
+  <div id="hq-app" class="hq-app"><div class="card"><noscript><p>이 퀴즈는 자바스크립트가 필요해요. <a href="{jp}">일본어 기초 가이드</a>에서 글자를 먼저 익혀 보세요.</p></noscript></div></div>
+  <div id="hq-static" class="hq-static">
+    <div class="card"><h2>플레이 방법</h2><ol>
+      <li>단계마다 4지선다 문제가 8개 나와요. 글자를 보고 읽는 법을 고르거나, 읽는 법을 보고 글자를 골라요.</li>
+      <li>5개 이상 맞히면 단계를 통과하고 다음 단계가 열려요. 8개를 모두 맞히면 별 3개를 받아요.</li>
+      <li>답을 고르면 한국어 사용자를 위한 짧은 발음 설명이 나와요. 브라우저에 일본어 음성이 있으면 듣기 버튼으로 소리도 들을 수 있어요.</li>
+      <li>컴퓨터에서는 키보드 1~4로 답하고 Enter로 다음 문제로 넘어갈 수 있어요.</li></ol></div>
+    <div class="card"><h2>10개 단계</h2><ol>{stages}</ol></div>
+    <section class="card"><h2>가나 퀴즈 소개</h2>
+      <p>가나 퀴즈는 일본어를 처음 배우는 한국어 사용자를 위한 무료 브라우저 게임이에요. <a href="{jp}">일본어 기초 가이드</a>와 같은 순서로 히라가나를 먼저 익히고, 가타카나, 탁음과 반탁음, 요음을 거쳐 단어 읽기까지 이어져요.</p>
+      <p>읽는 법은 일본 역 이름 표지판에서 흔히 보는 헵번식 로마자와 대략적인 한글 소리로 함께 보여 줘요. 한글 표기는 소리를 짐작하기 위한 참고용이니, 실제 소리는 듣기 버튼이나 가이드의 설명으로 확인하세요.</p>
+      <p>별 기록은 이 브라우저에만 저장되고, 어떤 정보도 저희에게 전송되지 않아요.</p></section>
+  </div>
+</section>
+<div id="live" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
+</div>
+{more}"""
+    ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "가나 퀴즈",
+          "url": f"{STUDIO['domain']}{url('ko', 'play/kana-quiz/')}", "applicationCategory": "EducationalApplication",
+          "description": "히라가나와 가타카나부터 탁음, 요음, 단어 읽기까지 10단계로 익히는 한국어 사용자를 위한 무료 일본어 문자 퀴즈.",
+          "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": True,
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+          "publisher": {"@type": "Organization", "name": STUDIO["name"], "url": STUDIO["domain"] + "/"}}
+    head = (JA_FONT + audio_js + f'<link rel="stylesheet" href="/play/kana-quiz/quiz.css?v={ver["quiz.css"]}">'
+            f'<link rel="stylesheet" href="/play/kana-quiz/kana.css?v={ver["kana.css"]}">'
+            f'<script src="/play/kana-quiz/app.js?v={ver["app.js"]}" defer></script>' + ld_json(ld)
+            + breadcrumbs("ko", [(t["play_title"], url("ko", "play/")), ("가나 퀴즈", None)])[1])
+    page("ko", "play/kana-quiz/", "가나 퀴즈",
+         "브라우저에서 바로 하는 무료 가나 퀴즈: 히라가나와 가타카나 46자, 탁음·반탁음, 요음, 헷갈리는 글자, 단어 읽기까지 "
+         "10단계로 일본어 문자를 익혀요. 답할 때마다 한국어 사용자를 위한 발음 설명이 나와요.",
+         body, active="play", translated=False, head_extra=head, og_image="/play/kana-quiz/og-image.png")
+    return [url("ko", "play/kana-quiz/")]
 
 
 UD_TEXT = {
@@ -1388,6 +1598,9 @@ def main():
                 urls += [f"/ko/play/{g['slug']}/"] + [f"/ko/play/{g['slug']}/{p}" for p in g.get("pages", [])]
     build_learn()
     urls += build_history()
+    urls += build_japanese()
+    urls += build_kana_quiz()
+    copy_ja_audio()
     urls += ["/learn/"] + [f"/learn/{a['slug']}/" for a in ARTICLES]
     build_404()
     for lang in LANGS:

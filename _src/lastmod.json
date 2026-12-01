@@ -40,392 +40,448 @@
   "hash": "114d5bd89598e42a7b0e55fdc409ff0977c83b6e"
  },
  "/ko/": {
-  "date": "2026-11-30",
-  "hash": "380eb1b30d5c7120acb851804163f646d7ec9f36"
+  "date": "2026-12-01",
+  "hash": "19cbea5ec12fca6099004a5bbf078b039104f60b"
  },
  "/ko/about/": {
-  "date": "2026-11-30",
-  "hash": "90661b6caf24eccbf2d5d0da26410eb7b4f20789"
+  "date": "2026-12-01",
+  "hash": "ae7ed0c87b78c1aac27e97097726dd062638105d"
  },
  "/ko/games/bust-below/": {
-  "date": "2026-11-30",
-  "hash": "f7634ddd6468589ec61694c578a96ce81c01737a"
+  "date": "2026-12-01",
+  "hash": "6deb970f36c8e19420de746f3796da50854b9c3b"
  },
  "/ko/games/hilltop-roll/": {
-  "date": "2026-11-30",
-  "hash": "2ccdeade6aebebdcb0e555b2e314be8c7c92f797"
+  "date": "2026-12-01",
+  "hash": "5b760486a72952c15a2359d5e2b584231e7d130c"
  },
  "/ko/games/korean-word-quiz/": {
-  "date": "2026-11-30",
-  "hash": "7e508a50cc2fe93f473de9aba59039633cec3140"
+  "date": "2026-12-01",
+  "hash": "c8db9ba80e085610bb7027512ae4417a4469b9d4"
  },
  "/ko/games/learn-korean-hangul/": {
-  "date": "2026-11-30",
-  "hash": "24be4afba8e7b6184994795701a612c8af215ba6"
+  "date": "2026-12-01",
+  "hash": "647a2f23c50a2ddd0017d973797c66d21f21991d"
  },
  "/ko/games/pass-or-splash/": {
-  "date": "2026-11-30",
-  "hash": "f2ae84e14da4dd15f69d553375c5381dd76d5b31"
+  "date": "2026-12-01",
+  "hash": "6f79839d8cb34eb340409e8a6ed9f11be6ea2103"
  },
  "/ko/games/reboot-inc/": {
-  "date": "2026-11-30",
-  "hash": "b5b4be222a661459048421740eef21887201db8e"
+  "date": "2026-12-01",
+  "hash": "0a139fe5da040ba08391e89745ac4f1516a47dd5"
  },
  "/ko/games/updraft/": {
-  "date": "2026-11-30",
-  "hash": "fb65ff7df0e9e5b2c1c93dd4f5582a88224f1a25"
+  "date": "2026-12-01",
+  "hash": "e546b2ea9be5071e6897e74786447baf8bf18f44"
  },
  "/ko/games/world-history-quiz/": {
-  "date": "2026-11-30",
-  "hash": "7a34ba2ea59190c888bc6c505f23036b4ec98aa1"
+  "date": "2026-12-01",
+  "hash": "ec8e0ded9c177d9b74997dce1e8a202723af54f1"
  },
  "/ko/history/": {
-  "date": "2026-11-30",
-  "hash": "af30ac36aec26ec34fb2dfa2f404581166b64670"
+  "date": "2026-12-01",
+  "hash": "4b94295c39a15fadf24f8774e4da751335849179"
  },
  "/ko/history/alexander-334bc/": {
-  "date": "2026-11-30",
-  "hash": "dfe5ed9a1222b3bdd992fb866c65fb4dc280c712"
+  "date": "2026-12-01",
+  "hash": "f86fd161f1cadb3b2b5c9201dbe055392b99cc03"
  },
  "/ko/history/american-independence-1776/": {
-  "date": "2026-11-30",
-  "hash": "7b03e741565889f3df00276c1007a05fd0ebdba4"
+  "date": "2026-12-01",
+  "hash": "ee62c22737296629b220d6cf15978eaa35af7566"
  },
  "/ko/history/angkor-wat-1113/": {
-  "date": "2026-11-30",
-  "hash": "67158bc2e397d14585ef645aa5c68c68061507c1"
+  "date": "2026-12-01",
+  "hash": "96e12d62daa1a5e69d7d9db4c94a30b9ae9d338d"
  },
  "/ko/history/april-revolution-1960/": {
-  "date": "2026-11-30",
-  "hash": "e693d857cff8cceb386d204b2160f05ac504b6ca"
+  "date": "2026-12-01",
+  "hash": "7f8b6cafc44ca3e141b05a1a8e6c7471e568e7c8"
  },
  "/ko/history/asian-financial-crisis-1997/": {
-  "date": "2026-11-30",
-  "hash": "3b17c8d76e496a07c23dddc3fa94b1c43c02a74d"
+  "date": "2026-12-01",
+  "hash": "07f56af877900a18a69fa52ae13efb866c868eca"
  },
  "/ko/history/athenian-democracy-508bc/": {
-  "date": "2026-11-30",
-  "hash": "f39d653fcdcae17ebb224fa76e94844623fd78e3"
+  "date": "2026-12-01",
+  "hash": "3824bb61f851cb5c74ac1a97cb735013f425a8e5"
  },
  "/ko/history/augustus-27bc/": {
-  "date": "2026-11-30",
-  "hash": "9c184520ad7c39906b5c23e9b7f76ab30fd7f2ac"
+  "date": "2026-12-01",
+  "hash": "d00533b58616ca8f279a1946ce23733578e3795b"
  },
  "/ko/history/bandung-1955/": {
-  "date": "2026-11-30",
-  "hash": "67d848718992f97d9aa0ebd725f235f046859685"
+  "date": "2026-12-01",
+  "hash": "908af6e4f9d7d1ff3f5689be7ae500614a88668c"
  },
  "/ko/history/berlin-conference-1884/": {
-  "date": "2026-11-30",
-  "hash": "68a6851b574ded6f254b4fd4983cd0a4149815e0"
+  "date": "2026-12-01",
+  "hash": "0bb2c187b8e1d4bccbcf924a3db14c93184cbf4f"
  },
  "/ko/history/black-death-1347/": {
-  "date": "2026-11-30",
-  "hash": "ec473d24e0b11f594fc8f110f7b3fce6b68aee99"
+  "date": "2026-12-01",
+  "hash": "5b3ba1e4600b4c58d2d3a2013f1e0240a932e681"
  },
  "/ko/history/buddha-500bc/": {
-  "date": "2026-11-30",
-  "hash": "a4e3da2d05c4ef4059f2805bca91313db8ca9b95"
+  "date": "2026-12-01",
+  "hash": "8214b7076cfc51ba894c98b30e118668a5d45807"
  },
  "/ko/history/byeongja-horan-1636/": {
-  "date": "2026-11-30",
-  "hash": "827e72c76e5df838487d4e9842acedca3b703042"
+  "date": "2026-12-01",
+  "hash": "c50eb6c015f899976a7de0896be7edacb7dd1b9a"
  },
  "/ko/history/canossa-1077/": {
-  "date": "2026-11-30",
-  "hash": "4993fac1a595ba8e7fe7cb1a71b7cef0f6279e9b"
+  "date": "2026-12-01",
+  "hash": "0ed31fd71a4ccbc47f728cf8763418981df20ea1"
  },
  "/ko/history/civil-rights-1963/": {
-  "date": "2026-11-30",
-  "hash": "201b64608afb88a10d5be2a2c66bd48ec9769b4f"
+  "date": "2026-12-01",
+  "hash": "f675c461e46dba2f7785dd3aea1a44d148cc06d0"
  },
  "/ko/history/columbus-1492/": {
-  "date": "2026-11-30",
-  "hash": "edfe8a752adfdc564018fd8838aad23af6224537"
+  "date": "2026-12-01",
+  "hash": "5b51a401dddb9369b5f4481373d8cc7069522e36"
  },
  "/ko/history/confucius-551bc/": {
-  "date": "2026-11-30",
-  "hash": "2a1a35abdb49a63227b4ee3921e67f7410b7e802"
+  "date": "2026-12-01",
+  "hash": "762c375e09bb645d937f264cf27f1c28f6ed4641"
  },
  "/ko/history/copernicus-1543/": {
-  "date": "2026-11-30",
-  "hash": "b5883b929b4761c38772d8306013ba608a327f43"
+  "date": "2026-12-01",
+  "hash": "acd4888f7281116b72e3c83c8759cb36b55b238f"
  },
  "/ko/history/crusades-1096/": {
-  "date": "2026-11-30",
-  "hash": "b0c72baffc39850c1715e1e3350c78e7d61bcf69"
+  "date": "2026-12-01",
+  "hash": "37b3cc18b29fe2e09d47e7f712506c6231b1362b"
  },
  "/ko/history/cuban-missile-crisis-1962/": {
-  "date": "2026-11-30",
-  "hash": "4c3914d55c7831d9fba673142ea2022c5ac86e40"
+  "date": "2026-12-01",
+  "hash": "4e993c9a79486439619309dd6a1010149ecf0fcc"
  },
  "/ko/history/daedong-law-1608/": {
-  "date": "2026-11-30",
-  "hash": "217ab1221f02d5fe4500ae3c1c56938436538fb6"
+  "date": "2026-12-01",
+  "hash": "3b9d5863c567ee31158a7cf516d19e3c9599b003"
  },
  "/ko/history/donghak-1894/": {
-  "date": "2026-11-30",
-  "hash": "b0003653133db17d92c5584d129d8b068cc9d7e3"
+  "date": "2026-12-01",
+  "hash": "9e3a016b4d6a0c57e20bc29785e33138757f9d0c"
  },
  "/ko/history/emancipation-1863/": {
-  "date": "2026-11-30",
-  "hash": "1fd1ac0524ef48c904a456153a6a8848bcce69a2"
+  "date": "2026-12-01",
+  "hash": "b0adfa260617e9e59f6a66b2eae9c26257b8c0f6"
  },
  "/ko/history/end-of-ww2-1945/": {
-  "date": "2026-11-30",
-  "hash": "445a5a6ef354ce4c499dbe3392f9bd8b17227e78"
+  "date": "2026-12-01",
+  "hash": "f79bf94b2838b375fd51c29b3b9085d622e80e47"
  },
  "/ko/history/fall-of-berlin-wall-1989/": {
-  "date": "2026-11-30",
-  "hash": "2452a2bc78bd75de3985b634225d7261fd2f7193"
+  "date": "2026-12-01",
+  "hash": "2e5c406e226efb6bc2b28e5dd24e1617011b8d00"
  },
  "/ko/history/fall-of-constantinople/": {
-  "date": "2026-11-30",
-  "hash": "706224d935820e8ea7bd4c5754326a1d8871026f"
+  "date": "2026-12-01",
+  "hash": "1f87c4fdae74108ee5173e26d04185e7f071554e"
  },
  "/ko/history/fall-of-western-rome/": {
-  "date": "2026-11-30",
-  "hash": "8247776ad540424cad909e71513f690dd9a508a7"
+  "date": "2026-12-01",
+  "hash": "5d79bac6998febbc7de7753429e6e508bc7868e4"
  },
  "/ko/history/french-revolution-1789/": {
-  "date": "2026-11-30",
-  "hash": "5641bd4f60b4996d1f3dd33e03fe239f4d872771"
+  "date": "2026-12-01",
+  "hash": "7b5331e08a00f72fe8f03270596910a0e3af4f4b"
  },
  "/ko/history/ganghwa-treaty-1876/": {
-  "date": "2026-11-30",
-  "hash": "3e33f8395c2ad6e2e6b99cba5112c7da79001c3f"
+  "date": "2026-12-01",
+  "hash": "3378db6ad7e9c0c23ed54daa17b7328596a5e5f5"
  },
  "/ko/history/gapsin-coup-1884/": {
-  "date": "2026-11-30",
-  "hash": "1af49415a78899e86834513ce8f8164954e628b7"
+  "date": "2026-12-01",
+  "hash": "16e19a4a8ddb2aa893c5597c2bf479d33e9897a8"
  },
  "/ko/history/genghis-khan-1206/": {
-  "date": "2026-11-30",
-  "hash": "ce6aa019ef1e1d4765fd5542a7dbc4ac1b0dc5b4"
+  "date": "2026-12-01",
+  "hash": "15a0e8f3480a101be87445295f13f046595af492"
  },
  "/ko/history/giza-pyramid-2560bc/": {
-  "date": "2026-11-30",
-  "hash": "ac395500c74c05291ebae314939bc814f89dfeb6"
+  "date": "2026-12-01",
+  "hash": "65bda629bf61d24fd7fe7db4e6312f65f83656da"
  },
  "/ko/history/glorious-revolution-1688/": {
-  "date": "2026-11-30",
-  "hash": "4f8062d9cee07469d91663e99e5a2bf8c996f7b9"
+  "date": "2026-12-01",
+  "hash": "9ca82d3355fd8fa033c6cdedece066a3233520e3"
  },
  "/ko/history/gojoseon-2333bc/": {
-  "date": "2026-11-30",
-  "hash": "910b57804f9ddd567bfdadddd15241380572c5e2"
+  "date": "2026-12-01",
+  "hash": "6f26a2c9d0441a2b62036581ec57f45fb8e6510a"
  },
  "/ko/history/gojoseon-fall-108bc/": {
-  "date": "2026-11-30",
-  "hash": "09c2a138546e48e2dcf67be38cf2f5ce90ef337d"
+  "date": "2026-12-01",
+  "hash": "f2c030ee7f006480d05888a63f87cb866f3fd0c1"
  },
  "/ko/history/great-depression-1929/": {
-  "date": "2026-11-30",
-  "hash": "04e2521a44b281bd08636e6ecc25ce54ab7bdebb"
+  "date": "2026-12-01",
+  "hash": "fcf807907f19a76701626e2cf98a55a577df2a3e"
  },
  "/ko/history/great-kanto-earthquake-1923/": {
-  "date": "2026-11-30",
-  "hash": "c8a067dd0655e268c9871b4d78dbb3295bfa4f20"
+  "date": "2026-12-01",
+  "hash": "71a0cd3a81718e61650f9ab2e59be2bea2666fbb"
  },
  "/ko/history/gutenberg-1450/": {
-  "date": "2026-11-30",
-  "hash": "da726d7d405e600526860c3d12c6eaf953b3b567"
+  "date": "2026-12-01",
+  "hash": "6833555dd228060ebfb135714871f2add169b19d"
  },
  "/ko/history/hijra-622/": {
-  "date": "2026-11-30",
-  "hash": "7c3fb48f13037bcf8f2905dad7aef541950acc47"
+  "date": "2026-12-01",
+  "hash": "f95a66132f162f75c420bcf7aa54571d56da3dac"
  },
  "/ko/history/hunminjeongeum-1443/": {
-  "date": "2026-11-30",
-  "hash": "a40c6bff816254e7b9f35d60effcbac68b288e9b"
+  "date": "2026-12-01",
+  "hash": "c2467a0196bc14cfb154e2f2d05463c8b777ec9c"
  },
  "/ko/history/hwaseong-1796/": {
-  "date": "2026-11-30",
-  "hash": "360a1ef508526c1a98481638d4b73652427687f1"
+  "date": "2026-12-01",
+  "hash": "1bcb11a28223349f38835b6b8cb0ad6e15356fc1"
  },
  "/ko/history/imjin-war-1592/": {
-  "date": "2026-11-30",
-  "hash": "7cce8fbbb66c7fbd64fa24727a08f10ac5d567a1"
+  "date": "2026-12-01",
+  "hash": "d4df7477c057c5d249f79781910c487f3130bda6"
  },
  "/ko/history/imsul-uprising-1862/": {
-  "date": "2026-11-30",
-  "hash": "062ff276bf79f884794b77a5e4a05b45ab5309a2"
+  "date": "2026-12-01",
+  "hash": "9ef7b68ca6fde8281c941f5cefbe985d901f476b"
  },
  "/ko/history/india-independence-1947/": {
-  "date": "2026-11-30",
-  "hash": "c087e5bb8e5b75ae39c1be59729e80ea36bdc760"
+  "date": "2026-12-01",
+  "hash": "0db95530e2e0d436ae4ec329ab821193ba7d3b20"
  },
  "/ko/history/industrial-revolution-1769/": {
-  "date": "2026-11-30",
-  "hash": "c56ae380de757f534b2ee1da0b8166911e10d818"
+  "date": "2026-12-01",
+  "hash": "dc642d4b0024f1783772ed85ed7329e87354876f"
  },
  "/ko/history/iranian-revolution-1979/": {
-  "date": "2026-11-30",
-  "hash": "9ef399a8e463d1cba43e7465c13402d2b312d429"
+  "date": "2026-12-01",
+  "hash": "883bcc4139caec61b0e02dd9606efd14f96d28a7"
  },
  "/ko/history/joan-of-arc-1429/": {
-  "date": "2026-11-30",
-  "hash": "d2d141e6bd4703c12dd7fd6b04a85cd8ed87b848"
+  "date": "2026-12-01",
+  "hash": "f0c9908a086fc298c8acb6a5c51b8a315e9bb3ba"
  },
  "/ko/history/joseon-founding-1392/": {
-  "date": "2026-11-30",
-  "hash": "f82ebf90350dfea73bdb3300988d63fa773549e8"
+  "date": "2026-12-01",
+  "hash": "ffe368c54182e2d79ef32c426c9ea6f0eb4c4964"
  },
  "/ko/history/july4-joint-statement-1972/": {
-  "date": "2026-11-30",
-  "hash": "2b646816b3d8d7d4d97895b0fafb5c2b48b19f18"
+  "date": "2026-12-01",
+  "hash": "d665f52c75621635042a56f76600a1c0185d2755"
  },
  "/ko/history/june-struggle-1987/": {
-  "date": "2026-11-30",
-  "hash": "01e4c79d00a0b78ea883b6b8372a191520182cda"
+  "date": "2026-12-01",
+  "hash": "1519c76a11d82bc4a3fdded9deadbfbb4383190b"
  },
  "/ko/history/korean-empire-1910/": {
-  "date": "2026-11-30",
-  "hash": "d85b99108fe842e6a62be34f94d81f319bf7e095"
+  "date": "2026-12-01",
+  "hash": "93a996f7c5e9b2b6a473433dd44e1da58345c3f7"
  },
  "/ko/history/korean-war-1950/": {
-  "date": "2026-11-30",
-  "hash": "0634ae205ae50988da0502b379b411e660263316"
+  "date": "2026-12-01",
+  "hash": "9093fae96e7f39100e5a9d445887844ec78c1da6"
  },
  "/ko/history/latin-american-independence-1810/": {
-  "date": "2026-11-30",
-  "hash": "50fa33e67103320a3f178faaff3cfc9091de6802"
+  "date": "2026-12-01",
+  "hash": "56cb58fad7d2f4273f7a47b9ebfaf1a7503ca6db"
  },
  "/ko/history/magna-carta-1215/": {
-  "date": "2026-11-30",
-  "hash": "66dcbf260f8d6e433ed440a0c0d51d71a2369ee6"
+  "date": "2026-12-01",
+  "hash": "9704d6e46ffa7cca70d80ea955c5802c7730b090"
  },
  "/ko/history/march-first-movement-1919/": {
-  "date": "2026-11-30",
-  "hash": "205880ed7ab840dbc7fe7562aa84f38aefc9db82"
+  "date": "2026-12-01",
+  "hash": "30b0e26481e3b2e6d1a13e0de99bfdd626e6e97c"
  },
  "/ko/history/marco-polo-1271/": {
-  "date": "2026-11-30",
-  "hash": "c0fb90c00cb614a3fb132de9217a4c7053249e23"
+  "date": "2026-12-01",
+  "hash": "a4c998eee265fd5f6d33ee927f8caf1377cb86f2"
  },
  "/ko/history/may-eighteenth-1980/": {
-  "date": "2026-11-30",
-  "hash": "a057373e0817340df1be4ae1f090bdf78dceecf7"
+  "date": "2026-12-01",
+  "hash": "b0cbe9e93ec8ada375b1cea223c901b0b0601f3b"
  },
  "/ko/history/may-fourth-1919/": {
-  "date": "2026-11-30",
-  "hash": "1fbf2c0a0a26d6943af7f3514acbdb6ea61a7146"
+  "date": "2026-12-01",
+  "hash": "117e71773253bca134b1cc176470ec33ef72b773"
  },
  "/ko/history/meiji-restoration-1868/": {
-  "date": "2026-11-30",
-  "hash": "f29b54099cc2389567ddab4938f88c7e0ec0a490"
+  "date": "2026-12-01",
+  "hash": "08004ab13557170d45de77a1f0447af89c0bcd26"
  },
  "/ko/history/military-coup-1170/": {
-  "date": "2026-11-30",
-  "hash": "3e9ac04c2472f5d75eae14efc14bcc51a67a822e"
+  "date": "2026-12-01",
+  "hash": "b0a9ff0042f04b6064ad3f29cb6834bb349d3351"
  },
  "/ko/history/ming-qing-1644/": {
-  "date": "2026-11-30",
-  "hash": "cb93dcd7c7aa282383a1016d481d98cd26165f17"
+  "date": "2026-12-01",
+  "hash": "4bc9792da8c205eb3a406076841c1c19f808b22e"
  },
  "/ko/history/moon-landing-1969/": {
-  "date": "2026-11-30",
-  "hash": "6d758c8b2ca9094ac9b2c34089ccd0962cc2de57"
+  "date": "2026-12-01",
+  "hash": "8a86aa2b46f3802286ac6cd0570b41b34d9f50ab"
  },
  "/ko/history/norman-conquest-1066/": {
-  "date": "2026-11-30",
-  "hash": "10fc4a5204a74701b5b94b6f0a1e0a5d09821f10"
+  "date": "2026-12-01",
+  "hash": "15f551811eb52c166a42260dd6816028c965660b"
  },
  "/ko/history/olympics-776bc/": {
-  "date": "2026-11-30",
-  "hash": "0b2d4fe1b87428ee5e9940dae40a67a478fa49c2"
+  "date": "2026-12-01",
+  "hash": "8ccb52d943370a0f95d46efb942d299e1826e856"
  },
  "/ko/history/opium-war-1840/": {
-  "date": "2026-11-30",
-  "hash": "b28c94d1dee6728c551947d5a2d8d79b7e9347e3"
+  "date": "2026-12-01",
+  "hash": "036614b5e1d581c41cd95fd4e3ac771f4fa559c3"
  },
  "/ko/history/panama-canal-1914/": {
-  "date": "2026-11-30",
-  "hash": "585917e97f48b8631579d1d7e88471314b8cf272"
+  "date": "2026-12-01",
+  "hash": "2af1b2db778ee1c39b57ab913ed9e5db17cd987a"
  },
  "/ko/history/prc-founding-1949/": {
-  "date": "2026-11-30",
-  "hash": "2663b2ec61f352e30a6775b95aacf78cf6d5bc01"
+  "date": "2026-12-01",
+  "hash": "3251a8f386ae1361dea0bf1d7b3b17bd19769aab"
  },
  "/ko/history/qin-unification-221bc/": {
-  "date": "2026-11-30",
-  "hash": "d029035464d3ef76e6ec70d9bf383a039f2a50f9"
+  "date": "2026-12-01",
+  "hash": "f8c02d80794050d75588df6fe6a806c0393cef33"
  },
  "/ko/history/reformation-1517/": {
-  "date": "2026-11-30",
-  "hash": "bca62ce34fef4da7f597e755510ddd1b11f6474a"
+  "date": "2026-12-01",
+  "hash": "8634a4ebf926bc1827c9829d0047b817aa50ae81"
  },
  "/ko/history/rok-government-1948/": {
-  "date": "2026-11-30",
-  "hash": "d289529ce070744c7646d908ed4db568eb600368"
+  "date": "2026-12-01",
+  "hash": "9e46d7248a4a27454f2d31f5051b4ff713ed74a1"
  },
  "/ko/history/rome-founding-753bc/": {
-  "date": "2026-11-30",
-  "hash": "0e7c977139f84da1423aa5c705a1e34428b88f0f"
+  "date": "2026-12-01",
+  "hash": "b8982eb0ad9afd7d2380d5d736efdfd9d6eaa90f"
  },
  "/ko/history/russian-revolution-1917/": {
-  "date": "2026-11-30",
-  "hash": "22056455995eedfdd0bfc130003ebb2e40210c8b"
+  "date": "2026-12-01",
+  "hash": "e471e0351ee002e835064b0a419687150802fcaf"
  },
  "/ko/history/sekigahara-1600/": {
-  "date": "2026-11-30",
-  "hash": "bf3f32ed72c8a7d45a649e9225c7abd400ffd489"
+  "date": "2026-12-01",
+  "hash": "1985c517e255fec9299b1e7925f2a8d882118aa0"
  },
  "/ko/history/seohui-diplomacy-993/": {
-  "date": "2026-11-30",
-  "hash": "7c8fb931cba1d840e820e9cd2d9cafe0005a8c4d"
+  "date": "2026-12-01",
+  "hash": "dc49ede14b829dc6ec0fdf282fa56084931db1de"
  },
  "/ko/history/silk-road-139bc/": {
-  "date": "2026-11-30",
-  "hash": "cd51410c9176f46241f68c19ae8a936d41b7feca"
+  "date": "2026-12-01",
+  "hash": "cc6213284aaaf72c5c1afd1fb4b1d4495c42434a"
  },
  "/ko/history/silla-unification-676/": {
-  "date": "2026-11-30",
-  "hash": "f50fc0453960594bfabc04aa9ee9ed40f953559a"
+  "date": "2026-12-01",
+  "hash": "96c16a2366430c1cd0de7e3cf7c3216e00aacb0d"
  },
  "/ko/history/south-africa-1994/": {
-  "date": "2026-11-30",
-  "hash": "af0abda808a63d474984c863f79ba3fe8557d9d8"
+  "date": "2026-12-01",
+  "hash": "bfaad8d8c2b971118fbf3d6fff851ba4be9add92"
  },
  "/ko/history/spanish-armada-1588/": {
-  "date": "2026-11-30",
-  "hash": "409d069e67970f7ef1fc78de76d3c3ace1801483"
+  "date": "2026-12-01",
+  "hash": "50d1e2578e61419d124eda7afa3bc7d21ce1fe37"
  },
  "/ko/history/tang-dynasty-618/": {
-  "date": "2026-11-30",
-  "hash": "48e5234600811743eeb86f900f69f433bbad9e10"
+  "date": "2026-12-01",
+  "hash": "45df03e640f4134bc354125e87d95c1361827f47"
  },
  "/ko/history/vasco-da-gama-1498/": {
-  "date": "2026-11-30",
-  "hash": "5bb7f30cbf02d08b5d71007da25fd9d38606d1f5"
+  "date": "2026-12-01",
+  "hash": "d99f674cecca74118568f33c1ed36e0bc80026be"
  },
  "/ko/history/waterloo-1815/": {
-  "date": "2026-11-30",
-  "hash": "fc749d77aa1c28b15782177dd6a413dfbf8f38fa"
+  "date": "2026-12-01",
+  "hash": "186b83b119e86dabb40945a2cf668bcd59ee1241"
  },
  "/ko/history/world-cup-2002/": {
-  "date": "2026-11-30",
-  "hash": "9c671a5e5883821b12ec770cdb7a6dfb3d40a5b0"
+  "date": "2026-12-01",
+  "hash": "0bb59bf2c89c26df484104705b5db81398ae3780"
  },
  "/ko/history/world-war-one-1914/": {
-  "date": "2026-11-30",
-  "hash": "5945ed10bcac31ae8387d51a8ad4801c60d5efe0"
+  "date": "2026-12-01",
+  "hash": "516867941f3ce6c8894e949e386cfb88ab596e9c"
  },
  "/ko/history/xinhai-revolution-1911/": {
-  "date": "2026-11-30",
-  "hash": "c860d6abbd2086b6204b04bace3074ec18802570"
+  "date": "2026-12-01",
+  "hash": "218d6e3947d3f45dc7e7f35883ce77fd45a79ee0"
+ },
+ "/ko/japanese/": {
+  "date": "2026-12-01",
+  "hash": "b548f007b2470eb1c8ef9e5d9d122819913d3947"
+ },
+ "/ko/japanese/asking-directions/": {
+  "date": "2026-12-01",
+  "hash": "2432615ef85baa61dc37636f555a9232cf47b7c3"
+ },
+ "/ko/japanese/at-a-hotel/": {
+  "date": "2026-12-01",
+  "hash": "737aa0bb949491cc9551797ee253da2993accb6a"
+ },
+ "/ko/japanese/at-a-restaurant/": {
+  "date": "2026-12-01",
+  "hash": "f855c2d87e1776078637cd40d881da5994da0f6d"
+ },
+ "/ko/japanese/convenience-store/": {
+  "date": "2026-12-01",
+  "hash": "17fae29a186ac58c42af6a863ed9b39e67e35aa5"
+ },
+ "/ko/japanese/dakuon-youon/": {
+  "date": "2026-12-01",
+  "hash": "b8e2304625e0b29d020e71e2fa724393aa76ec12"
+ },
+ "/ko/japanese/greetings/": {
+  "date": "2026-12-01",
+  "hash": "28cfae0c73c0e2f4c6270531f10c92916de0f6a3"
+ },
+ "/ko/japanese/hiragana/": {
+  "date": "2026-12-01",
+  "hash": "c7c0212945943fe001645cf1a4bbd2f02ca5a88f"
+ },
+ "/ko/japanese/japanese-scripts/": {
+  "date": "2026-12-01",
+  "hash": "c8a9d7b95340f1efbe34f0180766684e95302095"
+ },
+ "/ko/japanese/katakana/": {
+  "date": "2026-12-01",
+  "hash": "c84e3b2f51575039671067acabb4b42f463f183f"
+ },
+ "/ko/japanese/self-introduction/": {
+  "date": "2026-12-01",
+  "hash": "3c22fb26c8ff94c05d3045ec1f9bf904db54469f"
+ },
+ "/ko/japanese/shopping/": {
+  "date": "2026-12-01",
+  "hash": "693333fa2373f888c67e1d742d0853ccd8f2dca5"
+ },
+ "/ko/japanese/sokuon-long-vowels/": {
+  "date": "2026-12-01",
+  "hash": "bc9d010a2eaf737691921962bffdba5cb560875e"
+ },
+ "/ko/japanese/taking-the-train/": {
+  "date": "2026-12-01",
+  "hash": "2559c0f494fc92a49223ad5dacc1a6df5ab1a094"
  },
  "/ko/news/": {
   "date": "2026-12-01",
-  "hash": "3f0e21b41a667082d9d7369e026734d42f3e2255"
+  "hash": "1ea6539eb5f6792b7cacacc322d48325be66a3bf"
  },
  "/ko/news/archive/": {
   "date": "2026-12-01",
-  "hash": "c1135b9ba1a917932ccd1a1cd68162c9d4562a2b"
+  "hash": "53e42103e4e16e625726d8bdf397621c1609d730"
  },
  "/ko/play/": {
-  "date": "2026-11-30",
-  "hash": "3976c6f987692664db5522711648cca0b2bc29cf"
+  "date": "2026-12-01",
+  "hash": "a958c823871dc5db35722cb866a1ec4c5d5a4ed6"
  },
  "/ko/play/capital-quiz/": {
   "date": "2026-11-30",
@@ -444,140 +500,144 @@
   "hash": "731358d9bed947bf1f7b57a01555a57747b08869"
  },
  "/ko/play/hilltop-roll/": {
-  "date": "2026-11-30",
-  "hash": "b008009bdcd38d96ece7e23f3c4973809943261e"
+  "date": "2026-12-01",
+  "hash": "69494438bc2d1e767600bd92d1441b690df8a3d6"
  },
  "/ko/play/history-timeline/": {
-  "date": "2026-11-30",
-  "hash": "889f722aed3244ca08950ae754167d460875b2b6"
+  "date": "2026-12-01",
+  "hash": "20631ebc2e89f56d68d31ad7765cacbe9114b69c"
  },
  "/ko/play/history-timeline/events/": {
-  "date": "2026-11-30",
-  "hash": "d3ca1d67fb72a9154af20b3952bb735629569e4f"
+  "date": "2026-12-01",
+  "hash": "474177bebbd9c5bfedc2a04ffb246112506a11ac"
+ },
+ "/ko/play/kana-quiz/": {
+  "date": "2026-12-01",
+  "hash": "7679858dec786a916594df47045108f1019cf2b6"
  },
  "/ko/play/lantern-lights/": {
-  "date": "2026-11-30",
-  "hash": "d14c88f531ebbfd9cc39a0ddc519c759dfab5851"
+  "date": "2026-12-01",
+  "hash": "9a32d523602f1aaa0b8582ccc3e6bb6c39a9e788"
  },
  "/ko/play/pass-or-splash/": {
-  "date": "2026-11-30",
-  "hash": "b4364d7f4df4c49e90b79cd0737610d4a0f5f1e6"
+  "date": "2026-12-01",
+  "hash": "43e731554f674d7efb05be5679f61c16f977dc7e"
  },
  "/ko/play/pin-the-map/": {
-  "date": "2026-11-30",
-  "hash": "986de4e38f255fdfe73f089af4e4f96875e65343"
+  "date": "2026-12-01",
+  "hash": "278037234cd596070d4b53c9f186350dc857f659"
  },
  "/ko/play/updraft/": {
-  "date": "2026-11-30",
-  "hash": "3cfd1cb54ce2542dd40df121ac85046f51918285"
+  "date": "2026-12-01",
+  "hash": "d1c91786280c0546757f4a219591be0df03f713f"
  },
  "/ko/privacy/": {
-  "date": "2026-11-30",
-  "hash": "4084c5f8b5b7f6ac1b23199b03d2381421334859"
+  "date": "2026-12-01",
+  "hash": "203594d8043b76f69389f16192f583aadf2f5b45"
  },
  "/ko/support/": {
-  "date": "2026-11-30",
-  "hash": "d46e6e9bb8bef5190c45894943fc42ccd76037ce"
+  "date": "2026-12-01",
+  "hash": "4b91c3ab4aa5e9f87ad89e72af2246deaa85fd4d"
  },
  "/ko/terms/": {
-  "date": "2026-11-30",
-  "hash": "8ca6cf65fd4db1be563a13e96b59210d13a55a42"
+  "date": "2026-12-01",
+  "hash": "80b74dd58041be297800bc6a1dfb423cbdc0462c"
  },
  "/learn/": {
   "date": "2026-12-01",
   "hash": "6c5817fc0b155a08fd65248c932a5d198c98473d"
  },
  "/learn/batchim/": {
-  "date": "2026-11-30",
-  "hash": "e887ccae481f548d3a4fa40a262b90e562d77ead"
+  "date": "2026-12-01",
+  "hash": "695243bf804d863aff0f7d09e933220ed3adef22"
  },
  "/learn/days-and-dates/": {
-  "date": "2026-11-30",
-  "hash": "935905ad11f9a6492ca7d7a15509a9dce6ba7d1d"
+  "date": "2026-12-01",
+  "hash": "249cb543253c2a5b84d04d8eacc292bd29c35fc6"
  },
  "/learn/getting-around/": {
-  "date": "2026-11-30",
-  "hash": "71f4c8d2c0a3d78748f9d6268aaf4b778763285b"
+  "date": "2026-12-01",
+  "hash": "21540bfba60ffdfe1139fd83dac6531e4354f2ff"
  },
  "/learn/hospital-and-pharmacy/": {
   "date": "2026-12-01",
-  "hash": "7b697a8b35dc9e98bf046db33a78e1d96b5b9f4f"
+  "hash": "65adbe8abbdc245232495fc4f1caa102dba9c559"
  },
  "/learn/how-hangul-works/": {
-  "date": "2026-11-30",
-  "hash": "cb92cf722caa2fe9c55f2d381a9c95da5e6a5253"
+  "date": "2026-12-01",
+  "hash": "2f23861c90b8f466ea389b94838612e6221c90eb"
  },
  "/learn/introducing-yourself/": {
-  "date": "2026-11-30",
-  "hash": "86208a838cec247e02ea1d289b9f312e49401348"
+  "date": "2026-12-01",
+  "hash": "60dae402f798da0e4616f4bd2e15922c1a023114"
  },
  "/learn/korean-consonants/": {
-  "date": "2026-11-30",
-  "hash": "69c69c58244d9bff739aeb3241afaf9c7752aa21"
+  "date": "2026-12-01",
+  "hash": "d96b8417f3b9076b33ca3fdbf703151cb3c9a9e9"
  },
  "/learn/korean-family-terms/": {
-  "date": "2026-11-30",
-  "hash": "f39c8e3c722040572cc973295f8b81ddf55c31e1"
+  "date": "2026-12-01",
+  "hash": "5e82c95116b3150662d2e101a6524ce94391f11d"
  },
  "/learn/korean-greetings/": {
-  "date": "2026-11-30",
-  "hash": "7bdd2b4e416c6a668280d7009830054d2c7b1681"
+  "date": "2026-12-01",
+  "hash": "0d75151a821ebb4d948e5e97fe232abee06430a0"
  },
  "/learn/korean-numbers/": {
-  "date": "2026-11-30",
-  "hash": "ee9ce291199edf02025a980b8c882c69910f273c"
+  "date": "2026-12-01",
+  "hash": "edcd1400ea34476a515a7548640d4ac3a91b348b"
  },
  "/learn/korean-politeness/": {
-  "date": "2026-11-30",
-  "hash": "40ef438b284460c43d7763802701036a02aaaf2d"
+  "date": "2026-12-01",
+  "hash": "2586a75022b3887cb32b9f1d865b1807becf9dd5"
  },
  "/learn/korean-question-words/": {
   "date": "2026-12-01",
-  "hash": "2c1c45003ec719cb2e674ac6838d199b826409d8"
+  "hash": "3f52463161b72622679035e712f47de6e8f4b97d"
  },
  "/learn/korean-vowels/": {
-  "date": "2026-11-30",
-  "hash": "df963cf1bda25f838ff9afdbf05b4c48610845c9"
+  "date": "2026-12-01",
+  "hash": "5e1ec2a3fdecb5d06d0715a3902ceff0eb9f89eb"
  },
  "/learn/ordering-at-a-restaurant/": {
-  "date": "2026-11-30",
-  "hash": "2580c930e2b019cdb8b2994ce01384a677a08b67"
+  "date": "2026-12-01",
+  "hash": "d39e5c517066d18c8ba0c1678eb83c2128ffb2bd"
  },
  "/learn/past-tense/": {
   "date": "2026-12-01",
-  "hash": "0b02698967a73c01a00a83ae0a09d17242e86c13"
+  "hash": "4aff8b64ae7892b137f13db4962d328c19880371"
  },
  "/learn/plain-aspirated-tense/": {
-  "date": "2026-11-30",
-  "hash": "f56349db0fc1ece5e0ada74ba970afb95a421cf3"
+  "date": "2026-12-01",
+  "hash": "654de8ec690d9d4b1d28be2462bc887a17767b41"
  },
  "/learn/polite-present-tense/": {
   "date": "2026-12-01",
-  "hash": "485261ff123d7c94b81d2b23986e75302d5b010a"
+  "hash": "d26c1585e7b362dc04c0f1e2a3d121e72613ff94"
  },
  "/learn/shopping-in-korean/": {
-  "date": "2026-11-30",
-  "hash": "f2980ec1ee15706f31108fa48f039e870236e394"
+  "date": "2026-12-01",
+  "hash": "91afe112c9214330e28b6553c001bb320dedba16"
  },
  "/learn/topic-and-subject-particles/": {
-  "date": "2026-11-30",
-  "hash": "ac9478a810fe5cf0008cbbaa8d374acc262c7f1c"
+  "date": "2026-12-01",
+  "hash": "57db1365fb3c562a9d796c8542cae7db1e7ef08e"
  },
  "/learn/two-week-plan/": {
-  "date": "2026-11-30",
-  "hash": "02ecc37e5ec162e80cc0bb47186dbe34899ba1b4"
+  "date": "2026-12-01",
+  "hash": "a12bcd11523db0de08eafc6c7376e1d62c6253f6"
  },
  "/learn/weather-and-seasons/": {
-  "date": "2026-11-30",
-  "hash": "ca95c9e4c786753b6d26257c64e2f1352f8508fb"
+  "date": "2026-12-01",
+  "hash": "e088cdbda88a9e060991583e42fc82b8646ed403"
  },
  "/news/": {
   "date": "2026-12-01",
-  "hash": "745e9ce4ffaeaa5f5433ce5c66492d2eba16b03a"
+  "hash": "1ef0be02ba415572a2379e4254914fb99eea3d2e"
  },
  "/news/archive/": {
   "date": "2026-12-01",
-  "hash": "94df8e35a89f0a876bf01506d34cf42f1ecc9677"
+  "hash": "d915c447b7c04946eb38280465a423eb6ba3be6a"
  },
  "/play/": {
   "date": "2026-11-30",
