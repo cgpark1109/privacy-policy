@@ -6,6 +6,7 @@ import html
 import json
 import os
 import re
+import shutil
 import sys
 from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime
@@ -68,10 +69,12 @@ ICON_SPEAK = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5
 # Plays {{say:...}} words with the browser's Korean voice ({{ja:...}}: Japanese voice); buttons are hidden where speech
 # isn't available, and Japanese ones where the browser has no Japanese voice.
 SAY_SCRIPT = """<script>(function(){var d=document.documentElement;
-if(!('speechSynthesis' in window)){d.classList.add('no-tts');return;}
+if(!('speechSynthesis' in window)){d.classList.add('no-tts');}else{
 function v(){var l=speechSynthesis.getVoices();if(l.length)d.classList.toggle('no-ja-tts',!l.some(function(x){return /^ja/i.test(x.lang);}));}
-v();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',v);
+v();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',v);}
 document.addEventListener('click',function(ev){var b=ev.target.closest('.say');if(!b)return;
+var f=b.getAttribute('data-audio');if(f){if(window.__sayAudio)window.__sayAudio.pause();window.__sayAudio=new Audio(f);window.__sayAudio.play();return;}
+if(!('speechSynthesis' in window))return;
 var u=new SpeechSynthesisUtterance(b.getAttribute('data-say'));u.lang=b.getAttribute('data-lang')||'ko-KR';u.rate=0.8;
 speechSynthesis.cancel();speechSynthesis.speak(u);});})();</script>"""
 # Japanese text on the Japanese guides and Kana Quiz uses Noto Sans JP (Japanese glyph shapes for kanji).
@@ -155,6 +158,25 @@ def build_feed(path, title, description, link, items, lang):
         f.write(xml)
 
 
+# Recorded Japanese audio: _src/japanese/audio/<key>.mp3, made by _src/japanese/make_audio.py (Google Cloud
+# Text-to-Speech). A {{ja:...}} button plays its file when there is one, and the browser's Japanese voice otherwise.
+JA_AUDIO_SRC = os.path.join(os.path.dirname(__file__), "japanese", "audio")
+JA_AUDIO_USED = set()
+
+
+def ja_audio_key(text):
+    return hashlib.sha1(text.strip().encode("utf-8")).hexdigest()[:12]
+
+
+def ja_audio(text):
+    """ data-audio="..." for a Japanese listen button, if its recording exists (and remember it for copying)."""
+    key = ja_audio_key(text)
+    if not os.path.exists(os.path.join(JA_AUDIO_SRC, key + ".mp3")):
+        return ""
+    JA_AUDIO_USED.add(key)
+    return f' data-audio="/ko/japanese/audio/{key}.mp3"'
+
+
 def load_articles(section="learn", lang="en"):
     """Hangul guides: _src/learn/<slug>.html, each starting with an HTML comment holding JSON metadata
     (title, description, date, updated, order). {{say:한글}} becomes a listen button."""
@@ -175,7 +197,7 @@ def load_articles(section="learn", lang="en"):
                       lambda k: f'<button type="button" class="say" data-say="{e(k.group(1))}" aria-label="{listen}: {e(k.group(1))}">{ICON_SPEAK}</button>',
                       m.group(2))
         body = re.sub(r"\{\{ja:([^}]+)\}\}",
-                      lambda k: f'<button type="button" class="say" data-say="{e(k.group(1))}" data-lang="ja-JP" lang="ja" '
+                      lambda k: f'<button type="button" class="say" data-say="{e(k.group(1))}" data-lang="ja-JP" lang="ja"{ja_audio(k.group(1))} '
                                 f'aria-label="{listen}: {e(k.group(1))}">{ICON_SPEAK}</button>',
                       body)
         text = re.sub(r"<[^>]+>", " ", body)
@@ -944,16 +966,25 @@ def build_japanese():
     t = UI["ko"]
     base = url("ko", "japanese/")
     paras = "".join(f"<p>{e(p)}</p>" for p in t["japanese_intro"])
-    cards = chr(10).join(article_card(a, "ko", base, "ko") for a in JAPANESE)
+    topics = {k: (name, lead) for k, name, lead in t["japanese_topics"]}
+    for a in JAPANESE:
+        if a.get("topic") not in topics:
+            sys.exit(f"_src/japanese/{a['slug']}.html needs a \"topic\": one of {', '.join(topics)}")
+    groups = [(k, name, lead, [a for a in JAPANESE if a["topic"] == k]) for k, name, lead in t["japanese_topics"]]
+    groups = [g for g in groups if g[3]]
+    jump = "".join(f'<a href="#topic-{k}">{e(name)} <span>{len(items)}</span></a>' for k, name, lead, items in groups)
+    sections = "".join(f"""
+<section class="section container" id="topic-{k}" data-group>
+  <div class="section-head"><h2>{e(name)}</h2><p>{e(t['japanese_count'].format(n=len(items)))}</p></div>
+  <p class="group-lead">{e(lead)}</p>
+  <div class="guide-list">
+{chr(10).join(article_card(a, "ko", base, "ko") for a in items)}
+  </div>
+</section>""" for k, name, lead, items in groups)
     body = f"""<section class="container"><h1 class="page-title">{e(t['japanese_title'])}</h1>
 <p class="page-lead">{e(t['japanese_lead'])}</p></section>
 <section class="section container"><div class="card prose">{paras}</div></section>
-<section class="section container">
-  <div class="section-head"><h2>{e(t['japanese_list'])}</h2><p>{e(t['japanese_count'].format(n=len(JAPANESE)))}</p></div>
-  <div class="guide-list">
-{cards}
-  </div>
-</section>
+<section class="section container"><nav class="jump" aria-label="{e(t['japanese_list'])}">{jump}</nav></section>{sections}
 <section class="section container">{kana_quiz_card()}</section>"""
     og = "/play/kana-quiz/og-image.png"
     page("ko", "japanese/", t["japanese_title"], t["japanese_desc"].format(n=len(JAPANESE)), body, active="japanese",
@@ -968,7 +999,8 @@ def build_japanese():
         if nxt:
             pager += f'<a class="next" href="{base}{nxt["slug"]}/"><span>{e(t["next_article"])} →</span>{e(nxt["title"])}</a>'
         path = f"japanese/{a['slug']}/"
-        nav, crumbs_ld = breadcrumbs("ko", [(t["japanese_title"], base), (a["title"], None)])
+        nav, crumbs_ld = breadcrumbs("ko", [(t["japanese_title"], base), (topics[a["topic"]][0], f"{base}#topic-{a['topic']}"),
+                                            (a["title"], None)])
         body = f"""<section class="container article-head">
   {nav}
   <h1 class="page-title">{e(a['title'])}</h1>
@@ -979,7 +1011,7 @@ def build_japanese():
 </article></section>
 <section class="section container">{kana_quiz_card(a["slug"])}</section>
 <section class="section container"><nav class="pager">{pager}</nav></section>
-{related_section(t["related_japanese"], chr(10).join(article_card(x, "ko", base, "ko") for x in related(JAPANESE, a)))}"""
+{related_section(t["related_japanese"], chr(10).join(article_card(x, "ko", base, "ko") for x in related([x for x in JAPANESE if x["topic"] == a["topic"]], a)))}"""
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"],
               "description": a["description"], "inLanguage": "ko",
               "datePublished": a["date"], "dateModified": a.get("updated", a["date"]),
@@ -991,6 +1023,17 @@ def build_japanese():
              head_extra=ld_json(ld) + crumbs_ld + JA_FONT + SAY_SCRIPT, og_image=og)
         urls.append(url("ko", path))
     return urls
+
+
+def copy_ja_audio():
+    """Copies the recordings used by the Japanese guides and Kana Quiz to /ko/japanese/audio/ (and removes old ones)."""
+    out = os.path.join(ROOT, "ko", "japanese", "audio")
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    if JA_AUDIO_USED:
+        os.makedirs(out)
+        for key in sorted(JA_AUDIO_USED):
+            shutil.copyfile(os.path.join(JA_AUDIO_SRC, key + ".mp3"), os.path.join(out, key + ".mp3"))
 
 
 def build_kana_quiz():
@@ -1006,6 +1049,15 @@ def build_kana_quiz():
         ver[name] = hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
     t = UI["ko"]
     jp = url("ko", "japanese/")
+    # recordings for the kana and words in the quiz (same texts as quiz_texts() in _src/japanese/make_audio.py)
+    quiz_src = open(os.path.join(ROOT, "_src", "kana_quiz", "app.js"), encoding="utf-8").read()
+    quiz_texts = set(re.findall(r"'([\u3040-\u30ffー]+)'", quiz_src)) | {b + y for b in "きしちにひみりぎじびぴ" for y in "ゃゅょ"}
+    audio = {}
+    for text in sorted(quiz_texts):
+        attr = ja_audio(text)
+        if attr:
+            audio[text] = f"/ko/japanese/audio/{ja_audio_key(text)}.mp3"
+    audio_js = f"<script>window.KANA_AUDIO={json.dumps(audio, ensure_ascii=False)};</script>" if audio else ""
 
     def guide_link(slug):
         a = next((x for x in JAPANESE if x["slug"] == slug), None)
@@ -1042,7 +1094,7 @@ def build_kana_quiz():
           "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": True,
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
           "publisher": {"@type": "Organization", "name": STUDIO["name"], "url": STUDIO["domain"] + "/"}}
-    head = (JA_FONT + f'<link rel="stylesheet" href="/play/kana-quiz/quiz.css?v={ver["quiz.css"]}">'
+    head = (JA_FONT + audio_js + f'<link rel="stylesheet" href="/play/kana-quiz/quiz.css?v={ver["quiz.css"]}">'
             f'<link rel="stylesheet" href="/play/kana-quiz/kana.css?v={ver["kana.css"]}">'
             f'<script src="/play/kana-quiz/app.js?v={ver["app.js"]}" defer></script>' + ld_json(ld)
             + breadcrumbs("ko", [(t["play_title"], url("ko", "play/")), ("가나 퀴즈", None)])[1])
@@ -1548,6 +1600,7 @@ def main():
     urls += build_history()
     urls += build_japanese()
     urls += build_kana_quiz()
+    copy_ja_audio()
     urls += ["/learn/"] + [f"/learn/{a['slug']}/" for a in ARTICLES]
     build_404()
     for lang in LANGS:

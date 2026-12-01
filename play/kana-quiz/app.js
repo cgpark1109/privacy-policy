@@ -157,16 +157,25 @@
     return a;
   }
   function sound(x) { return x.r + ' · ' + x.h; }
-  // Japanese audio only where the browser has a Japanese voice (otherwise it would read the kana with another voice)
-  var canSpeak = false;
+  // Audio: a recording from window.KANA_AUDIO (made by _src/japanese/make_audio.py) when there is one, otherwise the
+  // browser's Japanese voice, only where the browser has one (it would read the kana with another voice).
+  var RECORDED = window.KANA_AUDIO || {};
+  var hasVoice = false, player = null;
+  function canSpeak(text) { return !!RECORDED[text] || hasVoice; }
   function checkVoices() {
     if (!('speechSynthesis' in window)) return;
-    var had = canSpeak;
-    canSpeak = speechSynthesis.getVoices().some(function (v) { return /^ja/i.test(v.lang); });
-    if (canSpeak !== had && S.screen === 'quiz') render();
+    var had = hasVoice;
+    hasVoice = speechSynthesis.getVoices().some(function (v) { return /^ja/i.test(v.lang); });
+    if (hasVoice !== had && S.screen === 'quiz') render();
   }
   function speak(text) {
-    if (!canSpeak) return;
+    if (RECORDED[text]) {
+      if (player) player.pause();
+      player = new Audio(RECORDED[text]);
+      player.play();
+      return;
+    }
+    if (!hasVoice) return;
     var u = new SpeechSynthesisUtterance(text);
     u.lang = 'ja-JP';
     u.rate = 0.8;
@@ -268,12 +277,12 @@
     var fb = '';
     if (answered) {
       var ok = S.picked === q.answer;
-      var hear = canSpeak ? '<button class="hq-say small" data-action="say-answer" aria-label="정답 듣기">' + SPEAKER + '</button>' : '';
+      var hear = canSpeak(q.item.k) ? '<button class="hq-say small" data-action="say-answer" aria-label="정답 듣기">' + SPEAKER + '</button>' : '';
       fb = '<div class="hq-feedback ' + (ok ? 'ok' : 'bad') + '" id="hq-fb"><p class="verdict">' + (ok ? '정답!' : '아쉬워요.') + hear + '</p>' +
         '<p>' + esc(explain(st, q.item)) + '</p>' +
         '<button class="btn" id="hq-next" data-action="next">' + (S.i + 1 < S.qs.length ? '다음' : '결과 보기') + '</button></div>';
     }
-    var sayBtn = p.say && canSpeak ? '<button class="hq-say" data-action="say" aria-label="듣기">' + SPEAKER + '</button>' : '';
+    var sayBtn = p.say && canSpeak(p.say) ? '<button class="hq-say" data-action="say" aria-label="듣기">' + SPEAKER + '</button>' : '';
     return '<div class="hq-quiz"><div class="hq-top"><button class="hq-back" data-action="home">← 단계 목록</button>' +
       '<span class="hq-where">' + (S.stage + 1) + '단계: ' + esc(st.title) + ' · ' + (S.i + 1) + '/' + S.qs.length + '</span></div>' +
       '<div class="hq-dots" aria-hidden="true">' + dots + '</div>' +
