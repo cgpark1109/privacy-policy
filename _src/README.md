@@ -25,6 +25,17 @@ World history reading (/ko/history/, Korean only): one file per article in `_src
 format as the Hangul guides. It appears in the Korean menu and on the Korean home page. Set each article's
 "order" to the year it is about, so the series lists in date order.
 
+Japanese basics (/ko/japanese/, Korean only, for Korean speakers): one file per article in `_src/japanese/<slug>.html`, in
+the same format as the Hangul guides; "order" sets the list order. Write `{{ja:かな}}` for a listen button that reads the
+Japanese with the browser's Japanese voice (hidden where the browser has none). It appears in the Korean menu ("일본어")
+and as a card on the Korean home page. Articles with a future "date" are published by the scheduled build.
+
+Kana Quiz (/ko/play/kana-quiz/, Korean only): script `_src/kana_quiz/app.js`, styles = the Hangul Quiz `quiz.css` plus
+`_src/kana_quiz/kana.css`, all copied to `play/kana-quiz/` by `build_kana_quiz()`. Its stage list must match `KQ_STAGES`
+in build.py, and `KQ_GUIDE_STAGES` links each guide to its stages. `"ko_only": True` in WEB_GAMES keeps it off the
+English pages. After changing the look, run `node _src/kana_quiz/make_images.js` to redraw og-image.png and
+apple-touch-icon.png.
+
 sitemap.xml lastmod: each build hashes every page in the sitemap (ignoring the stylesheet version and the footer's
 site-wide date) and compares it with `_src/lastmod.json`. Pages whose content changed get today's date; the rest keep
 their recorded date. Commit `_src/lastmod.json` together with the rebuilt site.

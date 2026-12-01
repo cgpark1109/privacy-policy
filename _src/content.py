@@ -169,7 +169,7 @@ UI = {
         "home_more_learn": "Learn Hangul: 한국어를 배우는 외국인을 위한 영어 한글 가이드예요. 한글 퀴즈로 연습할 수 있어요.",
         "home_more_history": "세계사의 흐름을 바꾼 순간들을 한 편씩 풀어 쓴 읽을거리예요. 연표 맞추기 게임과 이어져 있어요.",
         "home_desc": "ggook's studio는 잠깐 즐기고 매일 다시 찾고 싶은 무료 모바일 게임과 학습 앱을 만듭니다. 설치 없이 하는 브라우저 게임과 세계사 읽을거리도 함께 소개해요.",
-        "play_desc": "설치 없이 브라우저에서 바로 하는 무료 게임 모음이에요. 지도 핀 꽂기, 랜턴 잇기, Pass or Splash, Updraft, Hilltop Roll, 한글 퀴즈, 국기 퀴즈, 수도 퀴즈, 연표 맞추기를 휴대폰, 태블릿, 컴퓨터에서 가입 없이 즐겨 보세요.",
+        "play_desc": "설치 없이 브라우저에서 바로 하는 무료 게임 모음이에요. 지도 핀 꽂기, 랜턴 잇기, Pass or Splash, Updraft, Hilltop Roll, 한글 퀴즈, 가나 퀴즈, 국기 퀴즈, 수도 퀴즈, 연표 맞추기를 휴대폰, 태블릿, 컴퓨터에서 가입 없이 즐겨 보세요.",
         "news_archive_desc": "ggook's studio의 지난 소식을 최신순으로 모두 모았어요. 새 게임과 앱 업데이트, 한글 가이드와 세계사 읽을거리 연재 소식을 볼 수 있습니다.",
         "history_desc": "기자의 대피라미드부터 2002년 한일 월드컵까지, 세계사의 흐름을 바꾼 순간 {n}편을 한 편씩 쉽게 풀어 쓴 한국어 세계사 읽을거리 연재입니다.",
         "app_page": "앱 소개",
@@ -234,7 +234,7 @@ UI = {
         "not_found_title": "페이지를 찾을 수 없습니다",
         "not_found_text": "요청하신 페이지가 없습니다.",
         "not_found_try": "이런 곳은 어떠세요",
-        "not_found_play": "지도 핀 꽂기, 랜턴 잇기, Pass or Splash, Updraft, Hilltop Roll, 한글 퀴즈, 국기 퀴즈, 수도 퀴즈, 연표 맞추기를 설치 없이 바로 즐겨 보세요.",
+        "not_found_play": "지도 핀 꽂기, 랜턴 잇기, Pass or Splash, Updraft, Hilltop Roll, 한글 퀴즈, 가나 퀴즈, 국기 퀴즈, 수도 퀴즈, 연표 맞추기를 설치 없이 바로 즐겨 보세요.",
         "not_found_history": "고대부터 현대까지, 세계사의 흐름을 바꾼 순간들을 한 편씩 읽어 보세요.",
         "back_home": "홈으로",
         "rights": "All rights reserved.",
@@ -262,10 +262,25 @@ UI = {
         "home_history_all": "전체 글",
         "prev_article": "이전 글",
         "next_article": "다음 글",
+        "nav_japanese": "일본어",
+        "japanese_title": "일본어 기초",
+        "japanese_lead": "히라가나부터 차근차근, 한국어로 설명하는 일본어 첫걸음입니다.",
+        "japanese_desc": "히라가나, 가타카나, 탁음과 요음, 촉음과 장음까지 한국어 사용자를 위해 쉽게 풀어 쓴 일본어 기초 가이드 {n}편과 브라우저에서 바로 하는 가나 퀴즈입니다.",
+        "japanese_intro": [
+            "일본어 공부는 문자에서 시작합니다. 히라가나와 가타카나를 읽을 수 있으면 교재와 단어장을 혼자서 볼 수 있고, 발음도 훨씬 정확해집니다.",
+            "이 가이드는 한국어 사용자가 헷갈리기 쉬운 발음과 글자를 중심으로 설명합니다. 일본어 옆에는 로마자와 한글로 대략적인 소리를 적었고, 듣기 버튼으로 실제 소리를 들을 수 있습니다. 한 편을 읽은 뒤 가나 퀴즈로 바로 확인해 보세요.",
+        ],
+        "japanese_count": "가이드 {n}편",
+        "japanese_list": "가이드 목록",
+        "related_japanese": "다른 일본어 가이드",
+        "japanese_practice": "퀴즈로 확인하기",
+        "japanese_practice_text": "히라가나부터 단어 읽기까지 10단계로 연습하는 브라우저 게임이에요. 설치 없이 바로 할 수 있어요.",
+        "japanese_quiz_cta": "{n}단계: {name} 연습하기",
+        "home_more_japanese": "히라가나와 가타카나부터 차근차근 배우는 한국어 일본어 기초 가이드예요. 가나 퀴즈와 이어져 있어요.",
         "home_intro_title": "이 사이트에서는",
         "home_intro": "ggook's studio는 서울에 있는 작은 게임 스튜디오입니다. 이 사이트에서 바로 하는 브라우저 게임과 Android 앱으로, 가볍게 즐기는 아케이드·퍼즐 게임과 국기·수도·한국어·세계사 퀴즈 게임을 무료로 만듭니다.",
         "home_points": [
-            ("web", "브라우저 게임", "지도 핀 꽂기, 랜턴 잇기, Pass or Splash, Updraft, Hilltop Roll, 한글 퀴즈, 국기 퀴즈, 수도 퀴즈, 연표 맞추기까지 설치 없이 이 사이트에서 바로 할 수 있는 게임 {web}개가 있습니다."),
+            ("web", "브라우저 게임", "지도 핀 꽂기, 랜턴 잇기, Pass or Splash, Updraft, Hilltop Roll, 한글 퀴즈, 가나 퀴즈, 국기 퀴즈, 수도 퀴즈, 연표 맞추기까지 설치 없이 이 사이트에서 바로 할 수 있는 게임 {web}개가 있습니다."),
             ("games", "앱", "손가락 하나로 즐기는 아케이드·퍼즐 게임부터 한국어·세계사 퀴즈까지, Google Play에서 무료로 받을 수 있는 게임과 학습 앱 {games}개가 있습니다."),
             ("history", "세계사 읽을거리", "연표 맞추기 게임과 이어지는, 세계사의 흐름을 바꾼 순간을 풀어 쓴 글 {history}편이 있습니다."),
         ],
@@ -586,6 +601,14 @@ WEB_GAMES = [
         "ko": {"name": "한글 퀴즈", "short": "한글 자모부터 숫자, 요일, 가족, 인사말까지 12단계로 익혀요. 외국인 학습자를 위해 영어로 진행돼요."},
     },
     {
+        "slug": "kana-quiz",
+        "icon": "/play/kana-quiz/apple-touch-icon.png",
+        "site_page": True,  # built as a site page by build_kana_quiz() in build.py
+        "ko_only": True,  # in Korean, like the Japanese basics guides (/ko/japanese/); not listed on English pages
+        "en": {"name": "Kana Quiz", "short": "Learn hiragana and katakana in ten stages (in Korean)."},
+        "ko": {"name": "가나 퀴즈", "short": "히라가나와 가타카나부터 탁음, 요음, 단어 읽기까지 10단계로 익혀요."},
+    },
+    {
         "slug": "history-timeline",
         "icon": "/play/history-timeline/apple-touch-icon.png",
         "site_page": True,  # built as site pages in both languages by build_timeline() in build.py
@@ -596,6 +619,15 @@ WEB_GAMES = [
 
 # Newest first. Set "draft": True to keep an entry off the site until it's true.
 NEWS = [
+    {
+        "date": "2026-12-01",
+        "game": None,
+        "link": {"href": "/ko/japanese/", "en": "Open the guides (in Korean)", "ko": "일본어 기초 보기"},
+        "en": {"title": "New in Korean: Japanese basics and Kana Quiz",
+               "body": "For Korean speakers learning Japanese: guides to hiragana, katakana and the sounds that trip Korean speakers up, plus Kana Quiz, a ten-stage browser game from single letters to whole words."},
+        "ko": {"title": "새 연재: 일본어 기초와 가나 퀴즈",
+               "body": "일본어를 처음 배우는 분들을 위해 히라가나, 가타카나, 탁음과 요음을 한국어로 풀어 쓴 가이드를 시작했습니다. 글자부터 단어 읽기까지 10단계로 연습하는 브라우저 게임 가나 퀴즈도 함께 열었습니다."},
+    },
     {
         "date": "2026-11-30",
         "game": "reboot-inc",
@@ -2433,6 +2465,9 @@ PLAY_DETAILS = {
     "updraft": {
         "en": "Set the angle, stop the power gauge and throw. Ride updrafts through the park, the city, the sea, the mountains and above the clouds, collect coins and buy six upgrades. A new sky every day.",
         "ko": "각도를 정하고 힘 게이지를 멈춰 던지세요. 상승기류를 타고 공원, 도시, 바다, 산, 구름 위를 지나며 코인을 모으고 업그레이드 6종을 강화해요. 하늘은 매일 바뀌어요.",
+    },
+    "kana-quiz": {
+        "ko": "히라가나와 가타카나 46자, 탁음·반탁음, 요음, 헷갈리는 글자, 단어 읽기까지. 답할 때마다 한국어 사용자를 위한 발음 설명이 나와요.",
     },
     "hangul-quiz": {
         "en": "Vowels, consonants, tense and aspirated sounds, compound vowels, syllables with and without final consonants, real words, then numbers, days, family words and greetings, with a note after every answer.",
