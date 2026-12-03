@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-12-01",
-  "hash": "e2f2dfe56bb36e377469436fa5ea2067494ace75"
+  "date": "2026-12-04",
+  "hash": "90c466526da833ab209ce81e0539eacd7e7d7455"
  },
  "/about/": {
   "date": "2026-11-30",
@@ -472,12 +472,12 @@
   "hash": "2559c0f494fc92a49223ad5dacc1a6df5ab1a094"
  },
  "/ko/news/": {
-  "date": "2026-12-01",
-  "hash": "1ea6539eb5f6792b7cacacc322d48325be66a3bf"
+  "date": "2026-12-04",
+  "hash": "47ba8c5108f0aa7973941ef2f6d9eabd8fb946d2"
  },
  "/ko/news/archive/": {
-  "date": "2026-12-01",
-  "hash": "53e42103e4e16e625726d8bdf397621c1609d730"
+  "date": "2026-12-04",
+  "hash": "3840caaaf35138fa237fa98de6a7087c593d0c78"
  },
  "/ko/play/": {
   "date": "2026-12-01",
@@ -544,8 +544,8 @@
   "hash": "80b74dd58041be297800bc6a1dfb423cbdc0462c"
  },
  "/learn/": {
-  "date": "2026-12-01",
-  "hash": "6c5817fc0b155a08fd65248c932a5d198c98473d"
+  "date": "2026-12-04",
+  "hash": "81804cf64e3b0f0b0f02a11fe2e393ecad647772"
  },
  "/learn/batchim/": {
   "date": "2026-12-01",
@@ -560,16 +560,16 @@
   "hash": "21540bfba60ffdfe1139fd83dac6531e4354f2ff"
  },
  "/learn/hospital-and-pharmacy/": {
-  "date": "2026-12-01",
-  "hash": "65adbe8abbdc245232495fc4f1caa102dba9c559"
+  "date": "2026-12-04",
+  "hash": "f5c2365be81d4ef8faee28bde4bff8da1c57b148"
  },
  "/learn/how-hangul-works/": {
   "date": "2026-12-01",
   "hash": "2f23861c90b8f466ea389b94838612e6221c90eb"
  },
  "/learn/introducing-yourself/": {
-  "date": "2026-12-01",
-  "hash": "60dae402f798da0e4616f4bd2e15922c1a023114"
+  "date": "2026-12-04",
+  "hash": "7b01351b4cb3987ec586cbfb4e1500e2e52e3380"
  },
  "/learn/korean-consonants/": {
   "date": "2026-12-01",
@@ -599,13 +599,17 @@
   "date": "2026-12-01",
   "hash": "5e1ec2a3fdecb5d06d0715a3902ceff0eb9f89eb"
  },
+ "/learn/making-plans/": {
+  "date": "2026-12-04",
+  "hash": "8d6e75cbbd12fc6a0f87b2152df55d5ff20dff47"
+ },
  "/learn/ordering-at-a-restaurant/": {
   "date": "2026-12-01",
   "hash": "d39e5c517066d18c8ba0c1678eb83c2128ffb2bd"
  },
  "/learn/past-tense/": {
-  "date": "2026-12-01",
-  "hash": "4aff8b64ae7892b137f13db4962d328c19880371"
+  "date": "2026-12-04",
+  "hash": "a653f5364f84d238060ac47102d766b69e274c99"
  },
  "/learn/plain-aspirated-tense/": {
   "date": "2026-12-01",
@@ -632,12 +636,12 @@
   "hash": "e088cdbda88a9e060991583e42fc82b8646ed403"
  },
  "/news/": {
-  "date": "2026-12-01",
-  "hash": "1ef0be02ba415572a2379e4254914fb99eea3d2e"
+  "date": "2026-12-04",
+  "hash": "ce773472dc6fbe6798f3868479817cf2bb2729c4"
  },
  "/news/archive/": {
-  "date": "2026-12-01",
-  "hash": "d915c447b7c04946eb38280465a423eb6ba3be6a"
+  "date": "2026-12-04",
+  "hash": "6b4ec0d02a2a3642fbf377e35d99750dff3944b3"
  },
  "/play/": {
   "date": "2026-11-30",
