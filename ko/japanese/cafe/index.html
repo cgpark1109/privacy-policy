@@ -21,16 +21,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=b0c875e480">
+<link rel="stylesheet" href="/assets/site.css?v=0197683c71">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "카페와 패스트푸드: 드시고 가세요, 가져가세요?", "description": "일본 카페와 패스트푸드점에서 듣는 질문(店内でお召し上がりですか)과 주문 표현(ホットのMサイズ, アイスで, セットで)을 대화문으로 익힙니다. 먹고 갈 때와 가져갈 때 값이 다른 이유도 설명합니다.", "inLanguage": "ko", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "mainEntityOfPage": "https://kysystemstudio.com/ko/japanese/cafe/", "author": {"@type": "Organization", "name": "ggook's studio", "url": "https://kysystemstudio.com/"}, "publisher": {"@type": "Organization", "name": "ggook's studio", "logo": {"@type": "ImageObject", "url": "https://kysystemstudio.com/assets/logo-256.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://kysystemstudio.com/ko/"}, {"@type": "ListItem", "position": 2, "name": "일본어 기초", "item": "https://kysystemstudio.com/ko/japanese/"}, {"@type": "ListItem", "position": 3, "name": "상황별 회화", "item": "https://kysystemstudio.com/ko/japanese/#topic-talk"}, {"@type": "ListItem", "position": 4, "name": "카페와 패스트푸드: 드시고 가세요, 가져가세요?"}]}</script><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet"><script>(function(){var d=document.documentElement;
 if(!('speechSynthesis' in window)){d.classList.add('no-tts');}else{
 function v(){var l=speechSynthesis.getVoices();if(l.length)d.classList.toggle('no-ja-tts',!l.some(function(x){return /^ja/i.test(x.lang);}));}
 v();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',v);}
+function sp(){var k='normal';try{k=localStorage.getItem('kys_say_speed')||k;}catch(e){}return {slow:[0.6,0.75],normal:[0.8,1],fast:[1,1.2]}[k]||[0.8,1];}
 document.addEventListener('click',function(ev){var b=ev.target.closest('.say');if(!b)return;
-var f=b.getAttribute('data-audio');if(f){if(window.__sayAudio)window.__sayAudio.pause();window.__sayAudio=new Audio(f);window.__sayAudio.play();return;}
+var f=b.getAttribute('data-audio');if(f){if(window.__sayAudio)window.__sayAudio.pause();window.__sayAudio=new Audio(f);window.__sayAudio.playbackRate=sp()[1];window.__sayAudio.play();return;}
 if(!('speechSynthesis' in window))return;
-var u=new SpeechSynthesisUtterance(b.getAttribute('data-say'));u.lang=b.getAttribute('data-lang')||'ko-KR';u.rate=0.8;
-speechSynthesis.cancel();speechSynthesis.speak(u);});})();</script>
+var u=new SpeechSynthesisUtterance(b.getAttribute('data-say'));u.lang=b.getAttribute('data-lang')||'ko-KR';u.rate=sp()[0];
+speechSynthesis.cancel();speechSynthesis.speak(u);});})();</script><script>(function(){var K='kys_say_speed',L=[['slow','느리게'],['normal','보통'],['fast','빠르게']];
+function get(){try{return localStorage.getItem(K)||'normal';}catch(e){return 'normal';}}
+function draw(){var c=get();document.querySelectorAll('.say-speed').forEach(function(box){box.innerHTML='<span>듣기 속도</span>'+L.map(function(x){
+return '<button type="button" data-speed="'+x[0]+'" aria-pressed="'+(x[0]===c)+'">'+x[1]+'</button>';}).join('');});}
+document.addEventListener('click',function(e){var b=e.target.closest('.say-speed [data-speed]');if(!b)return;
+try{localStorage.setItem(K,b.getAttribute('data-speed'));}catch(err){}draw();});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',draw);else draw();})();</script>
 </head>
 <body>
 <header class="site-header">
@@ -47,6 +54,7 @@ speechSynthesis.cancel();speechSynthesis.speak(u);});})();</script>
   <p class="article-meta"><time datetime="2026-12-01">2026-12-01</time> · 약 2분 분량 · ggook&#x27;s studio</p>
 </section>
 <section class="section container"><article class="card article">
+<div class="article-tools"><div class="say-speed" role="group" aria-label="듣기 속도"></div></div>
 
 <h2>카페에서 가장 먼저 듣는 질문</h2>
 <p>일본의 카페와 패스트푸드점에서는 주문할 때 거의 반드시 매장에서 먹을지, 가져갈지를 묻습니다. 일본은 가게 안에서 먹으면 소비세 10%, 가져가면 8%로 세율이 달라서 계산 전에 꼭 확인하기 때문입니다.</p>

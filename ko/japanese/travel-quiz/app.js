@@ -41,17 +41,28 @@
     hasVoice = speechSynthesis.getVoices().some(function (v) { return /^ja/i.test(v.lang); });
     if (hasVoice !== had && S.screen === 'quiz') render();
   }
+  // Listening speed, shared with the guides' listen buttons (SAY_SCRIPT in build.py): [speech rate, playback rate]
+  var SPEEDS = { slow: [0.6, 0.75], normal: [0.8, 1], fast: [1, 1.2] }, SPEED_KEY = 'kys_say_speed';
+  function speedLevel() { try { return localStorage.getItem(SPEED_KEY) || 'normal'; } catch (e) { return 'normal'; } }
+  function speed() { return SPEEDS[speedLevel()] || SPEEDS.normal; }
+  function speedControl() {
+    var c = speedLevel();
+    return '<div class="say-speed" role="group" aria-label="듣기 속도"><span>속도</span>' + [['slow', '느리게'], ['normal', '보통'], ['fast', '빠르게']].map(function (x) {
+      return '<button type="button" data-speed="' + x[0] + '" aria-pressed="' + (x[0] === c) + '">' + x[1] + '</button>';
+    }).join('') + '</div>';
+  }
   function speak(text) {
     if (RECORDED[text]) {
       if (player) player.pause();
       player = new Audio(RECORDED[text]);
+      player.playbackRate = speed()[1];
       player.play();
       return;
     }
     if (!hasVoice) return;
     var u = new SpeechSynthesisUtterance(text);
     u.lang = 'ja-JP';
-    u.rate = 0.8;
+    u.rate = speed()[0];
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
   }
@@ -150,7 +161,7 @@
       big = '<p class="hq-big tq-phrase" lang="ja"><span>' + ruby(it.j) + '</span>' + sayBtn + '</p>';
     }
     return '<div class="hq-quiz"><div class="hq-top"><button class="hq-back" data-action="home">← 단계 목록</button>' +
-      '<span class="hq-where">' + (S.stage + 1) + '단계: ' + esc(st.title) + ' · ' + (S.i + 1) + '/' + S.qs.length + '</span></div>' +
+      (canSpeak(plain(it.j)) ? speedControl() : '') + '<span class="hq-where">' + (S.stage + 1) + '단계: ' + esc(st.title) + ' · ' + (S.i + 1) + '/' + S.qs.length + '</span></div>' +
       '<div class="hq-dots" aria-hidden="true">' + dots + '</div>' +
       '<div class="card hq-q"><p class="hq-ask" id="hq-ask" tabindex="-1">' + esc(ask) + '</p>' + big + '</div>' +
       '<div class="hq-choices tq-choices">' + choices + '</div>' + fb +
@@ -211,6 +222,12 @@
   }
 
   app.addEventListener('click', function (e) {
+    var sb = e.target.closest('[data-speed]');
+    if (sb) {
+      try { localStorage.setItem(SPEED_KEY, sb.getAttribute('data-speed')); } catch (err) { /* private mode */ }
+      app.querySelectorAll('[data-speed]').forEach(function (b) { b.setAttribute('aria-pressed', b === sb); });
+      return;
+    }
     var el = e.target.closest('[data-stage],[data-choice],[data-action]');
     if (!el || el.disabled) return;
     if (el.hasAttribute('data-stage')) return start(+el.getAttribute('data-stage'));

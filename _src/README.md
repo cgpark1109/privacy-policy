@@ -45,6 +45,13 @@ situation; within a stage every meaning and situation must differ), engine `_src
 Kana Quiz), styles quiz.css + kana.css + `_src/travel_quiz/travel.css`, built by `build_travel_quiz()`. `TQ_GUIDE_STAGES`
 in build.py links each guide to its stages; stage names are read from data.js. Images: `node _src/travel_quiz/make_images.js`.
 
+Stroke order (가나 쓰는 순서): `_src/japanese/stroke.js` (dialog with the stroke animation and a tracing pad) and
+`_src/japanese/stroke-data.js` (every kana's strokes, from KanjiVG, CC BY-SA 3.0 — keep the credit in the dialog and on
+Kana Quiz). Both are copied to /ko/japanese/ and loaded on guides with `class="kana"` text (each such kana opens the
+dialog) and on Kana Quiz ("쓰는 순서" after an answer). Rebuild the data with `python _src/japanese/make_strokes.py`.
+Listening speed: 느리게/보통/빠르게 is stored as `kys_say_speed` in localStorage; SAY_SCRIPT (listen buttons) and both
+quizzes read it, SPEED_SCRIPT draws the buttons into `.say-speed` on the Japanese guides.
+
 sitemap.xml lastmod: each build hashes every page in the sitemap (ignoring the stylesheet version and the footer's
 site-wide date) and compares it with `_src/lastmod.json`. Pages whose content changed get today's date; the rest keep
 their recorded date. Commit `_src/lastmod.json` together with the rebuilt site.
