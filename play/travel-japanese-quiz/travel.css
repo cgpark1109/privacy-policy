@@ -1,0 +1,18 @@
+/* Travel Japanese Quiz: additions on top of quiz.css (Hangul Quiz) and kana.css (Kana Quiz).
+   Source: _src/travel_quiz/travel.css, copied to play/travel-japanese-quiz/. */
+.hq-big.tq-phrase { font-size: clamp(26px, 6.4vw, 40px); line-height: 1.6; flex-wrap: wrap; justify-content: center; max-width: 100%; }
+.hq-big.tq-phrase span { word-break: normal; line-break: strict; }
+.hq-big.tq-situation { display: block; font-size: clamp(20px, 5vw, 26px); line-height: 1.45; margin: 10px 0 4px; color: var(--navy); }
+.hq ruby rt { font-size: 0.45em; color: var(--muted); font-weight: 500; }
+.tq-choices .hq-choice { align-items: center; line-height: 1.45; }
+.tq-choices .hq-choice > span:last-child { min-width: 0; }
+.hq-choice.tq-ja-choice { font-size: 18px; line-height: 1.7; }
+.tq-explain { display: grid; gap: 2px; }
+.tq-ja { font-size: 20px; color: var(--navy); line-height: 1.7; }
+.tq-pron { font-size: 13.5px; color: var(--muted); }
+.tq-mean { color: var(--navy-soft); }
+.hq-review li.tq-review { display: grid; gap: 2px; justify-items: start; }
+@media (max-width: 560px) { .tq-choices { grid-template-columns: 1fr; } }
+.tq-choice-ja { display: grid; gap: 0; }
+.tq-choice-ja small { font-family: 'Noto Sans KR', sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); line-height: 1.3; }
+.hq-choice.ok .tq-choice-ja small, .hq-choice.bad .tq-choice-ja small { color: inherit; opacity: 0.8; }

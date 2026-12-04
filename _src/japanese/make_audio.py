@@ -1,4 +1,4 @@
-"""Makes the recorded Japanese audio for the Japanese guides (/ko/japanese/) and Kana Quiz with Google Cloud
+"""Makes the recorded Japanese audio for the Japanese guides (/ko/japanese/), Kana Quiz and Travel Japanese Quiz with Google Cloud
 Text-to-Speech, as _src/japanese/audio/<key>.mp3 (key = first 12 hex digits of the SHA-1 of the text, the same as
 ja_audio_key() in build.py). Only texts without a file yet are sent, so re-running it costs nothing.
 
@@ -31,7 +31,7 @@ def texts():
     found = []
     for path in sorted(glob.glob(os.path.join(HERE, "*.html"))):
         found += re.findall(r"\{\{ja:([^}]+)\}\}", open(path, encoding="utf-8").read())
-    found += quiz_texts()
+    found += quiz_texts() + travel_texts()
     seen, out = set(), []
     for t in found:
         t = t.strip()
@@ -47,6 +47,12 @@ def quiz_texts():
     items = re.findall(r"'([぀-ヿー]+)'", src)
     youon = [b + s for b in "きしちにひみりぎじびぴ" for s in "ゃゅょ"]
     return [t for t in items if t not in ("ゃ", "ゅ", "ょ")] + youon
+
+
+def travel_texts():
+    """Every phrase in Travel Japanese Quiz (_src/travel_quiz/data.js), without the furigana."""
+    src = open(os.path.join(HERE, "..", "travel_quiz", "data.js"), encoding="utf-8").read()
+    return [re.sub(r"\{([^{}|]+)\|[^{}]+\}", r"\1", j) for j in re.findall(r"j: '([^']+)'", src)]
 
 
 def synthesize(text):
