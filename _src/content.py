@@ -608,7 +608,8 @@ WEB_GAMES = [
     },
     {
         "slug": "travel-japanese-quiz",
-        "icon": "/play/travel-japanese-quiz/apple-touch-icon.png",
+        "icon": "/ko/japanese/travel-quiz/apple-touch-icon.png",
+        "path": "japanese/travel-quiz/",  # under the Japanese guides (/ko/japanese/travel-quiz/)
         "site_page": True,  # built as a site page by build_travel_quiz() in build.py
         "ko_only": True,  # in Korean, like the Japanese guides; not listed on English pages
         "en": {"name": "Travel Japanese Quiz", "short": "Practise Japanese travel phrases in ten situations (in Korean)."},
@@ -616,7 +617,8 @@ WEB_GAMES = [
     },
     {
         "slug": "kana-quiz",
-        "icon": "/play/kana-quiz/apple-touch-icon.png",
+        "icon": "/ko/japanese/kana-quiz/apple-touch-icon.png",
+        "path": "japanese/kana-quiz/",  # under the Japanese guides (/ko/japanese/kana-quiz/)
         "site_page": True,  # built as a site page by build_kana_quiz() in build.py
         "ko_only": True,  # in Korean, like the Japanese basics guides (/ko/japanese/); not listed on English pages
         "en": {"name": "Kana Quiz", "short": "Learn hiragana and katakana in ten stages (in Korean)."},

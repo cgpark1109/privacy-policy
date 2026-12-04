@@ -1,6 +1,6 @@
 /* Travel Japanese Quiz (여행 회화 퀴즈, browser game): ten travel situations, each with phrases from the Japanese
    guides (/ko/japanese/). Questions alternate between "what does this mean?" (Japanese -> Korean meaning) and "what do
-   you say?" (situation -> Japanese). Source: _src/travel_quiz/app.js, copied to play/travel-japanese-quiz/ by build.py
+   you say?" (situation -> Japanese). Source: _src/travel_quiz/app.js, copied to ko/japanese/travel-quiz/ by build.py
    (build_travel_quiz); the phrases are in data.js. Same layout and styles as Kana Quiz (quiz.css, kana.css). */
 (function () {
   'use strict';
@@ -230,7 +230,7 @@
     if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', checkVoices);
   }
 
-  // Links from the guides open a stage directly: /ko/play/travel-japanese-quiz/#stage-3 (locked or not, for practice)
+  // Links from the guides open a stage directly: /ko/japanese/travel-quiz/#stage-3 (locked or not, for practice)
   var m = /^#stage-([1-9]|10)$/.exec(location.hash);
   if (m) {
     if (history.replaceState) history.replaceState(null, '', location.pathname);

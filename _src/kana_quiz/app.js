@@ -1,6 +1,6 @@
 /* Kana Quiz (가나 퀴즈, browser game): ten stages, from hiragana and katakana to dakuon, youon, look-alike letters and
-   reading words. Source: _src/kana_quiz/app.js, copied to play/kana-quiz/ by build.py (build_kana_quiz). The page is
-   an ordinary Korean site page (/ko/play/kana-quiz/); this script renders the game into #hq-app, with the Hangul Quiz
+   reading words. Source: _src/kana_quiz/app.js, copied to ko/japanese/kana-quiz/ by build.py (build_kana_quiz). The page is
+   an ordinary Korean site page (/ko/japanese/kana-quiz/); this script renders the game into #hq-app, with the Hangul Quiz
    styles (quiz.css) and markup. Readings use Hepburn romanization and a rough Hangul spelling, as in the Japanese
    basics guides (/ko/japanese/). Stage names and guide links must match KQ_STAGES in build.py. No frameworks. */
 (function () {
@@ -370,7 +370,7 @@
     if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', checkVoices);
   }
 
-  // Links from the guides open a stage directly: /ko/play/kana-quiz/#stage-3 (locked or not, for practice)
+  // Links from the guides open a stage directly: /ko/japanese/kana-quiz/#stage-3 (locked or not, for practice)
   var m = /^#stage-([1-9]|10)$/.exec(location.hash);
   if (m) {
     if (history.replaceState) history.replaceState(null, '', location.pathname);

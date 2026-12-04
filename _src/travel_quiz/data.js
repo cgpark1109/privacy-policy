@@ -1,7 +1,7 @@
 /* Travel Japanese Quiz data: ten situations, each a list of phrases from the Japanese guides (/ko/japanese/).
    j = Japanese with {漢字|かな} furigana, p = Korean pronunciation, m = meaning (for "what does it mean?"),
    s = situation (for "what do you say?"). Within a stage every m and every s must be different.
-   Source: _src/travel_quiz/data.js, copied to play/travel-japanese-quiz/ by build.py (build_travel_quiz). */
+   Source: _src/travel_quiz/data.js, copied to ko/japanese/travel-quiz/ by build.py (build_travel_quiz). */
 window.TRAVEL_QUIZ = [
   { title: '인사와 기본', desc: 'すみません, ありがとうございます', guide: ['greetings', '일본어 기본 인사'], items: [
     { j: 'すみません', p: '스미마센', m: '저기요, 실례합니다', s: '식당에서 점원을 부를 때' },

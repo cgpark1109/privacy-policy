@@ -1,8 +1,8 @@
-// Renders play/kana-quiz/og-image.png (1200×630) and apple-touch-icon.png (180×180).
+// Renders ko/japanese/kana-quiz/og-image.png (1200×630) and apple-touch-icon.png (180×180).
 // Not part of the normal build: run `node _src/kana_quiz/make_images.js` from the repository root after changing the look.
 const { chromium } = require('playwright');
 const path = require('path');
-const out = path.join(__dirname, '..', '..', 'play', 'kana-quiz');
+const out = path.join(__dirname, '..', '..', 'ko', 'japanese', 'kana-quiz');
 const FONT = '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+JP:wght@700&display=block" rel="stylesheet">';
 const icon = (size) => `<div style="width:${size}px;height:${size}px;background:#3E6FD8;display:grid;place-items:center;border-radius:${size * 0.25}px;font-family:'Noto Sans JP';font-weight:700;color:#fff;font-size:${size * 0.58}px;line-height:1">あ</div>`;
 const og = `<!DOCTYPE html><html><head><meta charset="utf-8">${FONT}<style>

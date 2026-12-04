@@ -34,13 +34,13 @@ Recordings are made with Google Cloud Text-to-Speech by `python _src/japanese/ma
 missing ones, also for every kana and word in Kana Quiz); commit the mp3 files, then rebuild. It appears in the Korean menu ("일본어")
 and as a card on the Korean home page. Articles with a future "date" are published by the scheduled build.
 
-Kana Quiz (/ko/play/kana-quiz/, Korean only): script `_src/kana_quiz/app.js`, styles = the Hangul Quiz `quiz.css` plus
-`_src/kana_quiz/kana.css`, all copied to `play/kana-quiz/` by `build_kana_quiz()`. Its stage list must match `KQ_STAGES`
+Kana Quiz (/ko/japanese/kana-quiz/, Korean only; /ko/play/kana-quiz/ redirects there): script `_src/kana_quiz/app.js`, styles = the Hangul Quiz `quiz.css` plus
+`_src/kana_quiz/kana.css`, all copied to `ko/japanese/kana-quiz/` by `build_kana_quiz()`. Its stage list must match `KQ_STAGES`
 in build.py, and `KQ_GUIDE_STAGES` links each guide to its stages. `"ko_only": True` in WEB_GAMES keeps it off the
 English pages. After changing the look, run `node _src/kana_quiz/make_images.js` to redraw og-image.png and
 apple-touch-icon.png.
 
-Travel Japanese Quiz (/ko/play/travel-japanese-quiz/, Korean only): phrases in `_src/travel_quiz/data.js` (one list per
+Travel Japanese Quiz (/ko/japanese/travel-quiz/, Korean only; /ko/play/travel-japanese-quiz/ redirects there): phrases in `_src/travel_quiz/data.js` (one list per
 situation; within a stage every meaning and situation must differ), engine `_src/travel_quiz/app.js` (same structure as
 Kana Quiz), styles quiz.css + kana.css + `_src/travel_quiz/travel.css`, built by `build_travel_quiz()`. `TQ_GUIDE_STAGES`
 in build.py links each guide to its stages; stage names are read from data.js. Images: `node _src/travel_quiz/make_images.js`.
