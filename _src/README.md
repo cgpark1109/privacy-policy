@@ -40,6 +40,11 @@ in build.py, and `KQ_GUIDE_STAGES` links each guide to its stages. `"ko_only": T
 English pages. After changing the look, run `node _src/kana_quiz/make_images.js` to redraw og-image.png and
 apple-touch-icon.png.
 
+Travel Japanese Quiz (/ko/play/travel-japanese-quiz/, Korean only): phrases in `_src/travel_quiz/data.js` (one list per
+situation; within a stage every meaning and situation must differ), engine `_src/travel_quiz/app.js` (same structure as
+Kana Quiz), styles quiz.css + kana.css + `_src/travel_quiz/travel.css`, built by `build_travel_quiz()`. `TQ_GUIDE_STAGES`
+in build.py links each guide to its stages; stage names are read from data.js. Images: `node _src/travel_quiz/make_images.js`.
+
 sitemap.xml lastmod: each build hashes every page in the sitemap (ignoring the stylesheet version and the footer's
 site-wide date) and compares it with `_src/lastmod.json`. Pages whose content changed get today's date; the rest keep
 their recorded date. Commit `_src/lastmod.json` together with the rebuilt site.

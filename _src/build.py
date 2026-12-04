@@ -959,6 +959,36 @@ def kana_quiz_card(slug=None):
             f'<div class="hero-actions" style="margin-top:14px">{buttons}</div></div>')
 
 
+# Travel Japanese Quiz stage names, read from its data file (title: '...' in the order of the stages)
+TQ_STAGES = re.findall(r"\{ title: '([^']+)'", open(os.path.join(os.path.dirname(__file__), "travel_quiz", "data.js"),
+                                                    encoding="utf-8").read())
+# Japanese guides that teach what a Travel Japanese Quiz stage tests: guide slug -> stage numbers (1-based)
+TQ_GUIDE_STAGES = {"greetings": [1], "core-patterns": [1, 2], "numbers-time-prices": [2], "self-introduction": [10],
+                   "at-the-airport": [3], "bus-and-taxi": [4], "taking-the-train": [4], "at-a-hotel": [5],
+                   "at-a-restaurant": [6], "ramen-izakaya": [6], "convenience-store": [7], "cafe": [7],
+                   "asking-directions": [8], "sightseeing": [8], "shopping": [9], "small-talk": [10], "when-in-trouble": [10]}
+
+
+def travel_quiz_card(slug=None):
+    """'Test yourself' card under the travel and conversation guides: Travel Japanese Quiz, at the matching stages."""
+    t = UI["ko"]
+    href = url("ko", "play/travel-japanese-quiz/")
+    stages = TQ_GUIDE_STAGES.get(slug, [])
+    buttons = "".join(f'<a class="btn" href="{href}#stage-{n}">{e(t["japanese_quiz_cta"].format(n=n, name=TQ_STAGES[n - 1]))} →</a>'
+                      for n in stages) or f'<a class="btn" href="{href}">{e(t["play_now"])} →</a>'
+    return (f'<div class="card prose guide quiz-cta"><h2>{e(t["japanese_practice"])}</h2>'
+            f'<p><strong>여행 회화 퀴즈</strong>: {e(t["travel_quiz_text"])}</p>'
+            f'<div class="hero-actions" style="margin-top:14px">{buttons}</div></div>')
+
+
+def japanese_quizzes_card():
+    """Both Japanese quizzes, for the list page of the Japanese guides."""
+    t = UI["ko"]
+    return (f'<div class="card prose guide quiz-cta"><h2>{e(t["japanese_practice"])}</h2><ul>'
+            f'<li><a href="{url("ko", "play/travel-japanese-quiz/")}"><strong>여행 회화 퀴즈</strong></a>: {e(t["travel_quiz_text"])}</li>'
+            f'<li><a href="{url("ko", "play/kana-quiz/")}"><strong>가나 퀴즈</strong></a>: {e(t["japanese_practice_text"])}</li></ul></div>')
+
+
 def build_japanese():
     """Japanese basics for Korean speakers at /ko/japanese/, from _src/japanese/<slug>.html (same format as the guides)."""
     if not JAPANESE:
@@ -985,7 +1015,7 @@ def build_japanese():
 <p class="page-lead">{e(t['japanese_lead'])}</p></section>
 <section class="section container"><div class="card prose">{paras}</div></section>
 <section class="section container"><nav class="jump" aria-label="{e(t['japanese_list'])}">{jump}</nav></section>{sections}
-<section class="section container">{kana_quiz_card()}</section>"""
+<section class="section container">{japanese_quizzes_card()}</section>"""
     og = "/play/kana-quiz/og-image.png"
     page("ko", "japanese/", t["japanese_title"], t["japanese_desc"].format(n=len(JAPANESE)), body, active="japanese",
          translated=False, og_image=og, head_extra=breadcrumbs("ko", [(t["japanese_title"], None)])[1] + JA_FONT)
@@ -1009,7 +1039,7 @@ def build_japanese():
 <section class="section container"><article class="card article">
 {a['body']}
 </article></section>
-<section class="section container">{kana_quiz_card(a["slug"])}</section>
+<section class="section container">{kana_quiz_card(a["slug"]) if a["topic"] == "kana" else travel_quiz_card(a["slug"])}</section>
 <section class="section container"><nav class="pager">{pager}</nav></section>
 {related_section(t["related_japanese"], chr(10).join(article_card(x, "ko", base, "ko") for x in related([x for x in JAPANESE if x["topic"] == a["topic"]], a)))}"""
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"],
@@ -1023,6 +1053,80 @@ def build_japanese():
              head_extra=ld_json(ld) + crumbs_ld + JA_FONT + SAY_SCRIPT, og_image=og)
         urls.append(url("ko", path))
     return urls
+
+
+def build_travel_quiz():
+    """Travel Japanese Quiz: one Korean page. Script and phrases from _src/travel_quiz/, styles = Hangul Quiz quiz.css +
+    Kana Quiz kana.css + travel.css."""
+    out = os.path.join(ROOT, "play", "travel-japanese-quiz")
+    os.makedirs(out, exist_ok=True)
+    ver = {}
+    for name, src in (("data.js", "travel_quiz/data.js"), ("app.js", "travel_quiz/app.js"), ("quiz.css", "hangul_quiz/quiz.css"),
+                      ("kana.css", "kana_quiz/kana.css"), ("travel.css", "travel_quiz/travel.css")):
+        text = open(os.path.join(ROOT, "_src", src), encoding="utf-8").read()
+        with open(os.path.join(out, name), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+        ver[name] = hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
+    t = UI["ko"]
+    jp = url("ko", "japanese/")
+    data = open(os.path.join(ROOT, "_src", "travel_quiz", "data.js"), encoding="utf-8").read()
+    phrases = {re.sub(r"\{([^{}|]+)\|[^{}]+\}", r"\1", j) for j in re.findall(r"j: '([^']+)'", data)}
+    audio = {}
+    for text in sorted(phrases):
+        if ja_audio(text):
+            audio[text] = f"/ko/japanese/audio/{ja_audio_key(text)}.mp3"
+    audio_js = f"<script>window.JA_AUDIO={json.dumps(audio, ensure_ascii=False)};</script>" if audio else ""
+    stage_list = "".join(f'<li><strong>{e(name)}</strong>{guide_ref(jp, slug)}</li>'
+                         for name, slug in zip(TQ_STAGES, re.findall(r"guide: \['([^']+)'", data)))
+    more = (f'<section class="section container hq-wrap"><div class="section-head"><h2>{e(t["play_more"])}</h2>'
+            f'<a href="{url("ko", "play/")}">{e(t["play_all"])} →</a></div>'
+            f'<div class="games">{web_game_cards("ko", exclude="travel-japanese-quiz", details=False)}</div></section>')
+    body = f"""<div class="hq">
+<section class="container hq-wrap">
+  <nav class="crumbs" aria-label="이동 경로"><a href="{url('ko', 'play/')}">{e(t['play_title'])}</a><span aria-hidden="true">›</span><span>여행 회화 퀴즈</span></nav>
+  <h1 class="page-title">여행 회화 퀴즈</h1>
+  <p class="page-lead">공항, 교통, 호텔, 식당, 쇼핑까지 일본 여행에서 바로 쓰는 문장을 10가지 상황으로 연습해요.</p>
+  <div id="hq-app" class="hq-app"><div class="card"><noscript><p>이 퀴즈는 자바스크립트가 필요해요. <a href="{jp}">일본어 기초 가이드</a>에서 문장을 먼저 익혀 보세요.</p></noscript></div></div>
+  <div id="hq-static" class="hq-static">
+    <div class="card"><h2>플레이 방법</h2><ol>
+      <li>단계마다 4지선다 문제가 8개 나와요. 일본어 문장을 보고 뜻을 고르는 문제와, 상황을 보고 알맞은 일본어 문장을 고르는 문제가 번갈아 나와요.</li>
+      <li>5개 이상 맞히면 단계를 통과하고 다음 단계가 열려요. 8개를 모두 맞히면 별 3개를 받아요.</li>
+      <li>답을 고르면 일본어 문장, 한글 발음, 뜻이 함께 나와요. 한자 위에는 읽는 법이 작게 적혀 있어요.</li>
+      <li>듣기 버튼이 보이면 눌러서 소리를 들어 보세요. 컴퓨터에서는 키보드 1~4로 답하고 Enter로 넘어가요.</li></ol></div>
+    <div class="card"><h2>10가지 상황</h2><ol>{stage_list}</ol></div>
+    <section class="card"><h2>여행 회화 퀴즈 소개</h2>
+      <p>여행 회화 퀴즈는 일본 여행을 준비하는 한국어 사용자를 위한 무료 브라우저 게임이에요. 문제의 모든 문장은 <a href="{jp}">일본어 기초 가이드</a>의 상황별 회화에서 가져왔고, 단계마다 관련 가이드로 바로 복습할 수 있어요.</p>
+      <p>처음이라면 <a href="{jp}three-day-trip-course/">3일 일본 여행 회화 코스</a>를 먼저 읽고, 하루에 두세 단계씩 풀어 보세요. 틀린 문장은 결과 화면에서 다시 볼 수 있어요.</p>
+      <p>별 기록은 이 브라우저에만 저장되고, 어떤 정보도 저희에게 전송되지 않아요.</p></section>
+  </div>
+</section>
+<div id="live" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
+</div>
+{more}"""
+    ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "여행 회화 퀴즈",
+          "url": f"{STUDIO['domain']}{url('ko', 'play/travel-japanese-quiz/')}", "applicationCategory": "EducationalApplication",
+          "description": "공항, 교통, 호텔, 식당, 쇼핑 등 일본 여행에서 바로 쓰는 일본어 회화 문장을 10가지 상황별로 연습하는 무료 퀴즈.",
+          "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": True,
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+          "publisher": {"@type": "Organization", "name": STUDIO["name"], "url": STUDIO["domain"] + "/"}}
+    base = "/play/travel-japanese-quiz/"
+    head = (JA_FONT + audio_js + f'<link rel="stylesheet" href="{base}quiz.css?v={ver["quiz.css"]}">'
+            f'<link rel="stylesheet" href="{base}kana.css?v={ver["kana.css"]}">'
+            f'<link rel="stylesheet" href="{base}travel.css?v={ver["travel.css"]}">'
+            f'<script src="{base}data.js?v={ver["data.js"]}" defer></script>'
+            f'<script src="{base}app.js?v={ver["app.js"]}" defer></script>' + ld_json(ld)
+            + breadcrumbs("ko", [(t["play_title"], url("ko", "play/")), ("여행 회화 퀴즈", None)])[1])
+    page("ko", "play/travel-japanese-quiz/", "여행 회화 퀴즈",
+         "브라우저에서 바로 하는 무료 여행 일본어 퀴즈: 공항, 교통, 호텔, 식당, 편의점, 관광, 쇼핑, 곤란할 때까지 10가지 상황의 "
+         "회화 문장을 뜻 고르기와 말하기 문제로 연습해요. 한글 발음과 후리가나가 함께 나와요.",
+         body, active="play", translated=False, head_extra=head, og_image="/play/travel-japanese-quiz/og-image.png")
+    return [url("ko", "play/travel-japanese-quiz/")]
+
+
+def guide_ref(base, slug):
+    """ ' · 복습: <title>' link to a Japanese guide, if it is published."""
+    a = next((x for x in JAPANESE if x["slug"] == slug), None)
+    return f' · 복습: <a href="{base}{slug}/">{e(a["title"])}</a>' if a else ""
 
 
 def copy_ja_audio():
@@ -1600,6 +1704,7 @@ def main():
     urls += build_history()
     urls += build_japanese()
     urls += build_kana_quiz()
+    urls += build_travel_quiz()
     copy_ja_audio()
     urls += ["/learn/"] + [f"/learn/{a['slug']}/" for a in ARTICLES]
     build_404()
