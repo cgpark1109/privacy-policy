@@ -21,15 +21,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=b0c875e480">
+<link rel="stylesheet" href="/assets/site.css?v=51ce2e9530">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How Hangul Works: The Korean Alphabet Explained", "description": "Where Hangul came from, the 24 basic letters, and how letters stack into syllable blocks. Start here if you've never read Korean.", "inLanguage": "en", "datePublished": "2026-11-07", "dateModified": "2026-11-07", "mainEntityOfPage": "https://kysystemstudio.com/learn/how-hangul-works/", "author": {"@type": "Organization", "name": "ggook's studio", "url": "https://kysystemstudio.com/"}, "publisher": {"@type": "Organization", "name": "ggook's studio", "logo": {"@type": "ImageObject", "url": "https://kysystemstudio.com/assets/logo-256.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kysystemstudio.com/"}, {"@type": "ListItem", "position": 2, "name": "Learn Hangul", "item": "https://kysystemstudio.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "Reading Hangul", "item": "https://kysystemstudio.com/learn/#topic-hangul"}, {"@type": "ListItem", "position": 4, "name": "How Hangul Works: The Korean Alphabet Explained"}]}</script><script>(function(){var d=document.documentElement;
 if(!('speechSynthesis' in window)){d.classList.add('no-tts');}else{
 function v(){var l=speechSynthesis.getVoices();if(l.length)d.classList.toggle('no-ja-tts',!l.some(function(x){return /^ja/i.test(x.lang);}));}
 v();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',v);}
+function sp(){var k='normal';try{k=localStorage.getItem('kys_say_speed')||k;}catch(e){}return {slow:[0.6,0.75],normal:[0.8,1],fast:[1,1.2]}[k]||[0.8,1];}
 document.addEventListener('click',function(ev){var b=ev.target.closest('.say');if(!b)return;
-var f=b.getAttribute('data-audio');if(f){if(window.__sayAudio)window.__sayAudio.pause();window.__sayAudio=new Audio(f);window.__sayAudio.play();return;}
+var f=b.getAttribute('data-audio');if(f){if(window.__sayAudio)window.__sayAudio.pause();window.__sayAudio=new Audio(f);window.__sayAudio.playbackRate=sp()[1];window.__sayAudio.play();return;}
 if(!('speechSynthesis' in window))return;
-var u=new SpeechSynthesisUtterance(b.getAttribute('data-say'));u.lang=b.getAttribute('data-lang')||'ko-KR';u.rate=0.8;
+var u=new SpeechSynthesisUtterance(b.getAttribute('data-say'));u.lang=b.getAttribute('data-lang')||'ko-KR';u.rate=sp()[0];
 speechSynthesis.cancel();speechSynthesis.speak(u);});})();</script>
 </head>
 <body>

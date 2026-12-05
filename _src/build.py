@@ -68,15 +68,26 @@ ICON_SPEAK = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5
               'M14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>')
 # Plays {{say:...}} words with the browser's Korean voice ({{ja:...}}: Japanese voice); buttons are hidden where speech
 # isn't available, and Japanese ones where the browser has no Japanese voice.
+# Listening speed ("kys_say_speed" in localStorage: slow, normal or fast), shared by the listen buttons and both Japanese
+# quizzes: [speech synthesis rate, playback rate of recordings]. SPEED_SCRIPT draws the 느리게/보통/빠르게 buttons into
+# every .say-speed element.
 SAY_SCRIPT = """<script>(function(){var d=document.documentElement;
 if(!('speechSynthesis' in window)){d.classList.add('no-tts');}else{
 function v(){var l=speechSynthesis.getVoices();if(l.length)d.classList.toggle('no-ja-tts',!l.some(function(x){return /^ja/i.test(x.lang);}));}
 v();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',v);}
+function sp(){var k='normal';try{k=localStorage.getItem('kys_say_speed')||k;}catch(e){}return {slow:[0.6,0.75],normal:[0.8,1],fast:[1,1.2]}[k]||[0.8,1];}
 document.addEventListener('click',function(ev){var b=ev.target.closest('.say');if(!b)return;
-var f=b.getAttribute('data-audio');if(f){if(window.__sayAudio)window.__sayAudio.pause();window.__sayAudio=new Audio(f);window.__sayAudio.play();return;}
+var f=b.getAttribute('data-audio');if(f){if(window.__sayAudio)window.__sayAudio.pause();window.__sayAudio=new Audio(f);window.__sayAudio.playbackRate=sp()[1];window.__sayAudio.play();return;}
 if(!('speechSynthesis' in window))return;
-var u=new SpeechSynthesisUtterance(b.getAttribute('data-say'));u.lang=b.getAttribute('data-lang')||'ko-KR';u.rate=0.8;
+var u=new SpeechSynthesisUtterance(b.getAttribute('data-say'));u.lang=b.getAttribute('data-lang')||'ko-KR';u.rate=sp()[0];
 speechSynthesis.cancel();speechSynthesis.speak(u);});})();</script>"""
+SPEED_SCRIPT = """<script>(function(){var K='kys_say_speed',L=[['slow','느리게'],['normal','보통'],['fast','빠르게']];
+function get(){try{return localStorage.getItem(K)||'normal';}catch(e){return 'normal';}}
+function draw(){var c=get();document.querySelectorAll('.say-speed').forEach(function(box){box.innerHTML='<span>듣기 속도</span>'+L.map(function(x){
+return '<button type="button" data-speed="'+x[0]+'" aria-pressed="'+(x[0]===c)+'">'+x[1]+'</button>';}).join('');});}
+document.addEventListener('click',function(e){var b=e.target.closest('.say-speed [data-speed]');if(!b)return;
+try{localStorage.setItem(K,b.getAttribute('data-speed'));}catch(err){}draw();});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',draw);else draw();})();</script>"""
 # Japanese text on the Japanese guides and Kana Quiz uses Noto Sans JP (Japanese glyph shapes for kanji).
 JA_FONT = ('<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">')
 
@@ -974,7 +985,7 @@ KQ_STAGES = [("히라가나 1", "あ행부터 さ행까지", "hiragana"), ("히�
              ("헷갈리는 글자", "さ·ち, ぬ·め, ね·れ·わ, シ·ツ, ソ·ン처럼 모양이 비슷한 글자", "katakana"),
              ("단어 읽기", "ねこ, さくら, テレビ, コーヒー 같은 기초 단어", "")]
 # Japanese guides that teach what a Kana Quiz stage tests: guide slug -> stage numbers (1-based)
-KQ_GUIDE_STAGES = {"japanese-scripts": [1], "hiragana": [1, 2, 3], "katakana": [4, 5, 6, 9], "dakuon-youon": [7, 8],
+KQ_GUIDE_STAGES = {"japanese-scripts": [1], "hiragana": [1, 2, 3], "katakana": [4, 5, 6, 9], "dakuon-youon": [7, 8], "writing-kana": [1, 4, 9],
                    "sokuon-long-vowels": [10]}
 
 
@@ -997,8 +1008,9 @@ TQ_STAGES = re.findall(r"\{ title: '([^']+)'", open(os.path.join(os.path.dirname
 # Japanese guides that teach what a Travel Japanese Quiz stage tests: guide slug -> stage numbers (1-based)
 TQ_GUIDE_STAGES = {"greetings": [1], "core-patterns": [1, 2], "numbers-time-prices": [2], "self-introduction": [10],
                    "at-the-airport": [3], "bus-and-taxi": [4], "taking-the-train": [4], "at-a-hotel": [5],
-                   "at-a-restaurant": [6], "ramen-izakaya": [6], "convenience-store": [7], "cafe": [7],
-                   "asking-directions": [8], "sightseeing": [8], "shopping": [9], "small-talk": [10], "when-in-trouble": [10]}
+                   "at-a-restaurant": [6], "ramen-izakaya": [6, 12], "convenience-store": [7], "cafe": [7],
+                   "asking-directions": [8], "sightseeing": [8], "shopping": [9], "small-talk": [10], "when-in-trouble": [10],
+                   "kanji-signs": [11], "reading-menus": [12]}
 
 
 def travel_quiz_card(slug=None):
@@ -1027,6 +1039,32 @@ def japanese_quizzes_card():
 </div>
 """
     return f'<div class="section-head"><h2>{e(t["japanese_practice"])}</h2></div><div class="games">\n{cards}</div>'
+
+
+# Stroke order viewer (_src/japanese/stroke.js with KanjiVG data in stroke-data.js), copied to /ko/japanese/ by
+# copy_stroke_files(); loaded on guides with kana tables and on Kana Quiz.
+STROKE_FILES = ("stroke.js", "stroke-data.js")
+STROKE_VER = {f: hashlib.sha1(open(os.path.join(os.path.dirname(__file__), "japanese", f), "rb").read()).hexdigest()[:10]
+              for f in STROKE_FILES}
+STROKE_SCRIPTS = "".join(f'<script src="/ko/japanese/{f}?v={STROKE_VER[f]}" defer></script>' for f in ("stroke-data.js", "stroke.js"))
+
+
+def copy_stroke_files():
+    for f in STROKE_FILES:
+        shutil.copyfile(os.path.join(ROOT, "_src", "japanese", f), os.path.join(ROOT, "ko", "japanese", f))
+
+
+def has_kana(a):
+    """Does a guide show kana the stroke viewer can open (class="kana")?"""
+    return 'class="kana"' in a["body"]
+
+
+def article_tools(a):
+    """Bar at the top of a Japanese guide: listening speed, and on kana pages a note about the stroke viewer."""
+    if "class=\"say\"" not in a["body"]:
+        return ""
+    note = '<p class="ks-hint">표의 글자를 누르면 쓰는 순서를 보고 따라 써 볼 수 있어요.</p>' if has_kana(a) else ""
+    return f'<div class="article-tools"><div class="say-speed" role="group" aria-label="듣기 속도"></div>{note}</div>'
 
 
 def build_japanese():
@@ -1077,6 +1115,7 @@ def build_japanese():
   <p class="article-meta"><time datetime="{a['date']}">{a['date']}</time> · {e(t['read_time_same'].format(n=a['minutes']))} · {e(STUDIO['name'])}</p>
 </section>
 <section class="section container"><article class="card article">
+{article_tools(a)}
 {a['body']}
 </article></section>
 <section class="section container">{kana_quiz_card(a["slug"]) if a["topic"] == "kana" else travel_quiz_card(a["slug"])}</section>
@@ -1090,7 +1129,8 @@ def build_japanese():
               "publisher": {"@type": "Organization", "name": STUDIO["name"],
                             "logo": {"@type": "ImageObject", "url": f"{STUDIO['domain']}/assets/logo-256.png"}}}
         page("ko", path, a["title"], a["description"], body, active="japanese", translated=False,
-             head_extra=ld_json(ld) + crumbs_ld + JA_FONT + SAY_SCRIPT, og_image=og)
+             head_extra=ld_json(ld) + crumbs_ld + JA_FONT + SAY_SCRIPT + SPEED_SCRIPT + (STROKE_SCRIPTS if has_kana(a) else ""),
+             og_image=og)
         urls.append(url("ko", path))
     return urls
 
@@ -1125,7 +1165,7 @@ def build_travel_quiz():
 <section class="container hq-wrap">
   <nav class="crumbs" aria-label="이동 경로"><a href="{jp}">{e(t['japanese_title'])}</a><span aria-hidden="true">›</span><span>여행 회화 퀴즈</span></nav>
   <h1 class="page-title">여행 회화 퀴즈</h1>
-  <p class="page-lead">공항, 교통, 호텔, 식당, 쇼핑까지 일본 여행에서 바로 쓰는 문장을 10가지 상황으로 연습해요.</p>
+  <p class="page-lead">공항, 교통, 호텔, 식당, 쇼핑, 표지판과 메뉴판까지 일본 여행에서 바로 쓰는 문장을 12가지 상황으로 연습해요.</p>
   <div id="hq-app" class="hq-app"><div class="card"><noscript><p>이 퀴즈는 자바스크립트가 필요해요. <a href="{jp}">일본어 기초 가이드</a>에서 문장을 먼저 익혀 보세요.</p></noscript></div></div>
   <div id="hq-static" class="hq-static">
     <div class="card"><h2>플레이 방법</h2><ol>
@@ -1133,7 +1173,7 @@ def build_travel_quiz():
       <li>5개 이상 맞히면 단계를 통과하고 다음 단계가 열려요. 8개를 모두 맞히면 별 3개를 받아요.</li>
       <li>답을 고르면 일본어 문장, 한글 발음, 뜻이 함께 나와요. 한자 위에는 읽는 법이 작게 적혀 있어요.</li>
       <li>듣기 버튼이 보이면 눌러서 소리를 들어 보세요. 컴퓨터에서는 키보드 1~4로 답하고 Enter로 넘어가요.</li></ol></div>
-    <div class="card"><h2>10가지 상황</h2><ol>{stage_list}</ol></div>
+    <div class="card"><h2>12가지 상황</h2><ol>{stage_list}</ol></div>
     <section class="card"><h2>여행 회화 퀴즈 소개</h2>
       <p>여행 회화 퀴즈는 일본 여행을 준비하는 한국어 사용자를 위한 무료 브라우저 게임이에요. 문제의 모든 문장은 <a href="{jp}">일본어 기초 가이드</a>의 상황별 회화에서 가져왔고, 단계마다 관련 가이드로 바로 복습할 수 있어요.</p>
       <p>처음이라면 <a href="{jp}three-day-trip-course/">3일 일본 여행 회화 코스</a>를 먼저 읽고, 하루에 두세 단계씩 풀어 보세요. 틀린 문장은 결과 화면에서 다시 볼 수 있어요.</p>
@@ -1145,7 +1185,7 @@ def build_travel_quiz():
 {more}"""
     ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "여행 회화 퀴즈",
           "url": f"{STUDIO['domain']}{url('ko', TQ_PATH)}", "applicationCategory": "EducationalApplication",
-          "description": "공항, 교통, 호텔, 식당, 쇼핑 등 일본 여행에서 바로 쓰는 일본어 회화 문장을 10가지 상황별로 연습하는 무료 퀴즈.",
+          "description": "공항, 교통, 호텔, 식당, 쇼핑, 표지판, 메뉴판 등 일본 여행에서 바로 쓰는 일본어 회화 문장을 12가지 상황별로 연습하는 무료 퀴즈.",
           "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": True,
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
           "publisher": {"@type": "Organization", "name": STUDIO["name"], "url": STUDIO["domain"] + "/"}}
@@ -1157,7 +1197,7 @@ def build_travel_quiz():
             f'<script src="{base}app.js?v={ver["app.js"]}" defer></script>' + ld_json(ld)
             + breadcrumbs("ko", [(t["japanese_title"], jp), ("여행 회화 퀴즈", None)])[1])
     page("ko", TQ_PATH, "여행 회화 퀴즈",
-         "브라우저에서 바로 하는 무료 여행 일본어 퀴즈: 공항, 교통, 호텔, 식당, 편의점, 관광, 쇼핑, 곤란할 때까지 10가지 상황의 "
+         "브라우저에서 바로 하는 무료 여행 일본어 퀴즈: 공항, 교통, 호텔, 식당, 편의점, 관광, 쇼핑, 곤란할 때, 표지판과 메뉴판까지 12가지 상황의 "
          "회화 문장을 뜻 고르기와 말하기 문제로 연습해요. 한글 발음과 후리가나가 함께 나와요.",
          body, active="japanese", translated=False, head_extra=head, og_image=base + "og-image.png")
     build_moved("ko/play/travel-japanese-quiz/", url("ko", TQ_PATH), "여행 회화 퀴즈")
@@ -1221,12 +1261,14 @@ def build_kana_quiz():
     <div class="card"><h2>플레이 방법</h2><ol>
       <li>단계마다 4지선다 문제가 8개 나와요. 글자를 보고 읽는 법을 고르거나, 읽는 법을 보고 글자를 골라요.</li>
       <li>5개 이상 맞히면 단계를 통과하고 다음 단계가 열려요. 8개를 모두 맞히면 별 3개를 받아요.</li>
-      <li>답을 고르면 한국어 사용자를 위한 짧은 발음 설명이 나와요. 브라우저에 일본어 음성이 있으면 듣기 버튼으로 소리도 들을 수 있어요.</li>
+      <li>답을 고르면 한국어 사용자를 위한 짧은 발음 설명과 '쓰는 순서' 버튼이 나와요. 획이 그려지는 순서를 보고 바로 따라 써 볼 수 있어요.</li>
+      <li>브라우저에 일본어 음성이 있으면 듣기 버튼으로 소리를 들을 수 있고, 퀴즈 위쪽에서 듣기 속도(느리게, 보통, 빠르게)를 고를 수 있어요.</li>
       <li>컴퓨터에서는 키보드 1~4로 답하고 Enter로 다음 문제로 넘어갈 수 있어요.</li></ol></div>
     <div class="card"><h2>10개 단계</h2><ol>{stages}</ol></div>
     <section class="card"><h2>가나 퀴즈 소개</h2>
       <p>가나 퀴즈는 일본어를 처음 배우는 한국어 사용자를 위한 무료 브라우저 게임이에요. <a href="{jp}">일본어 기초 가이드</a>와 같은 순서로 히라가나를 먼저 익히고, 가타카나, 탁음과 반탁음, 요음을 거쳐 단어 읽기까지 이어져요.</p>
       <p>읽는 법은 일본 역 이름 표지판에서 흔히 보는 헵번식 로마자와 대략적인 한글 소리로 함께 보여 줘요. 한글 표기는 소리를 짐작하기 위한 참고용이니, 실제 소리는 듣기 버튼이나 가이드의 설명으로 확인하세요.</p>
+      <p>쓰는 순서는 <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a>의 획순 데이터(CC BY-SA 3.0)를 바탕으로 그려요.</p>
       <p>별 기록은 이 브라우저에만 저장되고, 어떤 정보도 저희에게 전송되지 않아요.</p></section>
   </div>
 </section>
@@ -1242,7 +1284,7 @@ def build_kana_quiz():
     base = url("ko", KQ_PATH)
     head = (JA_FONT + audio_js + f'<link rel="stylesheet" href="{base}quiz.css?v={ver["quiz.css"]}">'
             f'<link rel="stylesheet" href="{base}kana.css?v={ver["kana.css"]}">'
-            f'<script src="{base}app.js?v={ver["app.js"]}" defer></script>' + ld_json(ld)
+            f'<script src="{base}app.js?v={ver["app.js"]}" defer></script>' + STROKE_SCRIPTS + ld_json(ld)
             + breadcrumbs("ko", [(t["japanese_title"], jp), ("가나 퀴즈", None)])[1])
     page("ko", KQ_PATH, "가나 퀴즈",
          "브라우저에서 바로 하는 무료 가나 퀴즈: 히라가나와 가타카나 46자, 탁음·반탁음, 요음, 헷갈리는 글자, 단어 읽기까지 "
@@ -1748,6 +1790,7 @@ def main():
     urls += build_japanese()
     urls += build_kana_quiz()
     urls += build_travel_quiz()
+    copy_stroke_files()
     copy_ja_audio()
     urls += ["/learn/"] + [f"/learn/{a['slug']}/" for a in ARTICLES]
     build_404()

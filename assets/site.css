@@ -292,3 +292,58 @@ section[id] { scroll-margin-top: 84px; }
   background: rgba(255, 255, 255, 0.95); color: var(--navy); font: inherit; font-size: 15px; box-shadow: 0 4px 14px rgba(43, 49, 85, 0.08); }
 .list-search input:focus { outline: 2px solid var(--coral); outline-offset: 2px; }
 .list-empty { margin-top: 14px; color: #fff; font-weight: 600; }
+
+/* Listening speed buttons (SPEED_SCRIPT in build.py; the Japanese quizzes draw the same markup) */
+.article-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 18px;
+  padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.say-speed { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.say-speed span { margin-right: 4px; font-weight: 600; }
+.say-speed button { border: 0; border-radius: 999px; padding: 6px 12px; min-height: 34px; background: #E9ECF8; color: var(--navy); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.say-speed button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.no-tts .say-speed, .no-ja-tts .article-tools .say-speed:only-child { display: none; }
+.ks-hint { font-size: 13px; color: var(--muted); margin: 0; }
+
+/* Kana stroke order viewer (/ko/japanese/stroke.js) */
+.article .kana.ks-open { cursor: pointer; border-radius: 8px; transition: background 0.15s; }
+.article .kana.ks-open:hover, .article .kana.ks-open:focus-visible { background: #E9ECF8; outline: none; }
+.ks-dialog { margin: auto; border: 0; padding: 0; border-radius: 22px; width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 24px); box-shadow: 0 20px 60px rgba(43, 49, 85, 0.3); color: var(--navy); }
+.ks-dialog::backdrop { background: rgba(43, 49, 85, 0.45); }
+.ks-body { padding: 18px 20px 14px; display: grid; gap: 12px; }
+.ks-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ks-head h2 { font-size: 19px; }
+.ks-head h2 span { font-size: 24px; margin-right: 4px; }
+.ks-close { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #F1F3FB; color: var(--navy); font-size: 24px; line-height: 1; cursor: pointer; }
+.ks-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.ks-chips:empty { display: none; }
+.ks-chip { min-width: 44px; height: 44px; border: 2px solid transparent; border-radius: 12px; background: #F1F3FB; font-size: 22px; font-weight: 700; color: var(--navy); cursor: pointer; }
+.ks-chip[aria-selected="true"] { border-color: var(--coral); background: #FFF1EF; }
+.ks-panes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ks-pane h3 { font-size: 14px; color: var(--navy-soft); margin-bottom: 6px; display: flex; justify-content: space-between; }
+.ks-count { color: var(--coral); }
+.ks-svg { display: block; width: 100%; aspect-ratio: 1; background: #FBFBFE; border: 1px solid var(--line); border-radius: 16px; }
+.ks-svg .ks-guide { stroke: #E3E6F2; stroke-width: 0.6; stroke-dasharray: 2 2; fill: none; }
+.ks-svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ks-ghost path { stroke: #E4E7F3; stroke-width: 4; }
+.ks-strokes path { stroke: var(--navy); stroke-width: 4; }
+.ks-nums text { font-size: 8px; fill: var(--coral); font-weight: 700; transition: opacity 0.2s; }
+.ks-draw { touch-action: none; cursor: crosshair; }
+.ks-trace path { stroke: #E4E7F3; stroke-width: 6; }
+.ks-ink path { stroke: var(--coral); stroke-width: 4.5; }
+.ks-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.ks-btn { border: 0; border-radius: 999px; padding: 8px 14px; min-height: 40px; background: #F1F3FB; color: var(--navy); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.ks-btn:disabled { opacity: 0.4; cursor: default; }
+.ks-btn[aria-pressed="false"] { background: var(--navy); color: #fff; }
+.ks-nav { display: flex; justify-content: space-between; gap: 8px; }
+.ks-nav[hidden] { display: none; }
+.ks-credit { font-size: 11.5px; color: var(--muted); text-align: right; }
+.ks-credit a { color: inherit; }
+@media (max-width: 560px) {
+  .ks-body { padding: 14px; gap: 10px; }
+  .ks-panes { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ks-btn { padding: 7px 10px; font-size: 13px; }
+}
+/* Japanese guides: sign and menu tables, stroke counts */
+.article .sign { font-size: 20px; font-weight: 700; color: var(--navy); line-height: 1.7; white-space: nowrap; }
+.article .sign-table td:first-child { min-width: 34%; }
+.article .stroke-count .kana { display: inline-block; font-size: 22px; padding: 0 3px; margin: 1px 0; }
+@media (max-width: 560px) { .article .sign { font-size: 17px; white-space: normal; } }

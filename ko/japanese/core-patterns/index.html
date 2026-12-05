@@ -21,16 +21,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=b0c875e480">
+<link rel="stylesheet" href="/assets/site.css?v=51ce2e9530">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "여행 일본어 핵심 문형 10개: 이것만 알면 말이 된다", "description": "~をください, ~はありますか, ~はどこですか, ~てもいいですか처럼 여행에서 거의 모든 상황에 쓸 수 있는 일본어 문형 10개를 예문과 함께 정리했습니다. 단어만 바꿔 끼우면 바로 말이 됩니다.", "inLanguage": "ko", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "mainEntityOfPage": "https://kysystemstudio.com/ko/japanese/core-patterns/", "author": {"@type": "Organization", "name": "ggook's studio", "url": "https://kysystemstudio.com/"}, "publisher": {"@type": "Organization", "name": "ggook's studio", "logo": {"@type": "ImageObject", "url": "https://kysystemstudio.com/assets/logo-256.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://kysystemstudio.com/ko/"}, {"@type": "ListItem", "position": 2, "name": "일본어 기초", "item": "https://kysystemstudio.com/ko/japanese/"}, {"@type": "ListItem", "position": 3, "name": "여행 회화 시작하기", "item": "https://kysystemstudio.com/ko/japanese/#topic-basics"}, {"@type": "ListItem", "position": 4, "name": "여행 일본어 핵심 문형 10개: 이것만 알면 말이 된다"}]}</script><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet"><script>(function(){var d=document.documentElement;
 if(!('speechSynthesis' in window)){d.classList.add('no-tts');}else{
 function v(){var l=speechSynthesis.getVoices();if(l.length)d.classList.toggle('no-ja-tts',!l.some(function(x){return /^ja/i.test(x.lang);}));}
 v();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',v);}
+function sp(){var k='normal';try{k=localStorage.getItem('kys_say_speed')||k;}catch(e){}return {slow:[0.6,0.75],normal:[0.8,1],fast:[1,1.2]}[k]||[0.8,1];}
 document.addEventListener('click',function(ev){var b=ev.target.closest('.say');if(!b)return;
-var f=b.getAttribute('data-audio');if(f){if(window.__sayAudio)window.__sayAudio.pause();window.__sayAudio=new Audio(f);window.__sayAudio.play();return;}
+var f=b.getAttribute('data-audio');if(f){if(window.__sayAudio)window.__sayAudio.pause();window.__sayAudio=new Audio(f);window.__sayAudio.playbackRate=sp()[1];window.__sayAudio.play();return;}
 if(!('speechSynthesis' in window))return;
-var u=new SpeechSynthesisUtterance(b.getAttribute('data-say'));u.lang=b.getAttribute('data-lang')||'ko-KR';u.rate=0.8;
-speechSynthesis.cancel();speechSynthesis.speak(u);});})();</script>
+var u=new SpeechSynthesisUtterance(b.getAttribute('data-say'));u.lang=b.getAttribute('data-lang')||'ko-KR';u.rate=sp()[0];
+speechSynthesis.cancel();speechSynthesis.speak(u);});})();</script><script>(function(){var K='kys_say_speed',L=[['slow','느리게'],['normal','보통'],['fast','빠르게']];
+function get(){try{return localStorage.getItem(K)||'normal';}catch(e){return 'normal';}}
+function draw(){var c=get();document.querySelectorAll('.say-speed').forEach(function(box){box.innerHTML='<span>듣기 속도</span>'+L.map(function(x){
+return '<button type="button" data-speed="'+x[0]+'" aria-pressed="'+(x[0]===c)+'">'+x[1]+'</button>';}).join('');});}
+document.addEventListener('click',function(e){var b=e.target.closest('.say-speed [data-speed]');if(!b)return;
+try{localStorage.setItem(K,b.getAttribute('data-speed'));}catch(err){}draw();});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',draw);else draw();})();</script>
 </head>
 <body>
 <header class="site-header">
@@ -47,6 +54,7 @@ speechSynthesis.cancel();speechSynthesis.speak(u);});})();</script>
   <p class="article-meta"><time datetime="2026-12-01">2026-12-01</time> · 약 4분 분량 · ggook&#x27;s studio</p>
 </section>
 <section class="section container"><article class="card article">
+<div class="article-tools"><div class="say-speed" role="group" aria-label="듣기 속도"></div></div>
 
 <p>여행 회화는 생각보다 적은 문형으로 해결됩니다. 아래 10개 문형은 식당, 가게, 역, 호텔 어디서나 쓰이고, 앞에 단어만 바꿔 넣으면 새로운 문장이 됩니다. 한 문형에 예문 두세 개씩, 소리 내어 따라 하면서 익혀 보세요. 모든 문장은 낯선 사람에게 써도 실례가 되지 않는 정중한 말투(<span lang="ja">です</span>·<span lang="ja">ます</span>)입니다.</p>
 <h2>1. ~をください: ~ 주세요</h2>
@@ -160,7 +168,7 @@ speechSynthesis.cancel();speechSynthesis.speak(u);});})();</script>
 <p>문형을 익혔다면 상황별 회화 가이드에서 실제 대화 속에서 어떻게 쓰이는지 확인해 보세요. 같은 문형이 식당에서도, 역에서도, 호텔에서도 계속 나오는 것을 알 수 있습니다.</p>
 
 </article></section>
-<section class="section container"><div class="card prose guide quiz-cta"><h2>퀴즈로 확인하기</h2><p><strong>여행 회화 퀴즈</strong>: 공항, 교통, 호텔, 식당, 쇼핑까지 10가지 상황의 회화 문장을 뜻 고르기와 말하기로 연습해요.</p><div class="hero-actions" style="margin-top:14px"><a class="btn" href="/ko/japanese/travel-quiz/#stage-1">1단계: 인사와 기본 연습하기 →</a><a class="btn" href="/ko/japanese/travel-quiz/#stage-2">2단계: 숫자와 가격 연습하기 →</a></div></div></section>
+<section class="section container"><div class="card prose guide quiz-cta"><h2>퀴즈로 확인하기</h2><p><strong>여행 회화 퀴즈</strong>: 공항, 교통, 호텔, 식당, 쇼핑, 표지판, 메뉴판까지 12가지 상황의 회화 문장을 뜻 고르기와 말하기로 연습해요.</p><div class="hero-actions" style="margin-top:14px"><a class="btn" href="/ko/japanese/travel-quiz/#stage-1">1단계: 인사와 기본 연습하기 →</a><a class="btn" href="/ko/japanese/travel-quiz/#stage-2">2단계: 숫자와 가격 연습하기 →</a></div></div></section>
 <section class="section container"><nav class="pager"><a class="prev" href="/ko/japanese/three-day-trip-course/"><span>← 이전 글</span>3일 일본 여행 회화 코스: 날짜별로 필요한 표현 한눈에</a><a class="next" href="/ko/japanese/numbers-time-prices/"><span>다음 글 →</span>여행에 필요한 숫자, 시간, 가격 읽기</a></nav></section>
 <section class="section container">
   <div class="section-head"><h2>다른 일본어 가이드</h2></div>
@@ -170,6 +178,9 @@ speechSynthesis.cancel();speechSynthesis.speak(u);});})();</script>
   <span class="meta">약 3분 분량</span></a>
 <a class="card guide-card" href="/ko/japanese/numbers-time-prices/">
   <span class="title" lang="ko">여행에 필요한 숫자, 시간, 가격 읽기</span><span class="desc">일본어 숫자 1부터 10,000까지, 물건 개수 세기(ひとつ, ふたつ), 시간(何時, 何分)과 날짜, 2박 3일 같은 기간, 가격 듣는 법을 여행에 필요한 만큼만 정리했습니다.</span>
+  <span class="meta">약 3분 분량</span></a>
+<a class="card guide-card" href="/ko/japanese/kanji-signs/">
+  <span class="title" lang="ko">여행에서 꼭 보는 한자 표지판 40개</span><span class="desc">출구, 개찰구, 미세요·당기세요, 화장실, 영업 중, 현금만, 막차처럼 일본 여행 중 역, 가게, 거리에서 매일 보는 한자 표지판 40개를 읽는 법과 뜻으로 정리했습니다. 한국어 한자음과 비교하면 더 쉽게 외워집니다.</span>
   <span class="meta">약 3분 분량</span></a>
   </div>
 </section>

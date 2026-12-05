@@ -8,3 +8,11 @@
 .hq-say.small { width: 34px; height: 34px; }
 .hq-say.small svg { width: 18px; height: 18px; }
 .hq-review .ko-big { min-width: 72px; }
+.hq-top .say-speed { order: 3; margin-left: auto; }
+.hq-top .say-speed span { color: #fff; text-shadow: 0 1px 6px rgba(43, 49, 85, 0.25); }
+.hq-top .say-speed button { background: rgba(255, 255, 255, 0.85); min-height: 32px; padding: 5px 10px; }
+.hq-top .say-speed button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.hq-stroke { justify-self: start; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 40px; background: var(--soft); color: var(--navy);
+  font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.hq-stroke:hover { background: #E6E9F4; }
+@media (max-width: 560px) { .hq-top .say-speed { margin-left: 0; width: 100%; } }

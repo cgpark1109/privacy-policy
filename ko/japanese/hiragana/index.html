@@ -21,16 +21,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=b0c875e480">
+<link rel="stylesheet" href="/assets/site.css?v=51ce2e9530">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "히라가나 46자 외우기: 표와 발음, 헷갈리는 글자", "description": "히라가나 46자를 행과 단으로 정리한 표, 한국어 사용자가 주의할 발음(つ, す, ふ, ら행, ん), 헷갈리기 쉬운 글자와 외우는 순서를 소개합니다.", "inLanguage": "ko", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "mainEntityOfPage": "https://kysystemstudio.com/ko/japanese/hiragana/", "author": {"@type": "Organization", "name": "ggook's studio", "url": "https://kysystemstudio.com/"}, "publisher": {"@type": "Organization", "name": "ggook's studio", "logo": {"@type": "ImageObject", "url": "https://kysystemstudio.com/assets/logo-256.png"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://kysystemstudio.com/ko/"}, {"@type": "ListItem", "position": 2, "name": "일본어 기초", "item": "https://kysystemstudio.com/ko/japanese/"}, {"@type": "ListItem", "position": 3, "name": "문자와 발음", "item": "https://kysystemstudio.com/ko/japanese/#topic-kana"}, {"@type": "ListItem", "position": 4, "name": "히라가나 46자 외우기: 표와 발음, 헷갈리는 글자"}]}</script><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet"><script>(function(){var d=document.documentElement;
 if(!('speechSynthesis' in window)){d.classList.add('no-tts');}else{
 function v(){var l=speechSynthesis.getVoices();if(l.length)d.classList.toggle('no-ja-tts',!l.some(function(x){return /^ja/i.test(x.lang);}));}
 v();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',v);}
+function sp(){var k='normal';try{k=localStorage.getItem('kys_say_speed')||k;}catch(e){}return {slow:[0.6,0.75],normal:[0.8,1],fast:[1,1.2]}[k]||[0.8,1];}
 document.addEventListener('click',function(ev){var b=ev.target.closest('.say');if(!b)return;
-var f=b.getAttribute('data-audio');if(f){if(window.__sayAudio)window.__sayAudio.pause();window.__sayAudio=new Audio(f);window.__sayAudio.play();return;}
+var f=b.getAttribute('data-audio');if(f){if(window.__sayAudio)window.__sayAudio.pause();window.__sayAudio=new Audio(f);window.__sayAudio.playbackRate=sp()[1];window.__sayAudio.play();return;}
 if(!('speechSynthesis' in window))return;
-var u=new SpeechSynthesisUtterance(b.getAttribute('data-say'));u.lang=b.getAttribute('data-lang')||'ko-KR';u.rate=0.8;
-speechSynthesis.cancel();speechSynthesis.speak(u);});})();</script>
+var u=new SpeechSynthesisUtterance(b.getAttribute('data-say'));u.lang=b.getAttribute('data-lang')||'ko-KR';u.rate=sp()[0];
+speechSynthesis.cancel();speechSynthesis.speak(u);});})();</script><script>(function(){var K='kys_say_speed',L=[['slow','느리게'],['normal','보통'],['fast','빠르게']];
+function get(){try{return localStorage.getItem(K)||'normal';}catch(e){return 'normal';}}
+function draw(){var c=get();document.querySelectorAll('.say-speed').forEach(function(box){box.innerHTML='<span>듣기 속도</span>'+L.map(function(x){
+return '<button type="button" data-speed="'+x[0]+'" aria-pressed="'+(x[0]===c)+'">'+x[1]+'</button>';}).join('');});}
+document.addEventListener('click',function(e){var b=e.target.closest('.say-speed [data-speed]');if(!b)return;
+try{localStorage.setItem(K,b.getAttribute('data-speed'));}catch(err){}draw();});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',draw);else draw();})();</script><script src="/ko/japanese/stroke-data.js?v=b52a591d8b" defer></script><script src="/ko/japanese/stroke.js?v=8bca7a2722" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -47,6 +54,7 @@ speechSynthesis.cancel();speechSynthesis.speak(u);});})();</script>
   <p class="article-meta"><time datetime="2026-12-01">2026-12-01</time> · 약 4분 분량 · ggook&#x27;s studio</p>
 </section>
 <section class="section container"><article class="card article">
+<div class="article-tools"><div class="say-speed" role="group" aria-label="듣기 속도"></div><p class="ks-hint">표의 글자를 누르면 쓰는 순서를 보고 따라 써 볼 수 있어요.</p></div>
 
 <h2>히라가나표 읽는 법</h2>
 <p>히라가나 46자는 보통 가로 다섯 칸, 세로 열 줄 남짓한 표로 정리합니다. 이 표를 일본어로 오십음도(<span lang="ja">五十音図</span>)라고 합니다. 같은 자음으로 시작하는 글자를 묶은 가로줄을 '행', 같은 모음으로 끝나는 글자를 묶은 세로줄을 '단'이라고 부릅니다. 예를 들어 か행은 <span lang="ja">か き く け こ</span>, あ단은 <span lang="ja">あ か さ た な…</span>입니다.</p>
@@ -127,8 +135,8 @@ speechSynthesis.cancel();speechSynthesis.speak(u);});})();</script>
 <a class="card guide-card" href="/ko/japanese/katakana/">
   <span class="title" lang="ko">가타카나 46자 외우기: 외래어 읽기와 헷갈리는 글자</span><span class="desc">히라가나와 소리가 같은 가타카나 46자 표, 장음 부호 ー와 작은 글자로 만드는 외래어 소리, 시(シ)와 쓰(ツ)처럼 헷갈리는 글자 구별법을 정리했습니다.</span>
   <span class="meta">약 4분 분량</span></a>
-<a class="card guide-card" href="/ko/japanese/dakuon-youon/">
-  <span class="title" lang="ko">탁음, 반탁음, 요음: 점과 작은 글자로 소리 늘리기</span><span class="desc">히라가나에 점(゛)과 동그라미(゜)를 붙여 만드는 탁음과 반탁음, 작은 ゃ・ゅ・ょ를 붙이는 요음을 표로 정리하고, 한국어 사용자가 헷갈리는 か와 が의 구별을 설명합니다.</span>
+<a class="card guide-card" href="/ko/japanese/writing-kana/">
+  <span class="title" lang="ko">히라가나·가타카나 바르게 쓰기: 획순 규칙과 획 수</span><span class="desc">가나를 쓸 때 지키는 획순의 기본 규칙, 획 끝의 세 가지 모양(とめ, はね, はらい), 히라가나와 가타카나의 획 수 표, 손글씨와 인쇄된 글자의 모양이 다른 글자를 정리했습니다. 글자를 누르면 획이 그려지는 순서를 볼 수 있습니다.</span>
   <span class="meta">약 3분 분량</span></a>
   </div>
 </section>

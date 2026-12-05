@@ -40,8 +40,8 @@
   "hash": "114d5bd89598e42a7b0e55fdc409ff0977c83b6e"
  },
  "/ko/": {
-  "date": "2026-12-04",
-  "hash": "81df9faa98a342321d9c715d6a961c781d9f333e"
+  "date": "2026-12-05",
+  "hash": "57dd4e22eaf9d5742b081f2b90df568938483b33"
  },
  "/ko/about/": {
   "date": "2026-12-01",
@@ -416,120 +416,132 @@
   "hash": "218d6e3947d3f45dc7e7f35883ce77fd45a79ee0"
  },
  "/ko/japanese/": {
-  "date": "2026-12-04",
-  "hash": "d1551e8db37503fcfe73db39e96c797142cc3ac8"
+  "date": "2026-12-05",
+  "hash": "58468a4b3f95bb57ed1a6335549281393ffdb5ad"
  },
  "/ko/japanese/asking-directions/": {
-  "date": "2026-12-04",
-  "hash": "75e29876a83585b85bd726f13fb70fceb10403fc"
+  "date": "2026-12-05",
+  "hash": "ea3614c6e99113a137a503599108647bee37b0cd"
  },
  "/ko/japanese/at-a-hotel/": {
-  "date": "2026-12-04",
-  "hash": "6a1516a8eb6afbda711941632a410b4299b8f978"
+  "date": "2026-12-05",
+  "hash": "b5b97bd196ec92421675cf1d4b6a380693a7b626"
  },
  "/ko/japanese/at-a-restaurant/": {
-  "date": "2026-12-04",
-  "hash": "05c40e03bc1c72bc056f9a3ca1bbd150ea6fb832"
+  "date": "2026-12-05",
+  "hash": "2bb3ddf2bd55f19620c8e55fbc47c4f2f6a09f88"
  },
  "/ko/japanese/at-the-airport/": {
-  "date": "2026-12-04",
-  "hash": "57e0575f4cec381a42d77114794c9d1a565fa2ca"
+  "date": "2026-12-05",
+  "hash": "d66779e49395ad631a67bd5840a9213af635589a"
  },
  "/ko/japanese/bus-and-taxi/": {
-  "date": "2026-12-04",
-  "hash": "2b481046da5557b02692cc7be3ff26dc43a9623a"
+  "date": "2026-12-05",
+  "hash": "32fcabbe01190a3c8e98e09438dfc99666aed480"
  },
  "/ko/japanese/cafe/": {
-  "date": "2026-12-04",
-  "hash": "cc5f22219e26ccd440b1ce06caa4ef933e65cf00"
+  "date": "2026-12-05",
+  "hash": "64c2f9f466fe2e0d0b0a6caffecd636914203e62"
  },
  "/ko/japanese/convenience-store/": {
-  "date": "2026-12-04",
-  "hash": "57e17574a04398b935a4381a96df2414b213e1fa"
+  "date": "2026-12-05",
+  "hash": "a3c5abb4b5591e41f7c1d65907c72db34458ddce"
  },
  "/ko/japanese/core-patterns/": {
-  "date": "2026-12-04",
-  "hash": "361f7fa94736fb0d569be7e3f2888823a5cd4742"
+  "date": "2026-12-05",
+  "hash": "4dfe7aa9071faf5a2d73c18b1814a58c890e38d2"
  },
  "/ko/japanese/dakuon-youon/": {
-  "date": "2026-12-04",
-  "hash": "1233f5406587388ee6cb0db1d3a228d0b7713584"
+  "date": "2026-12-05",
+  "hash": "8c6ab034e3e1ccfd96f5b7148433a6217fa3413e"
  },
  "/ko/japanese/greetings/": {
-  "date": "2026-12-04",
-  "hash": "76a45b5330e2254b1e948ced42ccf3c6a1b46ee9"
+  "date": "2026-12-05",
+  "hash": "133733f41b0f4c0786313517da4272c5887d6b9a"
  },
  "/ko/japanese/hiragana/": {
-  "date": "2026-12-04",
-  "hash": "1d248e354a1ff4d284253523396ca93b801672b0"
+  "date": "2026-12-05",
+  "hash": "2b750d66d38fbf58e7d777b621a23014e6eee16f"
  },
  "/ko/japanese/japanese-scripts/": {
-  "date": "2026-12-04",
-  "hash": "6eaddb220413f9cc2da10f51cdc64200ae33ec78"
+  "date": "2026-12-05",
+  "hash": "56bd59d1d0aa17367bb889907760f9fe7d8648b0"
  },
  "/ko/japanese/kana-quiz/": {
-  "date": "2026-12-04",
-  "hash": "8d967b42e14cbd2d306d56d1d44f711065c4db78"
+  "date": "2026-12-05",
+  "hash": "d3efa71d23163f22587022b4a399e4e7b40073d4"
+ },
+ "/ko/japanese/kanji-signs/": {
+  "date": "2026-12-05",
+  "hash": "cbd4f7bc84d26582259f2b7c7154ee606ef072df"
  },
  "/ko/japanese/katakana/": {
-  "date": "2026-12-04",
-  "hash": "5755f368d1c1ad947d3aba9be09b06577caca9c4"
+  "date": "2026-12-05",
+  "hash": "d64ad1a147382dd859fbedac58f01e302392dbea"
  },
  "/ko/japanese/numbers-time-prices/": {
-  "date": "2026-12-04",
-  "hash": "8535bb1d3736a597bb2f4b17ac39837a95d55155"
+  "date": "2026-12-05",
+  "hash": "6c9f73967e0bf17bccdec45379d86f35ce316653"
  },
  "/ko/japanese/ramen-izakaya/": {
-  "date": "2026-12-04",
-  "hash": "3064f5eaca0b9c7f5afc467d791fc582915d748d"
+  "date": "2026-12-05",
+  "hash": "359908164d30d2b26c92280141ee9f63f3c4d83f"
+ },
+ "/ko/japanese/reading-menus/": {
+  "date": "2026-12-05",
+  "hash": "f7f55d624a4f5755d12474a786e90081206e3a42"
  },
  "/ko/japanese/self-introduction/": {
-  "date": "2026-12-04",
-  "hash": "bf403a0973e29e78d5a9edfe3968320e4463ea4f"
+  "date": "2026-12-05",
+  "hash": "3ac56e80f544fefbb3caef9e3175385939c68240"
  },
  "/ko/japanese/shopping/": {
-  "date": "2026-12-04",
-  "hash": "3e3ea27a612d5a888b80bd6ef0a10a25d7b5b17a"
+  "date": "2026-12-05",
+  "hash": "3724d0114a76be91e838a951d65b4ac86673d80f"
  },
  "/ko/japanese/sightseeing/": {
-  "date": "2026-12-04",
-  "hash": "3b2e0eeea3c47c74bed338a8d8010d0b3925022b"
+  "date": "2026-12-05",
+  "hash": "b43790619f5de7c8697b0228776aa54bfd6cb461"
  },
  "/ko/japanese/small-talk/": {
-  "date": "2026-12-04",
-  "hash": "3e55fb107ca95eae0e4b5ebf816686801af7e512"
+  "date": "2026-12-05",
+  "hash": "fab1e13f6fc573f1079aa9bcbfcd84153f997d25"
  },
  "/ko/japanese/sokuon-long-vowels/": {
-  "date": "2026-12-04",
-  "hash": "0700b0cdac39c10af50fee1e54b5b7811b2ef72a"
+  "date": "2026-12-05",
+  "hash": "e7f686cb71dd531ec7a406c4212102d270d9c704"
  },
  "/ko/japanese/taking-the-train/": {
-  "date": "2026-12-04",
-  "hash": "f892fab28f0e34dd882d74d747499b8d340aea63"
+  "date": "2026-12-05",
+  "hash": "b7deddf096f9dfd001a63fc8e3e6b7487ebfa2ea"
  },
  "/ko/japanese/three-day-trip-course/": {
-  "date": "2026-12-04",
-  "hash": "667499556b39c1c8a42a3d1bb701389362caa3e9"
+  "date": "2026-12-05",
+  "hash": "a9d688aa0fa8af32f731fe0d12236fd62dde4671"
  },
  "/ko/japanese/travel-quiz/": {
-  "date": "2026-12-04",
-  "hash": "6f41f29fef1e04baad423ceac5e41ddbeedd26fc"
+  "date": "2026-12-05",
+  "hash": "82b5022ce08cd089272254a0bb06f06ce3caf9db"
  },
  "/ko/japanese/when-in-trouble/": {
-  "date": "2026-12-04",
-  "hash": "2b08f86b6cf4ca8c4f9131e2f772dc5e2ff58824"
+  "date": "2026-12-05",
+  "hash": "39d05a0a2b388f2d624d0514ad1add0b231b09aa"
+ },
+ "/ko/japanese/writing-kana/": {
+  "date": "2026-12-05",
+  "hash": "10f2ad66620118af8fa54bc2e3cb74390287412e"
  },
  "/ko/news/": {
-  "date": "2026-12-04",
-  "hash": "e05718f5f959ef4df997fc776b66c1addd01aa49"
+  "date": "2026-12-05",
+  "hash": "9a5874c06a51ca77652ae2eb0a19b287a9500f09"
  },
  "/ko/news/archive/": {
-  "date": "2026-12-04",
-  "hash": "a49ea8e2def51cbce6787de0012ae9abfa468167"
+  "date": "2026-12-05",
+  "hash": "cf0253b68ab9183f7a784f7d93554c5e455d69d1"
  },
  "/ko/play/": {
-  "date": "2026-12-04",
-  "hash": "aa685e014f06eb813147a14886271a3b27f54732"
+  "date": "2026-12-05",
+  "hash": "38a79e6f637e0c4e086c3c1fe331a7ded8c44c9e"
  },
  "/ko/play/capital-quiz/": {
   "date": "2026-11-30",
@@ -548,32 +560,32 @@
   "hash": "731358d9bed947bf1f7b57a01555a57747b08869"
  },
  "/ko/play/hilltop-roll/": {
-  "date": "2026-12-04",
-  "hash": "725e77c44c428fef865941563d1e1625b2a793d8"
+  "date": "2026-12-05",
+  "hash": "886adb69f7ee8ef0f5032c4db43fb962b11a7f94"
  },
  "/ko/play/history-timeline/": {
-  "date": "2026-12-04",
-  "hash": "4b17676f4fffe00bfef6156a59b292d655ee41d7"
+  "date": "2026-12-05",
+  "hash": "ae9fe04fc133a01f0008c1052e925e813bf612d2"
  },
  "/ko/play/history-timeline/events/": {
   "date": "2026-12-01",
   "hash": "474177bebbd9c5bfedc2a04ffb246112506a11ac"
  },
  "/ko/play/lantern-lights/": {
-  "date": "2026-12-04",
-  "hash": "abe5fbcee46ba8fe3d25776cc16a906083419de8"
+  "date": "2026-12-05",
+  "hash": "e065907afe1607c952972d158095112430b42f17"
  },
  "/ko/play/pass-or-splash/": {
-  "date": "2026-12-04",
-  "hash": "f909f12f9251c47e114d6d8bbeff33735a5c1902"
+  "date": "2026-12-05",
+  "hash": "001ed019b25b86e4398f239794a4fa4ad721607c"
  },
  "/ko/play/pin-the-map/": {
-  "date": "2026-12-04",
-  "hash": "f6de78779cff40d9ee980a0fb0175baa947ed896"
+  "date": "2026-12-05",
+  "hash": "f7e3406c8282048f76809eff73e7d66467b66ae5"
  },
  "/ko/play/updraft/": {
-  "date": "2026-12-04",
-  "hash": "256dc4328ae35fbbb853246177517be0fec8b3c0"
+  "date": "2026-12-05",
+  "hash": "d782f56a4093c6173b688033c23bb2f52d9db559"
  },
  "/ko/privacy/": {
   "date": "2026-12-01",
@@ -592,100 +604,100 @@
   "hash": "81804cf64e3b0f0b0f02a11fe2e393ecad647772"
  },
  "/learn/batchim/": {
-  "date": "2026-12-01",
-  "hash": "695243bf804d863aff0f7d09e933220ed3adef22"
+  "date": "2026-12-04",
+  "hash": "f984642e1d1b9a7250a7cf44a90ae753b05d14ae"
  },
  "/learn/days-and-dates/": {
-  "date": "2026-12-01",
-  "hash": "249cb543253c2a5b84d04d8eacc292bd29c35fc6"
+  "date": "2026-12-04",
+  "hash": "1a8739abff38f6df6283faf093ad1856e54a22cf"
  },
  "/learn/getting-around/": {
-  "date": "2026-12-01",
-  "hash": "21540bfba60ffdfe1139fd83dac6531e4354f2ff"
+  "date": "2026-12-04",
+  "hash": "ac103a3cc19619265176f302ed6a3e40b41ff482"
  },
  "/learn/hospital-and-pharmacy/": {
   "date": "2026-12-04",
-  "hash": "f5c2365be81d4ef8faee28bde4bff8da1c57b148"
+  "hash": "7d0422c51499ffd9e25889915ca9fca4eab5f3e0"
  },
  "/learn/how-hangul-works/": {
-  "date": "2026-12-01",
-  "hash": "2f23861c90b8f466ea389b94838612e6221c90eb"
+  "date": "2026-12-04",
+  "hash": "4a8818f4a6066ed414c08d763ca3c668d742ce5b"
  },
  "/learn/introducing-yourself/": {
   "date": "2026-12-04",
-  "hash": "7b01351b4cb3987ec586cbfb4e1500e2e52e3380"
+  "hash": "f5047f9f77566a4af75572620c9b057768cc4793"
  },
  "/learn/korean-consonants/": {
-  "date": "2026-12-01",
-  "hash": "d96b8417f3b9076b33ca3fdbf703151cb3c9a9e9"
+  "date": "2026-12-04",
+  "hash": "b6f6eb5e91c427af2be18d4cebb637dbb34970b4"
  },
  "/learn/korean-family-terms/": {
-  "date": "2026-12-01",
-  "hash": "5e82c95116b3150662d2e101a6524ce94391f11d"
+  "date": "2026-12-04",
+  "hash": "eba211b450cd0e9218640a2aa98809674526967d"
  },
  "/learn/korean-greetings/": {
-  "date": "2026-12-01",
-  "hash": "0d75151a821ebb4d948e5e97fe232abee06430a0"
+  "date": "2026-12-04",
+  "hash": "dcc2e576de3cbb96c1e7171c5b3cd2c369033be3"
  },
  "/learn/korean-numbers/": {
-  "date": "2026-12-01",
-  "hash": "edcd1400ea34476a515a7548640d4ac3a91b348b"
+  "date": "2026-12-04",
+  "hash": "f97e90fedb4d380fca4ea5d6dc2d721e082994ec"
  },
  "/learn/korean-politeness/": {
-  "date": "2026-12-01",
-  "hash": "2586a75022b3887cb32b9f1d865b1807becf9dd5"
+  "date": "2026-12-04",
+  "hash": "d8994178f1ed6f7409610cc90610911e87fa5a6e"
  },
  "/learn/korean-question-words/": {
-  "date": "2026-12-01",
-  "hash": "3f52463161b72622679035e712f47de6e8f4b97d"
+  "date": "2026-12-04",
+  "hash": "6d1553d6043e1336f65557bfe404bdc997ebf53c"
  },
  "/learn/korean-vowels/": {
-  "date": "2026-12-01",
-  "hash": "5e1ec2a3fdecb5d06d0715a3902ceff0eb9f89eb"
+  "date": "2026-12-04",
+  "hash": "31542ce99032ad5fe65405414daad3edd94bd16a"
  },
  "/learn/making-plans/": {
   "date": "2026-12-04",
-  "hash": "8d6e75cbbd12fc6a0f87b2152df55d5ff20dff47"
+  "hash": "ced5337f2f03cb3fd277283ef1942b6ebc452da6"
  },
  "/learn/ordering-at-a-restaurant/": {
-  "date": "2026-12-01",
-  "hash": "d39e5c517066d18c8ba0c1678eb83c2128ffb2bd"
+  "date": "2026-12-04",
+  "hash": "f6a507c4e6c52f956444167d7796184d5c4a29cd"
  },
  "/learn/past-tense/": {
   "date": "2026-12-04",
-  "hash": "a653f5364f84d238060ac47102d766b69e274c99"
+  "hash": "914dc108fa39afbbba44926d6be2e6e7efb9c851"
  },
  "/learn/plain-aspirated-tense/": {
-  "date": "2026-12-01",
-  "hash": "654de8ec690d9d4b1d28be2462bc887a17767b41"
+  "date": "2026-12-04",
+  "hash": "ac4ec00b755113ca53abe4bed58c4dd1e678e3ce"
  },
  "/learn/polite-present-tense/": {
-  "date": "2026-12-01",
-  "hash": "d26c1585e7b362dc04c0f1e2a3d121e72613ff94"
+  "date": "2026-12-04",
+  "hash": "45618f7fa56e546ef5e8f88b645fb170255d6730"
  },
  "/learn/shopping-in-korean/": {
-  "date": "2026-12-01",
-  "hash": "91afe112c9214330e28b6553c001bb320dedba16"
+  "date": "2026-12-04",
+  "hash": "d28b3c7bc965a4593555acef9ee7f087477545c4"
  },
  "/learn/topic-and-subject-particles/": {
-  "date": "2026-12-01",
-  "hash": "57db1365fb3c562a9d796c8542cae7db1e7ef08e"
+  "date": "2026-12-04",
+  "hash": "92c6c4787b253090f4a90699f3e538b5fc11c345"
  },
  "/learn/two-week-plan/": {
-  "date": "2026-12-01",
-  "hash": "a12bcd11523db0de08eafc6c7376e1d62c6253f6"
+  "date": "2026-12-04",
+  "hash": "2ffcb6b7e36f93f346794b013f177d69cd732e79"
  },
  "/learn/weather-and-seasons/": {
-  "date": "2026-12-01",
-  "hash": "e088cdbda88a9e060991583e42fc82b8646ed403"
+  "date": "2026-12-04",
+  "hash": "3fb748371873fac0218339159f8135c796a9faae"
  },
  "/news/": {
-  "date": "2026-12-04",
-  "hash": "bb7c86be772e5c0a5588d022776a09af23983573"
+  "date": "2026-12-05",
+  "hash": "6f35621910921c181cce81d4c5c386efd5a80537"
  },
  "/news/archive/": {
-  "date": "2026-12-04",
-  "hash": "b0789a3730bc73bf92ba25f860616c62376332b5"
+  "date": "2026-12-05",
+  "hash": "f4ad461c3d346c61184dd1d94e640f5b716882a9"
  },
  "/play/": {
   "date": "2026-11-30",
