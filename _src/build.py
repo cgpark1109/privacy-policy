@@ -985,7 +985,7 @@ KQ_STAGES = [("히라가나 1", "あ행부터 さ행까지", "hiragana"), ("히�
              ("헷갈리는 글자", "さ·ち, ぬ·め, ね·れ·わ, シ·ツ, ソ·ン처럼 모양이 비슷한 글자", "katakana"),
              ("단어 읽기", "ねこ, さくら, テレビ, コーヒー 같은 기초 단어", "")]
 # Japanese guides that teach what a Kana Quiz stage tests: guide slug -> stage numbers (1-based)
-KQ_GUIDE_STAGES = {"japanese-scripts": [1], "hiragana": [1, 2, 3], "katakana": [4, 5, 6, 9], "dakuon-youon": [7, 8],
+KQ_GUIDE_STAGES = {"japanese-scripts": [1], "hiragana": [1, 2, 3], "katakana": [4, 5, 6, 9], "dakuon-youon": [7, 8], "writing-kana": [1, 4, 9],
                    "sokuon-long-vowels": [10]}
 
 
@@ -1008,8 +1008,9 @@ TQ_STAGES = re.findall(r"\{ title: '([^']+)'", open(os.path.join(os.path.dirname
 # Japanese guides that teach what a Travel Japanese Quiz stage tests: guide slug -> stage numbers (1-based)
 TQ_GUIDE_STAGES = {"greetings": [1], "core-patterns": [1, 2], "numbers-time-prices": [2], "self-introduction": [10],
                    "at-the-airport": [3], "bus-and-taxi": [4], "taking-the-train": [4], "at-a-hotel": [5],
-                   "at-a-restaurant": [6], "ramen-izakaya": [6], "convenience-store": [7], "cafe": [7],
-                   "asking-directions": [8], "sightseeing": [8], "shopping": [9], "small-talk": [10], "when-in-trouble": [10]}
+                   "at-a-restaurant": [6], "ramen-izakaya": [6, 12], "convenience-store": [7], "cafe": [7],
+                   "asking-directions": [8], "sightseeing": [8], "shopping": [9], "small-talk": [10], "when-in-trouble": [10],
+                   "kanji-signs": [11], "reading-menus": [12]}
 
 
 def travel_quiz_card(slug=None):
@@ -1164,7 +1165,7 @@ def build_travel_quiz():
 <section class="container hq-wrap">
   <nav class="crumbs" aria-label="이동 경로"><a href="{jp}">{e(t['japanese_title'])}</a><span aria-hidden="true">›</span><span>여행 회화 퀴즈</span></nav>
   <h1 class="page-title">여행 회화 퀴즈</h1>
-  <p class="page-lead">공항, 교통, 호텔, 식당, 쇼핑까지 일본 여행에서 바로 쓰는 문장을 10가지 상황으로 연습해요.</p>
+  <p class="page-lead">공항, 교통, 호텔, 식당, 쇼핑, 표지판과 메뉴판까지 일본 여행에서 바로 쓰는 문장을 12가지 상황으로 연습해요.</p>
   <div id="hq-app" class="hq-app"><div class="card"><noscript><p>이 퀴즈는 자바스크립트가 필요해요. <a href="{jp}">일본어 기초 가이드</a>에서 문장을 먼저 익혀 보세요.</p></noscript></div></div>
   <div id="hq-static" class="hq-static">
     <div class="card"><h2>플레이 방법</h2><ol>
@@ -1172,7 +1173,7 @@ def build_travel_quiz():
       <li>5개 이상 맞히면 단계를 통과하고 다음 단계가 열려요. 8개를 모두 맞히면 별 3개를 받아요.</li>
       <li>답을 고르면 일본어 문장, 한글 발음, 뜻이 함께 나와요. 한자 위에는 읽는 법이 작게 적혀 있어요.</li>
       <li>듣기 버튼이 보이면 눌러서 소리를 들어 보세요. 컴퓨터에서는 키보드 1~4로 답하고 Enter로 넘어가요.</li></ol></div>
-    <div class="card"><h2>10가지 상황</h2><ol>{stage_list}</ol></div>
+    <div class="card"><h2>12가지 상황</h2><ol>{stage_list}</ol></div>
     <section class="card"><h2>여행 회화 퀴즈 소개</h2>
       <p>여행 회화 퀴즈는 일본 여행을 준비하는 한국어 사용자를 위한 무료 브라우저 게임이에요. 문제의 모든 문장은 <a href="{jp}">일본어 기초 가이드</a>의 상황별 회화에서 가져왔고, 단계마다 관련 가이드로 바로 복습할 수 있어요.</p>
       <p>처음이라면 <a href="{jp}three-day-trip-course/">3일 일본 여행 회화 코스</a>를 먼저 읽고, 하루에 두세 단계씩 풀어 보세요. 틀린 문장은 결과 화면에서 다시 볼 수 있어요.</p>
@@ -1184,7 +1185,7 @@ def build_travel_quiz():
 {more}"""
     ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "여행 회화 퀴즈",
           "url": f"{STUDIO['domain']}{url('ko', TQ_PATH)}", "applicationCategory": "EducationalApplication",
-          "description": "공항, 교통, 호텔, 식당, 쇼핑 등 일본 여행에서 바로 쓰는 일본어 회화 문장을 10가지 상황별로 연습하는 무료 퀴즈.",
+          "description": "공항, 교통, 호텔, 식당, 쇼핑, 표지판, 메뉴판 등 일본 여행에서 바로 쓰는 일본어 회화 문장을 12가지 상황별로 연습하는 무료 퀴즈.",
           "operatingSystem": "Any", "inLanguage": "ko", "isAccessibleForFree": True,
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
           "publisher": {"@type": "Organization", "name": STUDIO["name"], "url": STUDIO["domain"] + "/"}}
@@ -1196,7 +1197,7 @@ def build_travel_quiz():
             f'<script src="{base}app.js?v={ver["app.js"]}" defer></script>' + ld_json(ld)
             + breadcrumbs("ko", [(t["japanese_title"], jp), ("여행 회화 퀴즈", None)])[1])
     page("ko", TQ_PATH, "여행 회화 퀴즈",
-         "브라우저에서 바로 하는 무료 여행 일본어 퀴즈: 공항, 교통, 호텔, 식당, 편의점, 관광, 쇼핑, 곤란할 때까지 10가지 상황의 "
+         "브라우저에서 바로 하는 무료 여행 일본어 퀴즈: 공항, 교통, 호텔, 식당, 편의점, 관광, 쇼핑, 곤란할 때, 표지판과 메뉴판까지 12가지 상황의 "
          "회화 문장을 뜻 고르기와 말하기 문제로 연습해요. 한글 발음과 후리가나가 함께 나와요.",
          body, active="japanese", translated=False, head_extra=head, og_image=base + "og-image.png")
     build_moved("ko/play/travel-japanese-quiz/", url("ko", TQ_PATH), "여행 회화 퀴즈")

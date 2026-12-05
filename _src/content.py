@@ -272,11 +272,11 @@ UI = {
         ],
         "japanese_count": "가이드 {n}편",
         "japanese_topics": [
-            ("basics", "여행 회화 시작하기", "3일 여행 코스와 꼭 외울 문장, 단어만 바꿔 쓰는 핵심 문형, 숫자·시간·가격. 여기서 시작하세요."),
+            ("basics", "여행 회화 시작하기", "3일 여행 코스와 꼭 외울 문장, 단어만 바꿔 쓰는 핵심 문형, 숫자·시간·가격, 표지판과 메뉴판 읽기. 여기서 시작하세요."),
             ("talk", "상황별 회화", "공항부터 교통, 호텔, 식당, 편의점, 카페, 관광, 쇼핑, 곤란할 때까지. 여행 순서대로 대화문을 소리와 함께 익혀요."),
-            ("kana", "문자와 발음", "히라가나와 가타카나 읽기부터 탁음, 요음, 촉음, 장음까지. 일본어를 읽고 싶다면 여기부터예요."),
+            ("kana", "문자와 발음", "히라가나와 가타카나 읽기와 바르게 쓰기, 탁음, 요음, 촉음, 장음까지. 글자를 누르면 쓰는 순서를 보고 따라 써 볼 수 있어요."),
         ],
-        "travel_quiz_text": "공항, 교통, 호텔, 식당, 쇼핑까지 10가지 상황의 회화 문장을 뜻 고르기와 말하기로 연습해요.",
+        "travel_quiz_text": "공항, 교통, 호텔, 식당, 쇼핑, 표지판, 메뉴판까지 12가지 상황의 회화 문장을 뜻 고르기와 말하기로 연습해요.",
         "japanese_list": "가이드 목록",
         "related_japanese": "다른 일본어 가이드",
         "japanese_practice": "퀴즈로 확인하기",
@@ -613,7 +613,7 @@ WEB_GAMES = [
         "site_page": True,  # built as a site page by build_travel_quiz() in build.py
         "ko_only": True,  # in Korean, like the Japanese guides; not listed on English pages
         "en": {"name": "Travel Japanese Quiz", "short": "Practise Japanese travel phrases in ten situations (in Korean)."},
-        "ko": {"name": "여행 회화 퀴즈", "short": "공항, 교통, 호텔, 식당, 쇼핑까지 일본 여행에서 바로 쓰는 문장을 10가지 상황으로 연습해요."},
+        "ko": {"name": "여행 회화 퀴즈", "short": "공항, 교통, 호텔, 식당, 쇼핑, 표지판과 메뉴판까지 일본 여행에서 바로 쓰는 문장을 12가지 상황으로 연습해요."},
     },
     {
         "slug": "kana-quiz",
@@ -635,6 +635,15 @@ WEB_GAMES = [
 
 # Newest first. Set "draft": True to keep an entry off the site until it's true.
 NEWS = [
+    {
+        "date": "2026-12-05",
+        "game": None,
+        "link": {"href": "/ko/japanese/writing-kana/", "en": "Open the guide (in Korean)", "ko": "가나 바르게 쓰기 보기"},
+        "en": {"title": "Japanese guides: stroke order, tracing practice and listening speed",
+               "body": "Tap any kana in our Korean-language Japanese guides to watch its strokes drawn in order and trace it yourself. Listen buttons and both Japanese quizzes now have slow, normal and fast speeds. New guides cover writing kana, kanji signs and reading menus, with two new Travel Japanese Quiz stages."},
+        "ko": {"title": "가나 쓰는 순서와 따라 쓰기, 듣기 속도 조절",
+               "body": "일본어 가이드의 가나를 누르면 획이 그려지는 순서를 보고 직접 따라 써 볼 수 있습니다. 듣기 버튼과 두 퀴즈에서 듣기 속도(느리게, 보통, 빠르게)도 고를 수 있습니다. 가나 바르게 쓰기, 한자 표지판, 메뉴판 읽기 가이드와 여행 회화 퀴즈의 표지판·메뉴판 단계도 새로 더했습니다."},
+    },
     {
         "date": "2026-12-04",
         "game": None,

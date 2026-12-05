@@ -342,3 +342,8 @@ section[id] { scroll-margin-top: 84px; }
   .ks-panes { grid-template-columns: 1fr 1fr; gap: 8px; }
   .ks-btn { padding: 7px 10px; font-size: 13px; }
 }
+/* Japanese guides: sign and menu tables, stroke counts */
+.article .sign { font-size: 20px; font-weight: 700; color: var(--navy); line-height: 1.7; white-space: nowrap; }
+.article .sign-table td:first-child { min-width: 34%; }
+.article .stroke-count .kana { display: inline-block; font-size: 22px; padding: 0 3px; margin: 1px 0; }
+@media (max-width: 560px) { .article .sign { font-size: 17px; white-space: normal; } }

@@ -248,7 +248,7 @@
   }
 
   // Links from the guides open a stage directly: /ko/japanese/travel-quiz/#stage-3 (locked or not, for practice)
-  var m = /^#stage-([1-9]|10)$/.exec(location.hash);
+  var m = /^#stage-([1-9]|1[0-2])$/.exec(location.hash);
   if (m) {
     if (history.replaceState) history.replaceState(null, '', location.pathname);
     start(+m[1] - 1);
