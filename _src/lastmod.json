@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-12-04",
-  "hash": "90c466526da833ab209ce81e0539eacd7e7d7455"
+  "date": "2026-12-07",
+  "hash": "ad8c26c275ebe2230f122638dd5acd27b46a88da"
  },
  "/about/": {
   "date": "2026-11-30",
@@ -532,12 +532,12 @@
   "hash": "10f2ad66620118af8fa54bc2e3cb74390287412e"
  },
  "/ko/news/": {
-  "date": "2026-12-05",
-  "hash": "9a5874c06a51ca77652ae2eb0a19b287a9500f09"
+  "date": "2026-12-07",
+  "hash": "a18f307119500c5fdc4b7bc9bf3ff6d83c70d9ee"
  },
  "/ko/news/archive/": {
-  "date": "2026-12-05",
-  "hash": "cf0253b68ab9183f7a784f7d93554c5e455d69d1"
+  "date": "2026-12-07",
+  "hash": "b22f75ea325f0eeb492b82a2a317df4c151a5085"
  },
  "/ko/play/": {
   "date": "2026-12-05",
@@ -600,8 +600,8 @@
   "hash": "80b74dd58041be297800bc6a1dfb423cbdc0462c"
  },
  "/learn/": {
-  "date": "2026-12-04",
-  "hash": "81804cf64e3b0f0b0f02a11fe2e393ecad647772"
+  "date": "2026-12-07",
+  "hash": "dc90a50e95551b520d6b86b0891b438e771bdd76"
  },
  "/learn/batchim/": {
   "date": "2026-12-04",
@@ -610,6 +610,10 @@
  "/learn/days-and-dates/": {
   "date": "2026-12-04",
   "hash": "1a8739abff38f6df6283faf093ad1856e54a22cf"
+ },
+ "/learn/future-tense/": {
+  "date": "2026-12-07",
+  "hash": "0eef3000243af269bf65e824055ba4256f02236c"
  },
  "/learn/getting-around/": {
   "date": "2026-12-04",
@@ -656,16 +660,16 @@
   "hash": "31542ce99032ad5fe65405414daad3edd94bd16a"
  },
  "/learn/making-plans/": {
-  "date": "2026-12-04",
-  "hash": "ced5337f2f03cb3fd277283ef1942b6ebc452da6"
+  "date": "2026-12-07",
+  "hash": "8e62fffefbd2e829d830353e364978d3df279ea0"
  },
  "/learn/ordering-at-a-restaurant/": {
   "date": "2026-12-04",
   "hash": "f6a507c4e6c52f956444167d7796184d5c4a29cd"
  },
  "/learn/past-tense/": {
-  "date": "2026-12-04",
-  "hash": "914dc108fa39afbbba44926d6be2e6e7efb9c851"
+  "date": "2026-12-07",
+  "hash": "e7066ad361ff796c70d82bfc871d746f6cdc0c98"
  },
  "/learn/plain-aspirated-tense/": {
   "date": "2026-12-04",
@@ -692,12 +696,12 @@
   "hash": "3fb748371873fac0218339159f8135c796a9faae"
  },
  "/news/": {
-  "date": "2026-12-05",
-  "hash": "6f35621910921c181cce81d4c5c386efd5a80537"
+  "date": "2026-12-07",
+  "hash": "b0896326d78a413fc3d7258e0aa82a70370664b3"
  },
  "/news/archive/": {
-  "date": "2026-12-05",
-  "hash": "f4ad461c3d346c61184dd1d94e640f5b716882a9"
+  "date": "2026-12-07",
+  "hash": "3d97db5c4b59a7c230166a1ae8b10377323dbcd1"
  },
  "/play/": {
   "date": "2026-11-30",
