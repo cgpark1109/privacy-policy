@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-12-10",
-  "hash": "78c1fd3bdf933a66b7c49e46627e0ff707d614bb"
+  "date": "2026-12-13",
+  "hash": "06654b366d6d7c37fbd9ccf01ef0bd3dd83ce70a"
  },
  "/about/": {
   "date": "2026-11-30",
@@ -532,12 +532,12 @@
   "hash": "10f2ad66620118af8fa54bc2e3cb74390287412e"
  },
  "/ko/news/": {
-  "date": "2026-12-10",
-  "hash": "2ca6a479febd65fa3d90df3f0574ccb0a65f9eac"
+  "date": "2026-12-13",
+  "hash": "513586b81a01ac0170160eef7d1dcd40d95a65c3"
  },
  "/ko/news/archive/": {
-  "date": "2026-12-10",
-  "hash": "5f806076a4e275608f676be72562f13a79248554"
+  "date": "2026-12-13",
+  "hash": "380928fc1ed7ca026f193b998f83d230155325eb"
  },
  "/ko/play/": {
   "date": "2026-12-05",
@@ -600,12 +600,12 @@
   "hash": "80b74dd58041be297800bc6a1dfb423cbdc0462c"
  },
  "/learn/": {
-  "date": "2026-12-10",
-  "hash": "b541e22723d59e64b033720ab3c2005b41379f9a"
+  "date": "2026-12-13",
+  "hash": "4027de9189d00cc3e9951e1ded42aa21dd5e1577"
  },
  "/learn/at-a-cafe/": {
-  "date": "2026-12-10",
-  "hash": "cff3dadfaa28e910cf15a60107815077f48cf31d"
+  "date": "2026-12-13",
+  "hash": "e11a64227f8bdb118511f9fc48c00982c285e68f"
  },
  "/learn/batchim/": {
   "date": "2026-12-04",
@@ -687,6 +687,10 @@
   "date": "2026-12-04",
   "hash": "d28b3c7bc965a4593555acef9ee7f087477545c4"
  },
+ "/learn/texting-in-korean/": {
+  "date": "2026-12-13",
+  "hash": "e616317252faadff2abf7ff7d674d27f74202015"
+ },
  "/learn/topic-and-subject-particles/": {
   "date": "2026-12-04",
   "hash": "92c6c4787b253090f4a90699f3e538b5fc11c345"
@@ -700,12 +704,12 @@
   "hash": "3fb748371873fac0218339159f8135c796a9faae"
  },
  "/news/": {
-  "date": "2026-12-10",
-  "hash": "6acb6a73eaeded838075d4726e1140d7ff737653"
+  "date": "2026-12-13",
+  "hash": "f762ec3f08389f5bf490be32d8c2be9acd8b384b"
  },
  "/news/archive/": {
-  "date": "2026-12-10",
-  "hash": "732a2bec2e14976b5dd4a93e25fc95c05775cef2"
+  "date": "2026-12-13",
+  "hash": "38cf0297cc5440949139c8906a2086902673fe37"
  },
  "/play/": {
   "date": "2026-11-30",
