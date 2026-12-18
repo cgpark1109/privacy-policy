@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-12-16",
-  "hash": "5bbec89728a3ab5e75279340a9d14444e10df1a9"
+  "date": "2026-12-19",
+  "hash": "006fc98edd57052521dd6a0c5ba3ed83a48c33b5"
  },
  "/about/": {
   "date": "2026-11-30",
@@ -532,12 +532,12 @@
   "hash": "10f2ad66620118af8fa54bc2e3cb74390287412e"
  },
  "/ko/news/": {
-  "date": "2026-12-16",
-  "hash": "d0caa5842d7de71a0353c87fc3d47a033c337cea"
+  "date": "2026-12-19",
+  "hash": "2f0bf3f1649b77ab79d668887b68a77b4fa20e14"
  },
  "/ko/news/archive/": {
-  "date": "2026-12-16",
-  "hash": "efa5ac2cdea8fb1e997330a297e56847782f8dbc"
+  "date": "2026-12-19",
+  "hash": "ce5b87105f5dbc98ec98cfd5b39b99f0c4be0d90"
  },
  "/ko/play/": {
   "date": "2026-12-05",
@@ -600,8 +600,8 @@
   "hash": "80b74dd58041be297800bc6a1dfb423cbdc0462c"
  },
  "/learn/": {
-  "date": "2026-12-16",
-  "hash": "0ba59c9cc7f1097802a978c3ee59e48dc7b82b8d"
+  "date": "2026-12-19",
+  "hash": "d86a8e14211bd490b642a2d36bf31f0c85dcc015"
  },
  "/learn/at-a-cafe/": {
   "date": "2026-12-13",
@@ -611,13 +611,17 @@
   "date": "2026-12-04",
   "hash": "f984642e1d1b9a7250a7cf44a90ae753b05d14ae"
  },
+ "/learn/connecting-sentences/": {
+  "date": "2026-12-19",
+  "hash": "1589c5407a4c3e498071be42c062203c65f9847c"
+ },
  "/learn/days-and-dates/": {
   "date": "2026-12-04",
   "hash": "1a8739abff38f6df6283faf093ad1856e54a22cf"
  },
  "/learn/future-tense/": {
-  "date": "2026-12-10",
-  "hash": "04f977ba76df786c16265ee0bac1ddf2f4adc657"
+  "date": "2026-12-19",
+  "hash": "e69f2a97dd4ac934e26e273ff9a7cb63d216f4f0"
  },
  "/learn/getting-around/": {
   "date": "2026-12-04",
@@ -648,8 +652,8 @@
   "hash": "dcc2e576de3cbb96c1e7171c5b3cd2c369033be3"
  },
  "/learn/korean-holidays/": {
-  "date": "2026-12-16",
-  "hash": "a583d02b179ad8a008ea4f0ee0ce4ff80e1821d6"
+  "date": "2026-12-19",
+  "hash": "ed7c42669e5b36a4235f577b473fab58c3ddb77f"
  },
  "/learn/korean-numbers/": {
   "date": "2026-12-04",
@@ -708,12 +712,12 @@
   "hash": "078679fd5cdaaaec5bdea79adcc1c17c69241e25"
  },
  "/news/": {
-  "date": "2026-12-16",
-  "hash": "5ae7b895f4e8166824b8653b3354561766d62848"
+  "date": "2026-12-19",
+  "hash": "469cc3251d0dd07b647c60ea234fb35f049f33ce"
  },
  "/news/archive/": {
-  "date": "2026-12-16",
-  "hash": "3ddf4db2664acf7661047eb58111750b154333f6"
+  "date": "2026-12-19",
+  "hash": "48fd64329651146eb0e8622d9cb4aa0a8dcf21ef"
  },
  "/play/": {
   "date": "2026-11-30",
