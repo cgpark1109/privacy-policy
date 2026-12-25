@@ -11,6 +11,7 @@ STUDIO = {
     "instagram": "https://www.instagram.com/ggooksstudio/",
     "domain": "https://kysystemstudio.com",
     "adsense": "ca-pub-4148553154486992",  # AdSense site verification (same publisher as AdMob); ads.txt matches
+    "naver": "45b0d79d0b86a7d71638ad50c6fa01492dce0e99",  # Naver Search Advisor ownership tag, on the home pages; keep it
     "calc": "https://calc.kysystemstudio.com/",  # 계산만물상 (Korean calculators), its own repo cgpark1109/calc
     # Links to the calculators (header, footer, home teaser) are off while AdSense reviews this site: Search Console
     # left the calculator pages "crawled, not indexed", and they carry noindex until their guides are filled out.

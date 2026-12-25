@@ -458,7 +458,8 @@ def build_home(lang):
            "email": STUDIO["email"], "sameAs": [STUDIO["youtube"], STUDIO["instagram"]]}
     site = {"@context": "https://schema.org", "@type": "WebSite", "name": STUDIO["name"],
             "url": STUDIO["domain"] + url(lang), "inLanguage": lang}
-    page(lang, "", None, t["home_desc"], body, active=None, head_extra=ld_json(org) + ld_json(site))
+    naver = f'<meta name="naver-site-verification" content="{STUDIO["naver"]}">'
+    page(lang, "", None, t["home_desc"], body, active=None, head_extra=naver + ld_json(org) + ld_json(site))
 
 
 def build_game(lang, g):
