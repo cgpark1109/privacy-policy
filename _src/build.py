@@ -247,6 +247,20 @@ def game_by_slug(slug):
     return next(g for g in GAMES if g["slug"] == slug)
 
 
+STAMPED = []  # pages with the footer's "Last updated" line, filled in by stamp_updated() at the end of the build
+
+
+def stamp_updated(day):
+    """Writes the site's last real change into every footer: the newest lastmod in the sitemap, so a build that
+    changes nothing leaves the date (and the pages) alone."""
+    for path in STAMPED:
+        text = open(path, encoding="utf-8").read()
+        text = re.sub(r'(<p class="updated">[^<]*)<time datetime="[^"]*">[^<]*</time>',
+                      rf'\g<1><time datetime="{day}">{day}</time>', text)
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+
+
 def page(lang, path, title, description, body, active=None, head_extra="", og_image=None, translated=True,
          show_updated=True):
     """Wraps a page body in the shared head, header and footer and writes it.
@@ -276,7 +290,7 @@ def page(lang, path, title, description, body, active=None, head_extra="", og_im
     nav = "".join(f'<a href="{href}"{" aria-current=\"page\"" if key == active else ""}>{e(label)}</a>'
                   for key, label, href in nav_items)
     updated = (f'    <p class="updated">{e(t["last_updated"])}: '
-               f'<time datetime="{STUDIO["updated"]}">{STUDIO["updated"]}</time></p>\n') if show_updated else ""
+               f'<time datetime="{TODAY}">{TODAY}</time></p>\n') if show_updated else ""  # real date: stamp_updated()
     nav += f'<a class="lang" href="{url(other, path) if translated else url(other)}" hreflang="{other}" lang="{other}">{UI[other]["lang_name"]}</a>'
     doc = f"""<!DOCTYPE html>
 <html lang="{lang}">
@@ -338,6 +352,8 @@ def page(lang, path, title, description, body, active=None, head_extra="", og_im
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write(doc)
+    if show_updated:
+        STAMPED.append(out)
     return url(lang, path)
 
 
@@ -1361,6 +1377,7 @@ for _u in UD_TEXT.values():
 HR_TEXT = {
     "en": {
         "title": "Hilltop Roll",
+        "page_title": "Hilltop Roll: Play Free in Your Browser",  # <title>; the app page is called just "Hilltop Roll"
         "app": "hilltop-roll",
         "lead": "A ball rolls down an endless road in the sky. Steer it through zigzags, tilted roads and forks, and land in the middle of the road for a PERFECT boost.",
         "description": "Play Hilltop Roll free in your browser: a ball rolls down an endless floating road, seen from behind. Steer it "
@@ -1390,6 +1407,7 @@ HR_TEXT = {
     },
     "ko": {
         "title": "Hilltop Roll",
+        "page_title": "Hilltop Roll 브라우저 게임: 설치 없이 바로 하기",
         "app": "hilltop-roll",
         "lead": "하늘 위 끝없는 길을 굴러가는 공을 조종하세요. 지그재그 길, 기울어진 길, 갈림길을 지나 길 한가운데에 착지하면 PERFECT 가속!",
         "description": "브라우저에서 무료로 즐기는 Hilltop Roll: 공 뒤에서 따라가는 시점으로 하늘 위 끝없는 길을 굴러가요. 지그재그 길, "
@@ -1421,6 +1439,7 @@ HR_TEXT = {
 PS_TEXT = {
     "en": {
         "title": "Pass or Splash",
+        "page_title": "Pass or Splash: Play Free in Your Browser",  # <title>; the app page is called just "Pass or Splash"
         "app": "pass-or-splash",
         "lead": "A wall full of holes is rushing toward you. Read the puzzle and slide in front of the right answer. Wrong hole? Splash!",
         "description": "Play Pass or Splash free in your browser: solve sums, find the biggest number, match shapes, count dots and "
@@ -1450,6 +1469,7 @@ PS_TEXT = {
     },
     "ko": {
         "title": "Pass or Splash",
+        "page_title": "Pass or Splash 브라우저 게임: 설치 없이 바로 하기",
         "app": "pass-or-splash",
         "lead": "구멍 뚫린 벽이 다가와요. 문제를 읽고 정답 구멍 앞으로 이동하세요. 틀리면 풍덩!",
         "description": "브라우저에서 무료로 즐기는 Pass or Splash: 계산하고, 가장 큰 수를 찾고, 같은 도형을 고르고, 점을 세고, "
@@ -1628,7 +1648,7 @@ def canvas_game(slug, src_name, files, text, p):
         head = (f'<link rel="stylesheet" href="/play/{slug}/{css}?v={ver[css]}">' + data +  # data scripts run before app.js
                 f'<script src="/play/{slug}/app.js?v={ver["app.js"]}" defer></script>' + ld_json(ld)
                 + breadcrumbs(lang, [(t["play_title"], url(lang, "play/")), (u["title"], None)])[1])
-        page(lang, f"play/{slug}/", u["title"], u["description"], body, active="play", head_extra=head)
+        page(lang, f"play/{slug}/", u.get("page_title", u["title"]), u["description"], body, active="play", head_extra=head)
         urls.append(game_url)
     return urls
 
@@ -1756,6 +1776,7 @@ def build_sitemap(urls):
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{entries}</urlset>\n')
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {STUDIO['domain']}/sitemap.xml\n")
+    return max(r["date"] for r in record.values())
 
 
 def main():
@@ -1799,7 +1820,7 @@ def main():
     for g in GAMES:
         build_go(g)
     urls += [privacy_url(lang) for lang in LANGS]
-    build_sitemap(urls)
+    stamp_updated(build_sitemap(urls))
     print(f"built {len(urls) - 1} pages + 404, sitemap, robots")
 
 

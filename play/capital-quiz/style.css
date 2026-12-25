@@ -188,9 +188,12 @@ h1, h2, h3 { line-height: 1.25; }
 
 .about { margin-top: 18px; }
 .about h2 { font-size: 17px; margin-bottom: 8px; }
-.about p + p { margin-top: 8px; }
+.about h2:not(:first-child) { margin-top: 22px; }
+.about p + p, .about p + h2 { margin-top: 8px; }
+.about p + h2 { margin-top: 22px; }
 .about p, .about li { color: var(--muted); font-size: 14.5px; }
-.about ul { margin: 8px 0 0 20px; }
+.about ul, .about ol { margin: 8px 0 0 20px; }
+.about li + li { margin-top: 4px; }
 
 @media (min-width: 900px) {
   .home { grid-template-columns: 360px 1fr; align-items: start; gap: 20px; }

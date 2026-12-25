@@ -324,7 +324,7 @@ ${header()}
   </div>
   <div id="view" class="view" tabindex="-1">
     <div class="wrap"><div class="card" style="text-align:center">
-      <h1>${esc(en.title)}</h1>
+      <p><strong>${esc(en.title)}</strong></p>
       <p class="muted">${esc(en.tagline)}</p>
       <noscript><p>This game needs JavaScript. You can still <a href="${game.listPage}">browse the list</a>.</p></noscript>
     </div></div>
