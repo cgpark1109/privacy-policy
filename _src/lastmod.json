@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2026-12-25",
-  "hash": "cfc443aef5f238e3777be60e8ea6ac1a0d2aef93"
+  "hash": "6352befbc3378cd7be18c4b97954c0beda227abb"
  },
  "/about/": {
   "date": "2026-11-30",
@@ -40,8 +40,8 @@
   "hash": "114d5bd89598e42a7b0e55fdc409ff0977c83b6e"
  },
  "/ko/": {
-  "date": "2026-12-05",
-  "hash": "57dd4e22eaf9d5742b081f2b90df568938483b33"
+  "date": "2026-12-25",
+  "hash": "9db71a8a318865bb86703a2dd20460414d325c40"
  },
  "/ko/about/": {
   "date": "2026-12-01",
