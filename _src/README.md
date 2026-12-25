@@ -55,6 +55,7 @@ quizzes read it, SPEED_SCRIPT draws the buttons into `.say-speed` on the Japanes
 sitemap.xml lastmod: each build hashes every page in the sitemap (ignoring the stylesheet version and the footer's
 site-wide date) and compares it with `_src/lastmod.json`. Pages whose content changed get today's date; the rest keep
 their recorded date. Commit `_src/lastmod.json` together with the rebuilt site.
+The footer's "Last updated" date is the newest of these dates (stamp_updated() in build.py); nothing to edit by hand.
 
 Browser games: `play/<slug>/` (except the generated list page `play/index.html`) are copies of the
 web repos korean_word_quiz_web, korean_challenge_web and world_history_quiz_web, with their

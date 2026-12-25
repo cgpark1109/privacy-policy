@@ -544,24 +544,24 @@
   "hash": "38a79e6f637e0c4e086c3c1fe331a7ded8c44c9e"
  },
  "/ko/play/capital-quiz/": {
-  "date": "2026-11-30",
-  "hash": "98779b9f9dfd78503b3744a6160353c77eb65a58"
+  "date": "2026-12-25",
+  "hash": "630a815ae30def9661fa6eb272e6d4bb27d424e9"
  },
  "/ko/play/capital-quiz/all-capitals.html": {
-  "date": "2026-11-30",
-  "hash": "e5f8d16d3885c881cef417c8837c6aa475c06b00"
+  "date": "2026-12-25",
+  "hash": "320c5d026095109e3752ac0c806d112313830a3a"
  },
  "/ko/play/flag-quiz/": {
-  "date": "2026-11-30",
-  "hash": "3b34bb5685fbf8598d58429cf19610be9752577c"
+  "date": "2026-12-25",
+  "hash": "e5dc8e64679b55042d531d38227ce5a902514edf"
  },
  "/ko/play/flag-quiz/all-flags.html": {
-  "date": "2026-11-30",
-  "hash": "731358d9bed947bf1f7b57a01555a57747b08869"
+  "date": "2026-12-25",
+  "hash": "a9e871f4527c1b1b68af1d6597600d4cc9927804"
  },
  "/ko/play/hilltop-roll/": {
-  "date": "2026-12-05",
-  "hash": "886adb69f7ee8ef0f5032c4db43fb962b11a7f94"
+  "date": "2026-12-25",
+  "hash": "fb64e653436801145d8035ddc8f4048f48904093"
  },
  "/ko/play/history-timeline/": {
   "date": "2026-12-05",
@@ -576,8 +576,8 @@
   "hash": "e065907afe1607c952972d158095112430b42f17"
  },
  "/ko/play/pass-or-splash/": {
-  "date": "2026-12-05",
-  "hash": "001ed019b25b86e4398f239794a4fa4ad721607c"
+  "date": "2026-12-25",
+  "hash": "f15c05b1b958d4cf6023641d16edd5fb5300fc00"
  },
  "/ko/play/pin-the-map/": {
   "date": "2026-12-05",
@@ -588,8 +588,8 @@
   "hash": "d782f56a4093c6173b688033c23bb2f52d9db559"
  },
  "/ko/privacy/": {
-  "date": "2026-12-01",
-  "hash": "203594d8043b76f69389f16192f583aadf2f5b45"
+  "date": "2026-12-25",
+  "hash": "b12376128c6df5f2be21e26763b0ccde8e65d7d6"
  },
  "/ko/support/": {
   "date": "2026-12-01",
@@ -732,28 +732,28 @@
   "hash": "f36def755f829be6810b16ab9bce90281663acab"
  },
  "/play/capital-quiz/": {
-  "date": "2026-11-30",
-  "hash": "adf6841388a226bfa37528fa33fd47686e6a6c46"
+  "date": "2026-12-25",
+  "hash": "9f6f817752ec1823663ddbd4a6a969f2306a8ef3"
  },
  "/play/capital-quiz/all-capitals.html": {
-  "date": "2026-11-30",
-  "hash": "0e2964b2a9e2053940841cd5a81a6473dbb293b6"
+  "date": "2026-12-25",
+  "hash": "4f5350fffd76a911e24d975791911ce9bc32f0fd"
  },
  "/play/flag-quiz/": {
-  "date": "2026-11-30",
-  "hash": "702ae8951f864a63a8057db1cf80f5cc9639f0b6"
+  "date": "2026-12-25",
+  "hash": "173a0fa24d0e9de3346162a7c6ea5da9bff1c663"
  },
  "/play/flag-quiz/all-flags.html": {
-  "date": "2026-11-30",
-  "hash": "761fca20338a058edcd331712773fc8671640cbd"
+  "date": "2026-12-25",
+  "hash": "fd642905e0f474468b53bc29f0a4118614e34cf2"
  },
  "/play/hangul-quiz/": {
   "date": "2026-11-30",
   "hash": "6d2ae26a65f19459901878d3cd25966aa78c0ad8"
  },
  "/play/hilltop-roll/": {
-  "date": "2026-11-30",
-  "hash": "b9a7b7b0b015b8a0bf15c1d822b236abc4886885"
+  "date": "2026-12-25",
+  "hash": "cbdda5a8a8768df7093ad360ce65e2188f07b47c"
  },
  "/play/history-timeline/": {
   "date": "2026-11-30",
@@ -768,8 +768,8 @@
   "hash": "c22ab761304e3dbdbbebaa0deed718628381be41"
  },
  "/play/pass-or-splash/": {
-  "date": "2026-11-30",
-  "hash": "5de4c2c5fb04e3fc721ce8603898a5110f172952"
+  "date": "2026-12-25",
+  "hash": "e3d14d20407f71f475de2dbb8f5b290d605656f7"
  },
  "/play/pin-the-map/": {
   "date": "2026-11-30",
@@ -780,8 +780,8 @@
   "hash": "01c38de31b65bc8b40ec8fa32d6b2fd866b9dd5f"
  },
  "/privacy.html": {
-  "date": "2026-11-30",
-  "hash": "419f2f5d41012adb3a08dba9a49ebb39b8a341c7"
+  "date": "2026-12-25",
+  "hash": "5ece67a1ccd7a0e74f4f973b5fa51cba761dd6d4"
  },
  "/support/": {
   "date": "2026-11-30",

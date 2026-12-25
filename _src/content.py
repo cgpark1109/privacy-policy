@@ -16,7 +16,6 @@ STUDIO = {
     # left the calculator pages "crawled, not indexed", and they carry noindex until their guides are filled out.
     # Set True to link them again (and in _src/webgames/build.mjs, CALC_LINKED).
     "calc_linked": False,
-    "updated": "2026-11-07",  # shown in the footer as "Last updated"; change it when the site changes
 }
 
 UI = {
