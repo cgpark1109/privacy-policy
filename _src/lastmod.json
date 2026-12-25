@@ -80,8 +80,8 @@
   "hash": "ec8e0ded9c177d9b74997dce1e8a202723af54f1"
  },
  "/ko/history/": {
-  "date": "2026-12-01",
-  "hash": "4b94295c39a15fadf24f8774e4da751335849179"
+  "date": "2026-12-25",
+  "hash": "0b21d917c0dded7210719b5ea6444e749f011168"
  },
  "/ko/history/alexander-334bc/": {
   "date": "2026-12-01",
@@ -280,8 +280,8 @@
   "hash": "1519c76a11d82bc4a3fdded9deadbfbb4383190b"
  },
  "/ko/history/korean-empire-1910/": {
-  "date": "2026-12-01",
-  "hash": "93a996f7c5e9b2b6a473433dd44e1da58345c3f7"
+  "date": "2026-12-25",
+  "hash": "b3bdabe11841f3d06048c86e3de51286c24202e6"
  },
  "/ko/history/korean-war-1950/": {
   "date": "2026-12-01",
@@ -340,8 +340,8 @@
   "hash": "036614b5e1d581c41cd95fd4e3ac771f4fa559c3"
  },
  "/ko/history/panama-canal-1914/": {
-  "date": "2026-12-01",
-  "hash": "2af1b2db778ee1c39b57ab913ed9e5db17cd987a"
+  "date": "2026-12-25",
+  "hash": "2ae2810ec0fd6ff1c2b7a3bafe7651506003ade4"
  },
  "/ko/history/prc-founding-1949/": {
   "date": "2026-12-01",
@@ -364,8 +364,8 @@
   "hash": "b8982eb0ad9afd7d2380d5d736efdfd9d6eaa90f"
  },
  "/ko/history/russian-revolution-1917/": {
-  "date": "2026-12-01",
-  "hash": "e471e0351ee002e835064b0a419687150802fcaf"
+  "date": "2026-12-25",
+  "hash": "c714d042b4448205d33c32a78948ae87845294a8"
  },
  "/ko/history/sekigahara-1600/": {
   "date": "2026-12-01",
@@ -408,16 +408,16 @@
   "hash": "0bb59bf2c89c26df484104705b5db81398ae3780"
  },
  "/ko/history/world-war-one-1914/": {
-  "date": "2026-12-01",
-  "hash": "516867941f3ce6c8894e949e386cfb88ab596e9c"
+  "date": "2026-12-25",
+  "hash": "6990aa9a2479d4ffaba505acac1ed542c2207252"
  },
  "/ko/history/xinhai-revolution-1911/": {
-  "date": "2026-12-01",
-  "hash": "218d6e3947d3f45dc7e7f35883ce77fd45a79ee0"
+  "date": "2026-12-25",
+  "hash": "7bbda712a8b61801f84bda7ecfd7e3d0acc83627"
  },
  "/ko/japanese/": {
-  "date": "2026-12-05",
-  "hash": "58468a4b3f95bb57ed1a6335549281393ffdb5ad"
+  "date": "2026-12-25",
+  "hash": "a1927b314a9b321773ba4e1a1b010e3716951ff1"
  },
  "/ko/japanese/asking-directions/": {
   "date": "2026-12-05",
@@ -460,12 +460,12 @@
   "hash": "133733f41b0f4c0786313517da4272c5887d6b9a"
  },
  "/ko/japanese/hiragana/": {
-  "date": "2026-12-05",
-  "hash": "2b750d66d38fbf58e7d777b621a23014e6eee16f"
+  "date": "2026-12-25",
+  "hash": "c9efa05b468c70b8326e1e79e0086d3270d3bbdd"
  },
  "/ko/japanese/japanese-scripts/": {
-  "date": "2026-12-05",
-  "hash": "56bd59d1d0aa17367bb889907760f9fe7d8648b0"
+  "date": "2026-12-25",
+  "hash": "8c428b823b8a7a1d877c1ba0a1e8f5cc84617055"
  },
  "/ko/japanese/kana-quiz/": {
   "date": "2026-12-25",
@@ -601,7 +601,7 @@
  },
  "/learn/": {
   "date": "2026-12-25",
-  "hash": "01ac873d1ce9c5d02a711dcc6f1407cd1afbf81b"
+  "hash": "1136a8f0d4e3ee9572cad683720189eaa8a087b2"
  },
  "/learn/at-a-cafe/": {
   "date": "2026-12-13",
@@ -636,16 +636,16 @@
   "hash": "7d0422c51499ffd9e25889915ca9fca4eab5f3e0"
  },
  "/learn/how-hangul-works/": {
-  "date": "2026-12-04",
-  "hash": "4a8818f4a6066ed414c08d763ca3c668d742ce5b"
+  "date": "2026-12-25",
+  "hash": "51eb84cc549d9e2c7a93fb9c7463a0ef2d232778"
  },
  "/learn/introducing-yourself/": {
   "date": "2026-12-04",
   "hash": "f5047f9f77566a4af75572620c9b057768cc4793"
  },
  "/learn/korean-consonants/": {
-  "date": "2026-12-04",
-  "hash": "b6f6eb5e91c427af2be18d4cebb637dbb34970b4"
+  "date": "2026-12-25",
+  "hash": "df21c45558ae2a2f5b91369d496d74cd88c3fbc3"
  },
  "/learn/korean-family-terms/": {
   "date": "2026-12-04",
@@ -672,8 +672,8 @@
   "hash": "6d1553d6043e1336f65557bfe404bdc997ebf53c"
  },
  "/learn/korean-vowels/": {
-  "date": "2026-12-04",
-  "hash": "31542ce99032ad5fe65405414daad3edd94bd16a"
+  "date": "2026-12-25",
+  "hash": "7cab31495bd24795d975c28e8b955c5268e9ddeb"
  },
  "/learn/making-plans/": {
   "date": "2026-12-10",

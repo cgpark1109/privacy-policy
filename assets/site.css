@@ -347,3 +347,32 @@ section[id] { scroll-margin-top: 84px; }
 .article .sign-table td:first-child { min-width: 34%; }
 .article .stroke-count .kana { display: inline-block; font-size: 22px; padding: 0 3px; margin: 1px 0; }
 @media (max-width: 560px) { .article .sign { font-size: 17px; white-space: normal; } }
+/* Articles with figures and sources (see article_sources in _src/build.py) */
+.article figure { margin: 18px 0; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: #FAFBFF; }
+.article figure svg { display: block; width: 100%; max-width: 620px; height: auto; margin: 0 auto; }
+.article figure svg text { font-family: 'Noto Sans KR', 'Noto Sans JP', sans-serif; }
+.article figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); line-height: 1.55; }
+.article .fig-key { font-size: 14.5px; margin: 12px auto 0; max-width: 620px; gap: 4px; }
+.article .bars { list-style: none; padding: 0; margin: 4px 0 0; gap: 8px; }
+.article .bars li { display: grid; grid-template-columns: minmax(64px, 24%) 1fr minmax(46px, auto); align-items: center; gap: 10px; font-size: 14.5px; color: var(--navy); }
+.article .bars.short li { grid-template-columns: 24px 1fr 46px; }
+.article .bars .bar { display: block; height: 14px; border-radius: 4px; background: #E9ECF8; overflow: hidden; }
+.article .bars .bar i { display: block; height: 100%; border-radius: 4px; background: #4E63B8; }
+.article .bars b { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.article .fig-title { font-size: 14.5px; font-weight: 700; color: var(--navy); margin: 0 0 8px; }
+.article .bars + .fig-title { margin-top: 18px; }
+.article .scripts { display: flex; flex-wrap: wrap; gap: 8px; }
+.article .scripts > span { display: grid; justify-items: center; gap: 4px; padding: 8px 10px; border-radius: 10px; font-size: 24px; font-weight: 700; line-height: 1.3; color: var(--navy); }
+.article .scripts small { font-size: 12.5px; font-weight: 600; }
+.article .s-kanji { background: #FFE4DF; }
+.article .s-hira { background: #E3E9FF; }
+.article .s-kata { background: #DDF3E8; }
+.article .origins { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.article .origins > div { text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; font-size: 28px; font-weight: 700; color: var(--navy); line-height: 1.4; }
+.article .origins small { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.article .sources { margin-top: 34px; padding-top: 6px; border-top: 1px solid var(--line); }
+.article .sources ol { font-size: 15px; gap: 10px; }
+.article .sources .by { color: var(--muted); }
+.article .sources small { display: block; font-size: 13.5px; color: var(--muted); }
+.article .about-article { margin-top: 22px; padding: 16px; border-radius: 14px; background: #F1F3FB; font-size: 14.5px; }
+.article .about-article p { margin-top: 6px; }
