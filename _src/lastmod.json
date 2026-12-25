@@ -468,8 +468,8 @@
   "hash": "56bd59d1d0aa17367bb889907760f9fe7d8648b0"
  },
  "/ko/japanese/kana-quiz/": {
-  "date": "2026-12-05",
-  "hash": "d3efa71d23163f22587022b4a399e4e7b40073d4"
+  "date": "2026-12-25",
+  "hash": "1f36e464e4e2904d5701ae827115ccacc75dbe2a"
  },
  "/ko/japanese/kanji-signs/": {
   "date": "2026-12-05",
@@ -520,8 +520,8 @@
   "hash": "a9d688aa0fa8af32f731fe0d12236fd62dde4671"
  },
  "/ko/japanese/travel-quiz/": {
-  "date": "2026-12-05",
-  "hash": "82b5022ce08cd089272254a0bb06f06ce3caf9db"
+  "date": "2026-12-25",
+  "hash": "2eb387a2fab8e1259b0dfeef8218eb898272e981"
  },
  "/ko/japanese/when-in-trouble/": {
   "date": "2026-12-05",
@@ -589,7 +589,7 @@
  },
  "/ko/privacy/": {
   "date": "2026-12-25",
-  "hash": "b12376128c6df5f2be21e26763b0ccde8e65d7d6"
+  "hash": "43183febfcd50c742a7a4744c27d48f964113a4b"
  },
  "/ko/support/": {
   "date": "2026-12-01",
@@ -748,8 +748,8 @@
   "hash": "fd642905e0f474468b53bc29f0a4118614e34cf2"
  },
  "/play/hangul-quiz/": {
-  "date": "2026-11-30",
-  "hash": "6d2ae26a65f19459901878d3cd25966aa78c0ad8"
+  "date": "2026-12-25",
+  "hash": "b95e3593654b16e5872b214a5d22826690b62d7a"
  },
  "/play/hilltop-roll/": {
   "date": "2026-12-25",
@@ -781,7 +781,7 @@
  },
  "/privacy.html": {
   "date": "2026-12-25",
-  "hash": "5ece67a1ccd7a0e74f4f973b5fa51cba761dd6d4"
+  "hash": "8ca8e0a50e27fbc199f66791391ff841306cd32c"
  },
  "/support/": {
   "date": "2026-11-30",
