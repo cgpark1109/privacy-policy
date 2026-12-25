@@ -941,7 +941,7 @@ def build_hangul_quiz():
     <section class="card"><h2>About Hangul Quiz</h2>
       <p>Hangul Quiz is a free browser game for people learning to read Korean. It follows the same path as our Learn Hangul guides: the basic vowels and consonants first, then the tense and aspirated consonants and the compound vowels, then whole syllables, final consonants and real words.</p>
       <p>Answers use the Revised Romanization of Korean, the system you see on Korean road signs, so 김치 is written gimchi. Romanization only approximates Korean sounds; use the listen button to hear them, and the guides to learn how each sound is made.</p>
-      <p>Your stars are saved in this browser only. Nothing is sent to us.</p></section>
+      <p>Your stars are saved in this browser only and are not sent to us.</p></section>
   </div>
 </section>
 <div id="live" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
@@ -1193,7 +1193,7 @@ def build_travel_quiz():
     <section class="card"><h2>여행 회화 퀴즈 소개</h2>
       <p>여행 회화 퀴즈는 일본 여행을 준비하는 한국어 사용자를 위한 무료 브라우저 게임이에요. 문제의 모든 문장은 <a href="{jp}">일본어 기초 가이드</a>의 상황별 회화에서 가져왔고, 단계마다 관련 가이드로 바로 복습할 수 있어요.</p>
       <p>처음이라면 <a href="{jp}three-day-trip-course/">3일 일본 여행 회화 코스</a>를 먼저 읽고, 하루에 두세 단계씩 풀어 보세요. 틀린 문장은 결과 화면에서 다시 볼 수 있어요.</p>
-      <p>별 기록은 이 브라우저에만 저장되고, 어떤 정보도 저희에게 전송되지 않아요.</p></section>
+      <p>별 기록은 이 브라우저에만 저장되고, 저희에게 전송되지 않아요.</p></section>
   </div>
 </section>
 <div id="live" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
@@ -1285,7 +1285,7 @@ def build_kana_quiz():
       <p>가나 퀴즈는 일본어를 처음 배우는 한국어 사용자를 위한 무료 브라우저 게임이에요. <a href="{jp}">일본어 기초 가이드</a>와 같은 순서로 히라가나를 먼저 익히고, 가타카나, 탁음과 반탁음, 요음을 거쳐 단어 읽기까지 이어져요.</p>
       <p>읽는 법은 일본 역 이름 표지판에서 흔히 보는 헵번식 로마자와 대략적인 한글 소리로 함께 보여 줘요. 한글 표기는 소리를 짐작하기 위한 참고용이니, 실제 소리는 듣기 버튼이나 가이드의 설명으로 확인하세요.</p>
       <p>쓰는 순서는 <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a>의 획순 데이터(CC BY-SA 3.0)를 바탕으로 그려요.</p>
-      <p>별 기록은 이 브라우저에만 저장되고, 어떤 정보도 저희에게 전송되지 않아요.</p></section>
+      <p>별 기록은 이 브라우저에만 저장되고, 저희에게 전송되지 않아요.</p></section>
   </div>
 </section>
 <div id="live" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
