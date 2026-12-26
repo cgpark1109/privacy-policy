@@ -943,6 +943,10 @@ HQ_STAGES = [("Basic vowels", "ㅏ, ㅑ, ㅓ, ㅕ, ㅗ, ㅛ, ㅜ, ㅠ, ㅡ, ㅣ"
              ("Greetings", "안녕하세요, 감사합니다, 괜찮아요 and more", "korean-greetings", "Everyday Korean Greetings")]
 
 
+# How many letters or words each stage draws its 8 questions from (the lists at the top of _src/hangul_quiz/app.js)
+HQ_ITEMS = [10, 14, 9, 11, 22, 18, 20, 24, 24, 19, 19, 15]
+
+
 def build_hangul_quiz():
     """The Hangul Quiz browser game: one English page (like the guides), with the script and styles from _src/hangul_quiz/."""
     src, out = os.path.join(ROOT, "_src", "hangul_quiz"), os.path.join(ROOT, "play", "hangul-quiz")
@@ -955,34 +959,59 @@ def build_hangul_quiz():
         ver[f] = hashlib.sha1(text.encode("utf-8")).hexdigest()[:10]
     t = UI["en"]
     stages = "".join(
-        f'<li><strong>{e(name)}</strong>: {e(what)}. Review: <a href="/learn/{slug + "/" if slug else ""}">{e(guide)}</a></li>'
-        for name, what, slug, guide in HQ_STAGES)
+        f'<tr><td>{n}</td><td><a href="#stage-{n}"><strong>{e(name)}</strong></a><br>{e(what)}</td><td>{count}</td>'
+        f'<td><a href="/learn/{slug + "/" if slug else ""}">{e(guide)}</a></td></tr>'
+        for n, ((name, what, slug, guide), count) in enumerate(zip(HQ_STAGES, HQ_ITEMS), 1))
     more = (f'<section class="section container hq-wrap"><div class="section-head"><h2>{e(t["play_more"])}</h2>'
             f'<a href="/play/">{e(t["play_all"])} →</a></div>'
             f'<div class="games">{web_game_cards("en", exclude="hangul-quiz", details=False)}</div></section>')
     body = f"""<div class="hq">
 <section class="container hq-wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/play/">{e(t['play_title'])}</a><span aria-hidden="true">›</span><span>Hangul Quiz</span></nav>
-  <h1 class="page-title">Hangul Quiz</h1>
-  <p class="page-lead">Learn to read Korean, from single letters to whole words and everyday vocabulary, in twelve short stages.</p>
+  <h1 class="page-title">Hangul Quiz: learn to read Korean</h1>
+  <p class="page-lead">A free game that takes you from your first Korean letter to whole words, in twelve short stages. No sign-up and nothing to install.</p>
   <div id="hq-app" class="hq-app"><div class="card"><noscript><p>This quiz needs JavaScript. You can still learn the letters with our <a href="/learn/">Learn Hangul guides</a>.</p></noscript></div></div>
   <div id="hq-static" class="hq-static">
     <div class="card"><h2>How to play</h2><ol>
-      <li>Each stage has 8 questions with four choices. Read the Korean and pick its sound (or, in the last stage, its meaning), or see a sound in romanization and pick the letter.</li>
+      <li>Each round has 8 questions with four choices. In stages 1 to 4 you match letters and sounds, in stages 5 to 7 you read syllables and words, and in stages 8 to 12 you pick the meaning.</li>
       <li>Get at least 5 right to clear a stage and open the next one. All 8 right earns 3 stars.</li>
       <li>Tap the speaker to hear the sound. Letters are read inside a syllable, so ㄱ is heard as 가 and ㅓ as 어.</li>
       <li>After every answer, a short note explains the sound. On a computer, use the keys 1 to 4 and Enter.</li></ol></div>
-    <div class="card"><h2>The twelve stages</h2><ol>{stages}</ol></div>
-    <section class="card"><h2>About Hangul Quiz</h2>
-      <p>Hangul Quiz is a free browser game for people learning to read Korean. It follows the same path as our Learn Hangul guides: the basic vowels and consonants first, then the tense and aspirated consonants and the compound vowels, then whole syllables, final consonants and real words.</p>
-      <p>Answers use the Revised Romanization of Korean, the system you see on Korean road signs, so 김치 is written gimchi. Romanization only approximates Korean sounds; use the listen button to hear them, and the guides to learn how each sound is made.</p>
-      <p>Your stars are saved in this browser only and are not sent to us.</p></section>
+    <section class="card"><h2>How the stages build up a word</h2>
+      <p>Korean looks like thousands of different characters, but every block is made of a few letters. Take 한, the first syllable of 한국 (Korea). You can read it once you know three things, and each has its own stage.</p>
+      <figure class="hq-fig"><svg viewBox="0 0 400 190" role="img" aria-label="The syllable han taken apart: h from stage 2, a from stage 1 and the final n from stage 6."><g font-family="'Noto Sans KR', sans-serif" font-weight="700" fill="#2B3155" text-anchor="middle"><rect x="10" y="22" width="62" height="78" rx="9" fill="#FFD3CC"/><rect x="78" y="22" width="62" height="78" rx="9" fill="#CFDAFF"/><rect x="10" y="106" width="130" height="50" rx="9" fill="#C9ECDA"/><text x="41" y="77" font-size="42">ㅎ</text><text x="109" y="77" font-size="42">ㅏ</text><text x="75" y="145" font-size="36">ㄴ</text><text x="75" y="180" font-size="15">한 han</text></g><g font-family="Poppins, 'Noto Sans KR', sans-serif" font-size="15" fill="#2B3155"><circle cx="176" cy="42" r="8" fill="#FFB3A8"/><text x="194" y="47"><tspan font-weight="700">ㅎ h</tspan>: stage 2, consonants</text><circle cx="176" cy="82" r="8" fill="#A9BCFA"/><text x="194" y="87"><tspan font-weight="700">ㅏ a</tspan>: stage 1, vowels</text><circle cx="176" cy="132" r="8" fill="#8FD6B2"/><text x="194" y="137"><tspan font-weight="700">ㄴ n</tspan>: stage 6, finals</text></g></svg></figure>
+      <p>Stage 5 teaches you to read the top half as one syllable (하, ha), stage 6 adds the bottom letter (한, han), and stage 7 puts blocks side by side (한국, hanguk).</p></section>
+    <section class="card"><h2>Where should you start?</h2><ul>
+      <li><strong>You have never seen Hangul:</strong> start at <a href="#stage-1">stage 1</a>. If the letters mean nothing yet, read <a href="/learn/how-hangul-works/">How Hangul Works</a> first. It takes a few minutes.</li>
+      <li><strong>You know the letters but read slowly:</strong> go to <a href="#stage-5">stage 5</a> and work up to stage 7.</li>
+      <li><strong>Final consonants confuse you:</strong> practice <a href="#stage-6">stage 6</a> next to our <a href="/learn/batchim/">batchim guide</a>.</li>
+      <li><strong>You can already read:</strong> use stages 8 to 12 to learn words, starting with <a href="#stage-9">numbers</a> or <a href="#stage-12">greetings</a>.</li></ul>
+      <p>The links on this page open any stage, even one that is still locked in the list above.</p></section>
+    <section class="card"><h2>All twelve stages</h2>
+      <p>Questions are picked at random from {sum(HQ_ITEMS)} letters and words, so a second round of the same stage is not the same quiz.</p>
+      <div class="table-wrap hq-table"><table><thead><tr><th>Stage</th><th>What you practice</th><th>Items</th><th>Guide</th></tr></thead><tbody>{stages}</tbody></table></div></section>
+    <section class="card"><h2>Letters that are easy to mix up</h2><ul>
+      <li><strong>ㅓ and ㅗ:</strong> both sound a little like “o” in English. For ㅗ (o) your lips are round. For ㅓ (eo) they stay relaxed.</li>
+      <li><strong>ㅡ and ㅜ:</strong> the same idea. ㅜ (u) has round lips and ㅡ (eu) has spread lips.</li>
+      <li><strong>ㄱ, ㅋ and ㄲ:</strong> listen for the air. ㄱ is soft, ㅋ has a strong puff and ㄲ is tight with no puff. See <a href="/learn/plain-aspirated-tense/">Plain, Aspirated and Tense</a>.</li>
+      <li><strong>ㅐ and ㅔ:</strong> most speakers today say them the same way. The quiz never asks you to choose between the two, because most people could not hear a difference.</li>
+      <li><strong>ㅅ, ㅈ, ㅊ and ㅌ at the bottom of a block:</strong> they all end in the same “t” sound, so 맛 is mat and 꽃 is kkot.</li></ul></section>
+    <section class="card"><h2>Common questions</h2>
+      <h3>How long does it take to learn Hangul?</h3>
+      <p>It depends on how often you practice. Our <a href="/learn/two-week-plan/">two-week plan</a> spreads the letters over 14 days. You can use the first seven stages here to check yourself as you go.</p>
+      <h3>Why is 김치 written gimchi here?</h3>
+      <p>Answers use the Revised Romanization of Korean, the system you see on Korean road signs. It only approximates the sounds, so treat it as a bridge: use the listen button, and stop leaning on the English letters as soon as you can.</p>
+      <h3>Why can’t I hear anything?</h3>
+      <p>The voice comes from your own phone or computer. If it has no Korean voice installed, the button may stay silent or sound wrong. Turn off silent mode first, then look for a Korean voice in your device’s text-to-speech settings.</p>
+      <h3>Is my progress saved?</h3>
+      <p>Yes, in this browser only. Your stars are not sent to us, and clearing your browser data removes them.</p></section>
   </div>
 </section>
 <div id="live" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
 </div>
 {more}"""
     ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Hangul Quiz",
+          "alternateName": "Learn to Read Korean: Hangul Quiz", "educationalUse": "practice", "teaches": "Reading Hangul, the Korean alphabet",
           "url": f"{STUDIO['domain']}/play/hangul-quiz/", "applicationCategory": "EducationalApplication",
           "description": "A free browser quiz for learning to read Korean, from single Hangul letters to whole words and everyday vocabulary, in twelve stages.",
           "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": True,
@@ -991,9 +1020,9 @@ def build_hangul_quiz():
     head = (f'<link rel="stylesheet" href="/play/hangul-quiz/quiz.css?v={ver["quiz.css"]}">'
             f'<script src="/play/hangul-quiz/app.js?v={ver["app.js"]}" defer></script>' + ld_json(ld)
             + breadcrumbs("en", [(t["play_title"], "/play/"), ("Hangul Quiz", None)])[1])
-    page("en", "play/hangul-quiz/", "Hangul Quiz",
-         "Play Hangul Quiz free in your browser: learn to read Korean in twelve stages, from the vowels and consonants "
-         "to syllables with final consonants and real words, with a short note after every answer.",
+    page("en", "play/hangul-quiz/", "Hangul Quiz: Free Game to Learn to Read Korean",
+         "Learn to read Korean with a free Hangul quiz: twelve short stages from single letters to real words, with sound "
+         "and a note after every answer. No sign-up.",
          body, active="play", translated=False, head_extra=head, og_image="/play/hangul-quiz/og-image.png")
     return ["/play/hangul-quiz/"]
 

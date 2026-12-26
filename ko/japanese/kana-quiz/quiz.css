@@ -97,3 +97,15 @@
 .hq-review li { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 14px; background: var(--soft); }
 .hq-review .ko-big { font-size: 28px; font-weight: 700; font-family: 'Noto Sans KR', sans-serif; min-width: 56px; text-align: center; }
 .hq-review small { display: block; color: var(--muted); font-size: 13px; }
+
+/* text under the game */
+.hq-static h3 { font-size: 16px; margin: 16px 0 4px; }
+.hq-static ul + p, .hq-static ol + p, .hq-static p + .table-wrap { margin-top: 12px; }
+.hq-static a { color: var(--coral-ink); }
+.hq-fig { margin: 14px 0; padding: 14px; border-radius: 16px; background: var(--soft); }
+.hq-fig svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
+.hq-table table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.hq-table th, .hq-table td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.hq-table th { font-size: 13px; color: var(--muted); }
+.hq-table th:first-child, .hq-table td:first-child, .hq-table th:nth-child(3), .hq-table td:nth-child(3) { text-align: center; }
+@media (max-width: 560px) { .hq-table th, .hq-table td { padding: 8px 4px; } .hq-table table { font-size: 13.5px; } }

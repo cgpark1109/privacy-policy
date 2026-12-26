@@ -353,12 +353,14 @@
     else if (e.key === 'Enter' && S.picked != null && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); next(); }
   });
 
-  // Links from the guides open a stage directly: /play/hangul-quiz/#stage-3 (locked or not, for practice)
-  var m = /^#stage-([1-9]|1[0-2])$/.exec(location.hash);
-  if (m) {
+  // Links from the guides and from this page open a stage directly: #stage-3 (locked or not, for practice)
+  function openFromHash() {
+    var m = /^#stage-([1-9]|1[0-2])$/.exec(location.hash);
+    if (!m) return false;
     if (history.replaceState) history.replaceState(null, '', location.pathname);
     start(+m[1] - 1);
-  } else {
-    render();
+    return true;
   }
+  window.addEventListener('hashchange', openFromHash);
+  if (!openFromHash()) render();
 })();
