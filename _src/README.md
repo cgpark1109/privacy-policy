@@ -13,6 +13,8 @@ Adding a game: add an entry to `GAMES` in content.py and its Play screenshot URL
 Privacy policies: privacy.html (English) and ko/privacy/index.html (Korean). The policy text between
 `<!-- policy:start -->` and `<!-- policy:end -->` is edited by hand (the build keeps it as is); the build
 regenerates the site header, footer and game list around it. Keep the two languages in step.
+The app KorPass opens its part of the policy by the ids korpass-en, korpass-ar, korpass-vi: keep them. How to delete a
+KorPass account (/korpass/delete-account/, linked from Google Play) is `_src/korpass/delete-account.html`.
 Terms of Service (terms/, ko/terms/) and the About page are generated from TERMS and ABOUT in content.py.
 
 Hangul guides (/learn/, English only): one file per article in `_src/learn/<slug>.html`. Each starts with an

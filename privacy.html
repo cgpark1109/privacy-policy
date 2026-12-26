@@ -22,7 +22,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=4890d39fa1">
-
+<style>
+.korpass h3 { font-size: 16px; margin: 18px 0 8px; }
+.korpass ol { color: var(--navy-soft); padding-left: 22px; margin-bottom: 10px; }
+.korpass ul { margin-bottom: 10px; }
+.korpass[dir="rtl"] h2 { padding: 0 12px 0 0; border-left: 0; border-right: 4px solid var(--coral); }
+.korpass[dir="rtl"] ul, .korpass[dir="rtl"] ol { padding: 0 22px 0 0; }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -35,7 +41,7 @@
 <main>
 <section class="container"><h1 class="page-title">Privacy Policy</h1></section>
 <section class="section container"><div class="card policy"><!-- policy:start -->
-<p class="updated">Last updated: December 25, 2026</p>
+<p class="updated">Last updated: December 26, 2026</p>
 <section>
   <h2>Introduction</h2>
   <p>
@@ -52,12 +58,15 @@ referred to as "we", "us", or "our"), including any future updates:
     <li>Bust Below (com.kysystemstudio.bustbelow)</li>
     <li>Pass or Splash (com.kysystemstudio.wallgame)</li>
     <li>Reboot Inc.: Tech Tycoon (com.kysystemstudio.rebootinc)</li>
+    <li>KorPass (com.kysystemstudio.topik)</li>
   </ul>
   <p>
 It also applies to our website, kysystemstudio.com, including the games you can play in your web
 browser under kysystemstudio.com/play/. The section "Our Website and Browser Games" below explains
 what is specific to the website. The sections "Updraft: Online Features" and "Reboot Inc.: Online Features"
 explain the online features of Updraft: Paper Plane Launch and Reboot Inc.: Tech Tycoon.
+The section "KorPass" describes everything KorPass does with your data. Where it differs from the rest of
+this policy, that section applies.
   </p>
 </section>
 
@@ -77,22 +86,25 @@ explain the online features of Updraft: Paper Plane Launch and Reboot Inc.: Tech
           (when permitted) as described in Google's policies.
         </li>
         <li>
-          <strong>App usage data (Korean Word Quiz only)</strong> — Google Analytics for Firebase records
+          <strong>App usage data (Korean Word Quiz)</strong> — Google Analytics for Firebase records
           app activity (for example, screens viewed, quizzes started and completed, and in-app purchase
           events) together with an app instance ID, your device's advertising ID, device information, and
           approximate location derived from your IP address. We don't link this data to your name or email address.
+          KorPass also uses Google Analytics for Firebase, in a different way: see "KorPass".
         </li>
         <li>
-          <strong>Push notification data (Korean Word Quiz only)</strong> — Firebase Cloud Messaging uses a
+          <strong>Push notification data (Korean Word Quiz)</strong> — Firebase Cloud Messaging uses a
           Firebase installation ID to deliver notifications such as study reminders and app news. You can
           turn study reminders off in the app, and all notifications off in your device settings.
+          KorPass uses Firebase Cloud Messaging only if you ask for news about TOPIK II: see "KorPass".
         </li>
         <li>
           <strong>Locally stored app data</strong> — Some apps may save preferences, progress, or
           game-related statistics (for example, scores or levels) on your device only. This data
           remains on your device unless you clear app data or uninstall the app. Updraft: Paper Plane
           Launch and Reboot Inc.: Tech Tycoon also back up game progress to the cloud, as described in their
-          "Online Features" sections.
+          "Online Features" sections. If you sign in to KorPass, it also keeps your study records on our server:
+          see "KorPass".
         </li>
         <li>
           <strong>Online game data (Updraft only)</strong> — An anonymous player ID, your optional
@@ -110,6 +122,7 @@ explain the online features of Updraft: Paper Plane Launch and Reboot Inc.: Tech
           of the apps, unless you choose to contact us directly (for example, by email).
           Updraft: Paper Plane Launch offers an <strong>optional</strong> sign-in with Google Play Games,
           and Reboot Inc.: Tech Tycoon offers an <strong>optional</strong> username sign-in.
+          KorPass offers an <strong>optional</strong> sign-in with Google.
         </li>
       </ul>
     </section>
@@ -126,12 +139,14 @@ explain the online features of Updraft: Paper Plane Launch and Reboot Inc.: Tech
           deliver and restore in-app purchases, and analyze gameplay to improve the game.</li>
         <li>In Reboot Inc.: Tech Tycoon, back up and restore your progress across devices, deliver and
           restore in-app purchases, and, if you agree, analyze gameplay to improve the game's balance.</li>
+        <li>In KorPass, for the purposes described in "KorPass".</li>
       </ul>
       <p>
         <strong>Accounts:</strong> Our apps do not require registration, login, or sign-up to use
         core features. Updraft: Paper Plane Launch creates an anonymous player ID so that your progress
         and leaderboard records can be saved, and lets you optionally link it to Google Play Games.
-        KY System Studio does not operate a separate member account system.
+        KorPass lets you optionally sign in with your Google account to keep your study records and to remove
+        the ads. Apart from this, KY System Studio does not operate a separate member account system.
       </p>
     </section>
 
@@ -145,7 +160,12 @@ explain the online features of Updraft: Paper Plane Launch and Reboot Inc.: Tech
         </li>
         <li>
           <strong>Google Analytics for Firebase and Firebase Cloud Messaging</strong> — for usage analytics
-          and push notifications in Korean Word Quiz. Privacy information:
+          and push notifications in Korean Word Quiz and KorPass. Privacy information:
+          <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer" target="_blank">https://firebase.google.com/support/privacy</a>
+        </li>
+        <li>
+          <strong>Firebase and Google Cloud</strong> — for the optional sign-in, study records, purchase checks,
+          problem reports, crash reports and app protection in KorPass. Privacy information:
           <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer" target="_blank">https://firebase.google.com/support/privacy</a>
         </li>
         <li>
@@ -258,6 +278,54 @@ explain the online features of Updraft: Paper Plane Launch and Reboot Inc.: Tech
       </ul>
     </section>
 
+<section id="korpass-en" class="korpass">
+  <h2>KorPass</h2>
+  <p><a href="#korpass-ar" lang="ar">العربية</a> · <a href="#korpass-vi" lang="vi">Tiếng Việt</a> · <a href="/ko/privacy/#korpass" lang="ko">한국어</a></p>
+  <p>This section applies to KorPass (com.kysystemstudio.topik), an app for practising for the TOPIK Korean test. It describes everything KorPass does with your data. Where it differs from the rest of this policy, this section applies.</p>
+  <p>KorPass is only for people aged 18 or over.</p>
+  <p><strong>You can study without an account.</strong> Your study records are then kept on your phone and are not sent to our server. The usage statistics described below still include results such as scores.</p>
+  <h3>What KorPass sends, and why</h3>
+  <ul>
+    <li><strong>Your account, only if you sign in with Google.</strong> Our server keeps the name, picture and email address of your Google account, an account ID, the date the account was created, and your study records, including those from before you signed in: your answers and when you gave them, finished mock tests, wrong answers, word reviews, study days, target level and test date. We use them to sign you in, to keep your progress and to bring it to another phone.</li>
+    <li><strong>Removing ads, only if you buy it.</strong> Google Play handles the payment. We never receive your card details. Our server checks the purchase with Google Play and keeps a code calculated from the purchase, the product, whether it was refunded, and the account ID it belongs to. We use this to remove the ads, to restore the purchase and to recognise refunds. You need to sign in to buy, so your study records are then kept in your account too.</li>
+    <li><strong>Problem reports, only if you send one.</strong> A report holds the question, the reason, what you wrote, the language and version of the app, and the time. It does not say who sent it. Please do not write personal information in it. We use reports to correct questions.</li>
+    <li><strong>News about TOPIK II, only if you ask for it.</strong> Firebase Cloud Messaging uses an ID of the app installation to send you a notification in the language of the app when TOPIK II opens. You can cancel this in the app. Study reminders are made by your phone itself, and nothing is sent for them.</li>
+    <li><strong>Usage statistics and crash reports.</strong> Google Analytics for Firebase and Firebase Crashlytics record how the app is used: for example, which practice and mock tests are started and finished, scores, app language, target level, whether a test date is set, sign-ins, purchases, ads shown, that a question was reported and why, and errors in the app. They also record an ID of the app installation, the type of phone, the versions of Android and the app, and the approximate location derived from the IP address. We do not add your name, your email address, your account ID or what you write in a report. We do not use the advertising ID for statistics. We use this to improve the app and to repair errors. In the European Economic Area, the United Kingdom and Switzerland, this is collected only if you agree. The app recognises these regions by the settings and network of your phone and by asking Google.</li>
+    <li><strong>Ads.</strong> When the app starts, it asks Google whether you have to be asked for consent. Google receives the IP address and technical information about the app and the phone for this, even if you have removed the ads. To show ads, Google AdMob collects the IP address, from which the approximate location can be estimated, how you interact with the app and the ads, technical information about how the app runs, and IDs of the device such as the advertising ID. Google uses these to show and measure ads and to prevent fraud, and may share them with its advertising partners. Ads may be personalized. In the European Economic Area, the United Kingdom and Switzerland, we ask for your consent first. If you do not agree, ads may still appear, but they are not personalized. While you are signed in to the account that bought the removal of ads, KorPass does not request any.</li>
+    <li><strong>Running and protecting the service.</strong> When the app connects to our server, Google receives the IP address and technical information about the app and the phone. Before a full-screen ad, the app also asks Google whether such ads are switched on. Google then receives an ID of the app installation and settings such as language, country and time zone. Google Play may also check that a request comes from the real app.</li>
+  </ul>
+  <h3>Who receives the data</h3>
+  <p>Our server and the statistics run on Firebase and Google Cloud, where Google processes the data for us. For ads and for payments in Google Play, Google also processes data under its own policy: <a href="https://policies.google.com/privacy" dir="ltr" rel="noopener noreferrer" target="_blank">https://policies.google.com/privacy</a>. We do not sell your account data or your study records, and we do not use them for ads.</p>
+  <h3>Where the data is kept</h3>
+  <p>Study records, purchases and problem reports are kept in the European Union (Belgium). Google may process other data, such as your sign-in with name, picture and email address, statistics and ads, in other countries, including the United States. Data is encrypted while it is sent.</p>
+  <h3>How long the data is kept</h3>
+  <ul>
+    <li><strong>Account and study records:</strong> until you delete the account. Google keeps the IP addresses of sign-ins for a few weeks, and may keep copies of sign-in data in its backups for up to 180 days after the account is deleted.</li>
+    <li><strong>Purchases:</strong> as long as they are needed to restore the purchase and to recognise refunds. When you delete your account, we remove the account ID from them.</li>
+    <li><strong>Problem reports:</strong> until we have dealt with the problem.</li>
+    <li><strong>News about TOPIK II:</strong> until you cancel it. Google may keep the ID of the app installation longer.</li>
+    <li><strong>Usage statistics:</strong> data linked to an app installation is kept for up to 14 months. <strong>Crash reports:</strong> 90 days.</li>
+    <li><strong>Ads:</strong> as described in Google's policy.</li>
+    <li><strong>Records on your phone:</strong> until you remove the app or clear its data. If backup is turned on in your phone, Android may keep a copy in your Google account. You can manage this in the phone settings.</li>
+  </ul>
+  <h3>Your choices and rights</h3>
+  <ul>
+    <li><strong>Delete your KorPass account</strong> in the app: under Settings → Account, tap your email address and then Delete account. You can also do it without the app, as described at <a href="https://kysystemstudio.com/korpass/delete-account/" dir="ltr">https://kysystemstudio.com/korpass/delete-account/</a>. The records on your phone stay.</li>
+    <li><strong>Change your choice about ads and statistics</strong> under Settings → Your privacy choices. This item appears where the law requires it, for example in Europe and in some US states. In those US states you can use it to opt out of the use of your data for personalized ads.</li>
+    <li><strong>Reset or delete the advertising ID</strong>, and turn notifications off, in the settings of your phone.</li>
+    <li>You can ask us for a copy of your data, to correct it or to delete it, and you can object to its use. Write to the address under "Contact Us". Statistics and problem reports do not tell us who they are from, so we may not be able to find yours.</li>
+  </ul>
+  <p>If you are in the European Economic Area, the United Kingdom or Switzerland, the legal bases are:</p>
+  <ul>
+    <li><strong>Contract:</strong> your account and purchases, to provide what you asked for.</li>
+    <li><strong>Your consent</strong>, which you can withdraw at any time: statistics, crash reports, personalized ads and news about TOPIK II.</li>
+    <li><strong>Our legitimate interest</strong> in correcting, protecting and paying for the app: problem reports, security, and ads that are not personalized.</li>
+  </ul>
+  <p>You can also complain to the data protection authority where you live.</p>
+  <h3>Age</h3>
+  <p>KorPass is not meant for anyone under 18. If you believe that someone under 18 has created an account, please tell us and we will delete the account.</p>
+</section>
+
     <section>
       <h2>Our Website and Browser Games</h2>
       <p>When you visit kysystemstudio.com or play one of our browser games:</p>
@@ -333,6 +401,7 @@ explain the online features of Updraft: Paper Plane Launch and Reboot Inc.: Tech
         Tycoon are kept while needed to provide the game, or until you request deletion as described in
         "Data Deletion Requests".
       </p>
+      <p>How long the data of KorPass is kept is described in "KorPass".</p>
       <p>
         Data processed by Google AdMob, Firebase, and other Google services is retained according to
         <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google’s policies</a>
@@ -362,6 +431,10 @@ explain the online features of Updraft: Paper Plane Launch and Reboot Inc.: Tech
         We will delete your player account, cloud save and analytics data within 30 days.
       </p>
       <p>
+        For KorPass, you can delete your account in the app or by email, as described at
+        <a href="/korpass/delete-account/">kysystemstudio.com/korpass/delete-account/</a>.
+      </p>
+      <p>
         Purchase records kept by Google Play are retained by Google under its own policies and are not
         deleted by this request; items you bought can still be restored from your Google account. Data
         stored on your device is removed when you uninstall the app or clear its data. Data processed by
@@ -378,6 +451,7 @@ explain the online features of Updraft: Paper Plane Launch and Reboot Inc.: Tech
         take appropriate steps. Where required, we follow practices consistent with the U.S. Children’s
         Online Privacy Protection Act (COPPA) and similar rules, including limiting data collection
         from child-directed services as appropriate to the app’s audience and store policies.
+        KorPass is only for people aged 18 or over.
       </p>
     </section>
 
@@ -404,6 +478,100 @@ explain the online features of Updraft: Paper Plane Launch and Reboot Inc.: Tech
         </p>
       </div>
     </section>
+
+<section id="korpass-ar" class="korpass" lang="ar" dir="rtl">
+  <h2>KorPass: سياسة الخصوصية</h2>
+  <p>ينطبق هذا القسم على KorPass ‏(com.kysystemstudio.topik)، وهو تطبيق للتدرّب على اختبار اللغة الكورية TOPIK، تنشره KY System Studio (اسم المطوّر في Google Play هو "ggook`s studio"، ويُشار إليه هنا بـ"نحن"). يصف هذا القسم كل ما يفعله KorPass ببياناتك. وإذا اختلف عن بقية هذه السياسة، فتكون الأولوية لهذا القسم.</p>
+  <p>KorPass مخصّص فقط لمن تبلغ أعمارهم 18 عامًا فأكثر.</p>
+  <p><strong>يمكنك الدراسة من دون حساب.</strong> وعندها تُحفظ سجلات دراستك على هاتفك ولا تُرسل إلى خادمنا. لكن إحصاءات الاستخدام الموضحة أدناه تتضمن نتائج مثل الدرجات.</p>
+  <h3>ما الذي يرسله KorPass، ولماذا</h3>
+  <ul>
+    <li><strong>حسابك، فقط إذا سجّلت الدخول بحساب Google.</strong> يحتفظ خادمنا بالاسم والصورة وعنوان البريد الإلكتروني المسجّلة في حسابك على Google، وبمعرّف لحسابك في KorPass، وبتاريخ إنشاء الحساب، وبسجلات دراستك، ومنها ما سُجّل قبل تسجيل الدخول: إجاباتك ووقت كل إجابة، والاختبارات التجريبية التي أنهيتها، والأسئلة التي أخطأت فيها، ومراجعات الكلمات، وأيام الدراسة، والمستوى المستهدف، وتاريخ الاختبار. نستخدمها لتسجيل دخولك، ولحفظ تقدّمك، ولنقله إلى هاتف آخر.</li>
+    <li><strong>إزالة الإعلانات، فقط إذا اشتريت هذه الميزة.</strong> يتولى Google Play عملية الدفع، ولا نتلقى أبدًا بيانات بطاقتك. يتحقق خادمنا من عملية الشراء لدى Google Play، ويحتفظ برمز مشتق من بيانات عملية الشراء، وباسم المنتج، وبحالة استرداد المبلغ، وبمعرّف الحساب المرتبط بها. نستخدم ذلك لإزالة الإعلانات، ولاستعادة عملية الشراء، ولمعرفة عمليات الشراء التي استُرد مبلغها. يتطلب الشراء تسجيل الدخول، ولذلك تُحفظ سجلات دراستك أيضًا في حسابك.</li>
+    <li><strong>بلاغات المشكلات، فقط إذا أرسلت بلاغًا.</strong> يحتوي البلاغ على السؤال، والسبب، وما كتبته، ولغة التطبيق وإصداره، والوقت. ولا يذكر من أرسله. يُرجى عدم كتابة معلومات شخصية فيه. نستخدم البلاغات لتصحيح الأسئلة.</li>
+    <li><strong>أخبار TOPIK II، فقط إذا طلبتها.</strong> تستخدم خدمة Firebase Cloud Messaging معرّفًا خاصًا بتثبيت التطبيق على هاتفك لترسل إليك إشعارًا بلغة التطبيق عند إتاحة TOPIK II. يمكنك إلغاء هذا الإشعار في التطبيق. أما تذكيرات الدراسة فينشئها هاتفك نفسه، ولا تُرسل أي بيانات من أجلها.</li>
+    <li><strong>إحصاءات الاستخدام وتقارير الأعطال.</strong> تسجّل خدمتا Google Analytics for Firebase وFirebase Crashlytics كيفية استخدام التطبيق، مثل التدريبات والاختبارات التجريبية التي تبدؤها وتنهيها، والدرجات، ولغة التطبيق، والمستوى المستهدف، وما إذا كنت قد حدّدت تاريخ اختبارك، وتسجيل الدخول، وعمليات الشراء، والإعلانات المعروضة، والإبلاغ عن سؤال وسببه، والأخطاء التي تقع في التطبيق. وتسجّلان أيضًا معرّفًا خاصًا بتثبيت التطبيق على هاتفك، ونوع الهاتف، وإصدار Android وإصدار التطبيق، والموقع التقريبي المستنتج من عنوان IP. ولا نضيف إليها اسمك أو عنوان بريدك الإلكتروني أو معرّف حسابك أو ما تكتبه في البلاغات. ولا نستخدم معرّف الإعلانات للإحصاءات. نستخدم هذه البيانات لتحسين التطبيق وإصلاح الأخطاء. وفي المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا، لا تُجمع هذه البيانات إلا إذا وافقت. ويتعرّف التطبيق على هذه المناطق من إعدادات هاتفك وشبكته ومن خلال الاستعلام من Google.</li>
+    <li><strong>الإعلانات.</strong> عند بدء تشغيل التطبيق، يستعلم التطبيق من Google عمّا إذا كان يجب طلب موافقتك. ولهذا الغرض تتلقى Google عنوان IP ومعلومات تقنية عن التطبيق والهاتف، حتى إذا كنت قد اشتريت إزالة الإعلانات. ولعرض الإعلانات، تجمع خدمة Google AdMob عنوان IP، الذي يمكن من خلاله تقدير موقعك التقريبي، وكيفية تفاعلك مع التطبيق والإعلانات، ومعلومات تقنية عن أداء التطبيق، ومعرّفات الجهاز مثل معرّف الإعلانات. تستخدمها Google لعرض الإعلانات وقياسها ولمنع الاحتيال، وقد تشاركها مع شركائها في الإعلانات. وقد تكون الإعلانات مخصّصة لك. وفي المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا نطلب موافقتك أولًا. وإذا لم توافق، فقد تظل الإعلانات تظهر لك، لكنها لن تكون مخصّصة. وما دمت مسجّلًا الدخول بالحساب الذي اشترى إزالة الإعلانات، فلا يطلب KorPass أي إعلانات.</li>
+    <li><strong>تشغيل الخدمة وحمايتها.</strong> عندما يتصل التطبيق بخادمنا، تتلقى Google عنوان IP ومعلومات تقنية عن التطبيق والهاتف. وقبل عرض إعلان بملء الشاشة، يسأل التطبيق Google أيضًا عمّا إذا كانت هذه الإعلانات مفعّلة، فتتلقى Google معرّفًا خاصًا بتثبيت التطبيق، وإعدادات مثل اللغة والبلد والمنطقة الزمنية. وقد يتحقق Google Play أيضًا من أن الطلب صادر عن التطبيق الأصلي.</li>
+  </ul>
+  <h3>من يتلقى البيانات</h3>
+  <p>يعمل خادمنا وخدمة الإحصاءات على Firebase وGoogle Cloud، حيث تعالج Google البيانات نيابةً عنا. أما في ما يخص الإعلانات، والدفع عبر Google Play، فتعالج Google البيانات أيضًا وفق سياسة الخصوصية الخاصة بها: <a href="https://policies.google.com/privacy" dir="ltr" rel="noopener noreferrer" target="_blank">https://policies.google.com/privacy</a>. لا نبيع بيانات حسابك ولا سجلات دراستك، ولا نستخدم أيًّا منها للإعلانات.</p>
+  <h3>أين تُحفظ البيانات</h3>
+  <p>تُحفظ سجلات الدراسة وعمليات الشراء وبلاغات المشكلات في الاتحاد الأوروبي (بلجيكا). وقد تعالج Google بيانات أخرى، مثل بيانات تسجيل الدخول (الاسم والصورة وعنوان البريد الإلكتروني) والإحصاءات والإعلانات، في بلدان أخرى، منها الولايات المتحدة. وتُشفَّر البيانات أثناء إرسالها.</p>
+  <h3>مدة حفظ البيانات</h3>
+  <ul>
+    <li><strong>الحساب وسجلات الدراسة:</strong> حتى تحذف الحساب. وتحتفظ Google بعناوين IP الخاصة بتسجيل الدخول لبضعة أسابيع، وقد تبقى بيانات تسجيل الدخول في النسخ الاحتياطية لدى Google لمدة تصل إلى 180 يومًا بعد حذف الحساب.</li>
+    <li><strong>عمليات الشراء:</strong> ما دامت لازمة لاستعادة عملية الشراء ولمعرفة عمليات الشراء التي استُرد مبلغها. وعندما تحذف حسابك، نحذف منها معرّف الحساب.</li>
+    <li><strong>بلاغات المشكلات:</strong> حتى ننتهي من معالجة المشكلة.</li>
+    <li><strong>أخبار TOPIK II:</strong> حتى تلغيها. وقد تحتفظ Google بمعرّف تثبيت التطبيق مدة أطول.</li>
+    <li><strong>إحصاءات الاستخدام:</strong> تُحفظ البيانات المرتبطة بمعرّف التثبيت لمدة تصل إلى 14 شهرًا. <strong>تقارير الأعطال:</strong> 90 يومًا.</li>
+    <li><strong>الإعلانات:</strong> كما هو موضح في سياسة Google.</li>
+    <li><strong>السجلات الموجودة على هاتفك:</strong> حتى تلغي تثبيت التطبيق أو تمسح بياناته. وإذا كان النسخ الاحتياطي مفعّلًا في هاتفك، فقد يحتفظ Android بنسخة في حسابك على Google. يمكنك إدارة ذلك في إعدادات الهاتف.</li>
+  </ul>
+  <h3>خياراتك وحقوقك</h3>
+  <ul>
+    <li><strong>احذف حسابك في KorPass</strong> من داخل التطبيق: في الإعدادات ← الحساب، اضغط على عنوان بريدك الإلكتروني ثم على حذف الحساب. ويمكنك أيضًا حذفه من دون التطبيق كما هو موضح في <a href="https://kysystemstudio.com/korpass/delete-account/" dir="ltr">https://kysystemstudio.com/korpass/delete-account/</a>. وتبقى السجلات الموجودة على هاتفك.</li>
+    <li><strong>غيّر اختيارك بشأن الإعلانات والإحصاءات</strong> من الإعدادات ← خيارات الخصوصية الخاصة بك. يظهر هذا الخيار في الأماكن التي يتطلبه فيها القانون، كما في أوروبا وبعض الولايات الأمريكية. وفي تلك الولايات يمكنك من خلاله رفض استخدام بياناتك للإعلانات المخصّصة.</li>
+    <li><strong>أعد ضبط معرّف الإعلانات أو احذفه</strong>، وأوقف الإشعارات، من إعدادات هاتفك.</li>
+    <li>يمكنك أن تطلب منا نسخة من بياناتك، أو أن نصحّح بياناتك أو نحذفها، ويمكنك الاعتراض على استخدامها. اكتب إلى <a href="mailto:admin@kysystemstudio.com" dir="ltr">admin@kysystemstudio.com</a>. لا تخبرنا الإحصاءات وبلاغات المشكلات بمن أرسلها، لذلك قد لا نتمكن من العثور على ما يخصك منها.</li>
+  </ul>
+  <p>إذا كنت في المنطقة الاقتصادية الأوروبية أو المملكة المتحدة أو سويسرا، فالأسس القانونية هي:</p>
+  <ul>
+    <li><strong>تنفيذ العقد:</strong> بيانات حسابك وعمليات شرائك، لنقدّم لك ما طلبته.</li>
+    <li><strong>موافقتك</strong>، التي يمكنك سحبها في أي وقت: الإحصاءات، وتقارير الأعطال، والإعلانات المخصّصة، وأخبار TOPIK II.</li>
+    <li><strong>مصلحتنا المشروعة</strong> في تصحيح التطبيق وحمايته وتمويله: بلاغات المشكلات، والحماية، والإعلانات غير المخصّصة.</li>
+  </ul>
+  <p>ويمكنك أيضًا تقديم شكوى إلى هيئة حماية البيانات في مكان إقامتك.</p>
+  <h3>العمر</h3>
+  <p>KorPass غير مخصّص لمن هم دون سن 18 عامًا. إذا كنت تعتقد أن شخصًا دون سن 18 عامًا أنشأ حسابًا، فأخبرنا وسنحذف الحساب.</p>
+</section>
+
+<section id="korpass-vi" class="korpass" lang="vi">
+  <h2>KorPass: Chính sách quyền riêng tư</h2>
+  <p>Phần này áp dụng cho KorPass (com.kysystemstudio.topik), ứng dụng luyện thi tiếng Hàn TOPIK do KY System Studio phát hành (tên nhà phát triển trên Google Play là "ggook`s studio"; trong phần này gọi là "chúng tôi"). Phần này mô tả mọi việc KorPass làm với dữ liệu của bạn. Nếu có điểm khác với các phần còn lại của chính sách này thì phần này được ưu tiên áp dụng.</p>
+  <p>KorPass chỉ dành cho người từ 18 tuổi trở lên.</p>
+  <p><strong>Bạn có thể học mà không cần tài khoản.</strong> Khi đó, dữ liệu học tập của bạn được lưu trên điện thoại và không được gửi đến máy chủ của chúng tôi. Phần thống kê sử dụng được mô tả bên dưới vẫn có các kết quả như điểm số.</p>
+  <h3>KorPass gửi những gì và để làm gì</h3>
+  <ul>
+    <li><strong>Tài khoản của bạn, chỉ khi bạn đăng nhập bằng Google.</strong> Máy chủ của chúng tôi lưu tên, ảnh và địa chỉ email của tài khoản Google, một mã tài khoản, ngày tạo tài khoản, cùng dữ liệu học tập của bạn, kể cả dữ liệu có từ trước khi bạn đăng nhập: câu trả lời và thời điểm trả lời, bài thi thử đã hoàn thành, các câu bạn làm sai, lịch sử ôn từ vựng, các ngày đã học, cấp độ mục tiêu và ngày thi. Chúng tôi dùng các dữ liệu này để xác thực khi bạn đăng nhập, lưu tiến độ học và chuyển tiến độ sang điện thoại khác.</li>
+    <li><strong>Gỡ quảng cáo, chỉ khi bạn mua tính năng này.</strong> Google Play xử lý việc thanh toán. Chúng tôi không bao giờ nhận được thông tin thẻ của bạn. Máy chủ của chúng tôi kiểm tra giao dịch mua với Google Play và lưu một mã được tạo từ giao dịch đó, tên sản phẩm, trạng thái hoàn tiền và mã của tài khoản gắn với giao dịch. Chúng tôi dùng các dữ liệu này để gỡ quảng cáo, khôi phục giao dịch mua và nhận biết các giao dịch đã được hoàn tiền. Bạn cần đăng nhập để mua, nên khi đó dữ liệu học tập của bạn cũng được lưu trong tài khoản.</li>
+    <li><strong>Báo cáo lỗi câu hỏi, chỉ khi bạn gửi.</strong> Mỗi báo cáo gồm câu hỏi bị báo lỗi, lý do, nội dung bạn viết, ngôn ngữ và phiên bản của ứng dụng, và thời điểm gửi. Báo cáo không cho biết ai đã gửi. Vui lòng không viết thông tin cá nhân vào đó. Chúng tôi dùng các báo cáo này để sửa câu hỏi.</li>
+    <li><strong>Tin về TOPIK II, chỉ khi bạn yêu cầu.</strong> Firebase Cloud Messaging dùng một mã nhận dạng của bản cài đặt ứng dụng để gửi cho bạn một thông báo bằng ngôn ngữ của ứng dụng khi TOPIK II ra mắt. Bạn có thể hủy nhận thông báo này trong ứng dụng. Lời nhắc học do chính điện thoại của bạn tạo ra, và không có dữ liệu nào được gửi đi cho việc này.</li>
+    <li><strong>Thống kê sử dụng và báo cáo sự cố.</strong> Google Analytics for Firebase và Firebase Crashlytics ghi lại cách ứng dụng được sử dụng: ví dụ, những bài luyện tập và bài thi thử mà bạn đã bắt đầu và hoàn thành, điểm số, ngôn ngữ ứng dụng, cấp độ mục tiêu, việc bạn đã nhập ngày thi hay chưa, việc đăng nhập, giao dịch mua, quảng cáo đã hiển thị, việc một câu hỏi bị báo lỗi và lý do, cùng các lỗi trong ứng dụng. Các dịch vụ này cũng ghi lại một mã nhận dạng của bản cài đặt ứng dụng, loại điện thoại, phiên bản Android và phiên bản ứng dụng, cùng vị trí gần đúng suy ra từ địa chỉ IP. Chúng tôi không đưa tên, địa chỉ email, mã tài khoản của bạn hay nội dung bạn viết trong báo cáo lỗi câu hỏi vào đó. Chúng tôi không dùng mã nhận dạng cho quảng cáo để làm thống kê. Chúng tôi dùng dữ liệu này để cải thiện ứng dụng và sửa lỗi. Tại Khu vực Kinh tế châu Âu, Vương quốc Anh và Thụy Sĩ, dữ liệu này chỉ được thu thập nếu bạn đồng ý. Ứng dụng nhận biết các khu vực này qua cài đặt và mạng của điện thoại, và bằng cách hỏi Google.</li>
+    <li><strong>Quảng cáo.</strong> Khi khởi động, ứng dụng hỏi Google xem có cần xin sự đồng ý của bạn hay không. Để làm việc này, Google nhận địa chỉ IP và thông tin kỹ thuật về ứng dụng và điện thoại, kể cả khi bạn đã gỡ quảng cáo. Để hiển thị quảng cáo, Google AdMob thu thập địa chỉ IP (từ đó có thể ước tính vị trí gần đúng), cách bạn tương tác với ứng dụng và quảng cáo, thông tin kỹ thuật về hoạt động của ứng dụng, và các mã nhận dạng thiết bị như mã nhận dạng cho quảng cáo. Google dùng các dữ liệu này để hiển thị và đo lường quảng cáo, ngăn chặn gian lận, và có thể chia sẻ chúng với các đối tác quảng cáo của Google. Quảng cáo có thể được cá nhân hóa. Tại Khu vực Kinh tế châu Âu, Vương quốc Anh và Thụy Sĩ, chúng tôi xin sự đồng ý của bạn trước. Nếu bạn không đồng ý, quảng cáo vẫn có thể xuất hiện nhưng không được cá nhân hóa. Khi bạn đang đăng nhập bằng tài khoản đã mua tính năng gỡ quảng cáo, KorPass không yêu cầu quảng cáo nào từ Google.</li>
+    <li><strong>Vận hành và bảo vệ dịch vụ.</strong> Khi ứng dụng kết nối với máy chủ của chúng tôi, Google nhận được địa chỉ IP và thông tin kỹ thuật về ứng dụng và điện thoại. Trước khi hiển thị quảng cáo toàn màn hình, ứng dụng còn hỏi Google xem loại quảng cáo này có đang được bật hay không. Khi đó, Google nhận được một mã nhận dạng của bản cài đặt ứng dụng và các thiết lập như ngôn ngữ, quốc gia và múi giờ. Google Play cũng có thể kiểm tra xem yêu cầu có đến từ ứng dụng KorPass chính thức hay không.</li>
+  </ul>
+  <h3>Ai nhận dữ liệu</h3>
+  <p>Máy chủ của chúng tôi và phần thống kê chạy trên Firebase và Google Cloud, nơi Google xử lý dữ liệu thay mặt chúng tôi. Đối với quảng cáo và thanh toán trên Google Play, Google còn xử lý dữ liệu theo chính sách riêng của họ: <a href="https://policies.google.com/privacy" dir="ltr" rel="noopener noreferrer" target="_blank">https://policies.google.com/privacy</a>. Chúng tôi không bán dữ liệu tài khoản hay dữ liệu học tập của bạn, và không dùng chúng cho quảng cáo.</p>
+  <h3>Dữ liệu được lưu ở đâu</h3>
+  <p>Dữ liệu học tập, dữ liệu giao dịch mua và báo cáo lỗi câu hỏi được lưu tại Liên minh châu Âu (Bỉ). Google có thể xử lý các dữ liệu khác, như dữ liệu dùng để đăng nhập (tên, ảnh và địa chỉ email), thống kê và quảng cáo, tại các quốc gia khác, bao gồm Hoa Kỳ. Dữ liệu được mã hóa trong quá trình truyền.</p>
+  <h3>Dữ liệu được lưu trong bao lâu</h3>
+  <ul>
+    <li><strong>Tài khoản và dữ liệu học tập:</strong> cho đến khi bạn xóa tài khoản KorPass. Google giữ địa chỉ IP của các lần đăng nhập trong vài tuần, và có thể giữ bản sao của dữ liệu đăng nhập trong các bản sao lưu của họ tối đa 180 ngày sau khi tài khoản bị xóa.</li>
+    <li><strong>Giao dịch mua:</strong> trong thời gian cần thiết để khôi phục giao dịch mua và nhận biết việc hoàn tiền. Khi bạn xóa tài khoản KorPass, chúng tôi xóa mã tài khoản khỏi dữ liệu này.</li>
+    <li><strong>Báo cáo lỗi câu hỏi:</strong> cho đến khi chúng tôi xử lý xong vấn đề.</li>
+    <li><strong>Tin về TOPIK II:</strong> cho đến khi bạn hủy. Google có thể giữ mã nhận dạng của bản cài đặt ứng dụng lâu hơn.</li>
+    <li><strong>Thống kê sử dụng:</strong> dữ liệu gắn với một bản cài đặt ứng dụng được lưu tối đa 14 tháng. <strong>Báo cáo sự cố:</strong> 90 ngày.</li>
+    <li><strong>Quảng cáo:</strong> theo chính sách của Google.</li>
+    <li><strong>Dữ liệu trên điện thoại của bạn:</strong> cho đến khi bạn gỡ ứng dụng hoặc xóa dữ liệu của ứng dụng. Nếu điện thoại của bạn đang bật tính năng sao lưu, Android có thể giữ một bản sao trong tài khoản Google của bạn. Bạn có thể quản lý việc này trong phần cài đặt của điện thoại.</li>
+  </ul>
+  <h3>Lựa chọn và quyền của bạn</h3>
+  <ul>
+    <li><strong>Xóa tài khoản KorPass</strong> trong ứng dụng: tại Cài đặt → Tài khoản, nhấn vào địa chỉ email của bạn rồi nhấn Xóa tài khoản. Bạn cũng có thể xóa mà không cần cài đặt ứng dụng theo hướng dẫn tại <a href="https://kysystemstudio.com/korpass/delete-account/" dir="ltr">https://kysystemstudio.com/korpass/delete-account/</a>. Dữ liệu trên điện thoại của bạn vẫn được giữ lại.</li>
+    <li><strong>Thay đổi lựa chọn về quảng cáo và thống kê</strong> tại Cài đặt → Lựa chọn về quyền riêng tư. Mục này xuất hiện ở những nơi pháp luật yêu cầu, ví dụ tại châu Âu và một số tiểu bang của Hoa Kỳ. Tại các tiểu bang đó, bạn có thể dùng mục này để từ chối việc dùng dữ liệu của bạn cho quảng cáo được cá nhân hóa.</li>
+    <li><strong>Đặt lại hoặc xóa mã nhận dạng cho quảng cáo</strong> và tắt thông báo trong phần cài đặt của điện thoại.</li>
+    <li>Bạn có thể yêu cầu chúng tôi cung cấp bản sao dữ liệu của bạn, sửa hoặc xóa dữ liệu, và bạn có thể phản đối việc sử dụng dữ liệu. Hãy gửi email đến <a href="mailto:admin@kysystemstudio.com" dir="ltr">admin@kysystemstudio.com</a>. Dữ liệu thống kê và báo cáo lỗi câu hỏi không cho biết người gửi là ai, nên có thể chúng tôi không tìm được dữ liệu của bạn trong đó.</li>
+  </ul>
+  <p>Nếu bạn ở Khu vực Kinh tế châu Âu, Vương quốc Anh hoặc Thụy Sĩ, các cơ sở pháp lý là:</p>
+  <ul>
+    <li><strong>Thực hiện hợp đồng:</strong> dữ liệu tài khoản và dữ liệu giao dịch mua, để cung cấp những gì bạn yêu cầu.</li>
+    <li><strong>Sự đồng ý của bạn</strong>, mà bạn có thể rút lại bất cứ lúc nào: thống kê, báo cáo sự cố, quảng cáo được cá nhân hóa và tin về TOPIK II.</li>
+    <li><strong>Lợi ích hợp pháp của chúng tôi</strong> trong việc sửa lỗi, bảo vệ ứng dụng và bù đắp chi phí vận hành: báo cáo lỗi câu hỏi, bảo mật và quảng cáo không được cá nhân hóa.</li>
+  </ul>
+  <p>Bạn cũng có thể khiếu nại với cơ quan bảo vệ dữ liệu tại nơi bạn sinh sống.</p>
+  <h3>Độ tuổi</h3>
+  <p>KorPass không dành cho người dưới 18 tuổi. Nếu bạn cho rằng có người dưới 18 tuổi đã tạo tài khoản, hãy báo cho chúng tôi và chúng tôi sẽ xóa tài khoản đó.</p>
+</section>
 <!-- policy:end --></div></section>
 <section class="section container">
   <div class="section-head"><h2>Our apps</h2><p>Free on Google Play.</p></div>

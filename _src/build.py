@@ -1779,7 +1779,31 @@ def build_privacy(lang):
 {cards}
   </div>
 </section>"""
-    page(lang, out_path, t["privacy"], t["privacy_desc"], body, translated=False, show_updated=False)
+    page(lang, out_path, t["privacy"], t["privacy_desc"], body, translated=False, show_updated=False,
+         head_extra=KORPASS_STYLE)
+
+
+# Subheadings and right-to-left text (Arabic), only used by the KorPass texts.
+KORPASS_STYLE = """<style>
+.korpass h3 { font-size: 16px; margin: 18px 0 8px; }
+.korpass ol { color: var(--navy-soft); padding-left: 22px; margin-bottom: 10px; }
+.korpass ul { margin-bottom: 10px; }
+.korpass[dir="rtl"] h2 { padding: 0 12px 0 0; border-left: 0; border-right: 4px solid var(--coral); }
+.korpass[dir="rtl"] ul, .korpass[dir="rtl"] ol { padding: 0 22px 0 0; }
+</style>"""
+
+
+def build_korpass_delete():
+    """/korpass/delete-account/: how to delete a KorPass account, the page Google Play asks for. One page in every
+    language of the app and Korean; the text is _src/korpass/delete-account.html. Not in the sitemap."""
+    text = open(os.path.join(ROOT, "_src", "korpass", "delete-account.html"), encoding="utf-8").read()
+    body = f"""<section class="container"><h1 class="page-title">Delete your KorPass account</h1></section>
+<section class="section container"><div class="card policy">
+{text}<p style="margin-top:26px"><a href="/privacy.html#korpass-en">{e(UI['en']['privacy'])}</a> · <a href="/ko/privacy/#korpass" lang="ko">{e(UI['ko']['privacy'])}</a></p>
+</div></section>"""
+    page("en", "korpass/delete-account/", "Delete your KorPass account",
+         "How to delete your KorPass account and the data kept with it, in the app or by email.", body,
+         translated=False, show_updated=False, head_extra=KORPASS_STYLE)
 
 
 def build_go(g):
@@ -1881,6 +1905,7 @@ def main():
     build_404()
     for lang in LANGS:
         build_privacy(lang)
+    build_korpass_delete()
     for g in GAMES:
         build_go(g)
     urls += [privacy_url(lang) for lang in LANGS]
