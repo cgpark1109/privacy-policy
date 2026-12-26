@@ -718,6 +718,43 @@ def learn_apps():
     return f"""<div class="card prose guide"><h2>{e(t['learn_practice'])}</h2><ul>{''.join(items)}</ul></div>"""
 
 
+def article_byline(a, lang):
+    """Last part of the line under an article title: the writer for articles with sources, otherwise the studio."""
+    if not a.get("sources"):
+        return e(STUDIO["name"])
+    return f'<a href="{url(lang, "about/")}" rel="author">{e(UI[lang]["written_by"].format(name=STUDIO["author"]))}</a>'
+
+
+def article_author(a, lang):
+    """Structured data for the writer (see article_byline)."""
+    if not a.get("sources"):
+        return {"@type": "Organization", "name": STUDIO["name"], "url": STUDIO["domain"] + "/"}
+    return {"@type": "Person", "name": STUDIO["author"], "url": STUDIO["domain"] + url(lang, "about/")}
+
+
+def article_dates(a, lang):
+    dates = f'<time datetime="{a["date"]}">{a["date"]}</time>'
+    if a.get("updated") and a["updated"] != a["date"]:
+        label = UI["en"]["last_updated"] if lang == "en" else UI["ko"]["article_updated"]
+        dates += f' · {e(label)} <time datetime="{a["updated"]}">{a["updated"]}</time>'
+    return dates
+
+
+def article_sources(a, lang):
+    """References and "about this article" at the end of an article, from the "sources" list in its metadata:
+    {"title", "by" (publisher), "url", "for" (what it was used for)}."""
+    if not a.get("sources"):
+        return ""
+    t = UI[lang]
+    items = "".join(f'<li><a href="{e(s["url"])}" rel="noopener noreferrer" target="_blank">{e(s["title"])}</a> '
+                    f'<span class="by">{e(s["by"])}</span><small>{e(s["for"])}</small></li>' for s in a["sources"])
+    mail = f'<a href="mailto:{STUDIO["email"]}">{STUDIO["email"]}</a>'
+    return (f'<section class="sources"><h2>{e(t["sources_title"])}</h2><ol>{items}</ol></section>'
+            f'<aside class="about-article"><strong>{e(t["about_article_title"])}</strong>'
+            f'<p>{e(t["about_article"].format(name=STUDIO["author"]))}</p>'
+            f'<p>{e(t["about_article_fix"])} {mail}</p></aside>')
+
+
 def build_learn():
     t = UI["en"]
     for a in ARTICLES:
@@ -755,19 +792,16 @@ def build_learn():
             pager += f'<a class="prev" href="/learn/{prev["slug"]}/"><span>← {e(t["learn_prev"])}</span>{e(prev["title"])}</a>'
         if nxt:
             pager += f'<a class="next" href="/learn/{nxt["slug"]}/"><span>{e(t["learn_next"])} →</span>{e(nxt["title"])}</a>'
-        dates = f'<time datetime="{a["date"]}">{a["date"]}</time>'
-        if a.get("updated") and a["updated"] != a["date"]:
-            dates += f' · {e(t["last_updated"])} <time datetime="{a["updated"]}">{a["updated"]}</time>'
         nav, crumbs_ld = breadcrumbs("en", [(t["learn_title"], "/learn/"),
                                              (t["learn_topic_names"][a["topic"]], f"/learn/#topic-{a['topic']}"),
                                              (a["title"], None)])
         body = f"""<section class="container article-head">
   {nav}
   <h1 class="page-title">{e(a['title'])}</h1>
-  <p class="article-meta">{dates} · {a['minutes']} {e(t['min_read'])} · {e(STUDIO['name'])}</p>
+  <p class="article-meta">{article_dates(a, "en")} · {a['minutes']} {e(t['min_read'])} · {article_byline(a, "en")}</p>
 </section>
 <section class="section container"><article class="card article" lang="en">
-{a['body']}
+{a['body']}{article_sources(a, "en")}
 </article></section>
 <section class="section container"><nav class="pager">{pager}</nav></section>
 {quiz_cta(a["slug"])}{related_section(t["related_learn"], chr(10).join(article_card(x) for x in related([x for x in ARTICLES if x["topic"] == a["topic"]], a)))}
@@ -776,7 +810,7 @@ def build_learn():
               "description": a["description"], "inLanguage": "en",
               "datePublished": a["date"], "dateModified": a.get("updated", a["date"]),
               "mainEntityOfPage": f"{STUDIO['domain']}/learn/{a['slug']}/",
-              "author": {"@type": "Organization", "name": STUDIO["name"], "url": STUDIO["domain"] + "/"},
+              "author": article_author(a, "en"),
               "publisher": {"@type": "Organization", "name": STUDIO["name"],
                             "logo": {"@type": "ImageObject", "url": f"{STUDIO['domain']}/assets/logo-256.png"}}}
         page("en", f"learn/{a['slug']}/", a["title"], a["description"], body, active="learn", translated=False,
@@ -842,10 +876,10 @@ def build_history():
         body = f"""<section class="container article-head">
   {nav}
   <h1 class="page-title">{e(a['title'])}</h1>
-  <p class="article-meta"><time datetime="{a['date']}">{a['date']}</time> · {e(t['read_time_same'].format(n=a['minutes']))} · {e(STUDIO['name'])}</p>
+  <p class="article-meta">{article_dates(a, "ko")} · {e(t['read_time_same'].format(n=a['minutes']))} · {article_byline(a, "ko")}</p>
 </section>
 <section class="section container"><article class="card article">
-{a['body']}
+{a['body']}{article_sources(a, "ko")}
 </article></section>
 <section class="section container"><nav class="pager">{pager}</nav></section>
 {related_section(t["related_history"], chr(10).join(article_card(x, "ko", url("ko", "history/"), "ko") for x in related([x for x in HISTORY if era_of(x) is era], a)))}
@@ -854,7 +888,7 @@ def build_history():
               "description": a["description"], "inLanguage": "ko",
               "datePublished": a["date"], "dateModified": a.get("updated", a["date"]),
               "mainEntityOfPage": f"{STUDIO['domain']}{url('ko', path)}",
-              "author": {"@type": "Organization", "name": STUDIO["name"], "url": STUDIO["domain"] + "/"},
+              "author": article_author(a, "ko"),
               "publisher": {"@type": "Organization", "name": STUDIO["name"],
                             "logo": {"@type": "ImageObject", "url": f"{STUDIO['domain']}/assets/logo-256.png"}}}
         page("ko", path, a["title"], a["description"], body, active="history", translated=False,
@@ -1129,11 +1163,11 @@ def build_japanese():
         body = f"""<section class="container article-head">
   {nav}
   <h1 class="page-title">{e(a['title'])}</h1>
-  <p class="article-meta"><time datetime="{a['date']}">{a['date']}</time> · {e(t['read_time_same'].format(n=a['minutes']))} · {e(STUDIO['name'])}</p>
+  <p class="article-meta">{article_dates(a, "ko")} · {e(t['read_time_same'].format(n=a['minutes']))} · {article_byline(a, "ko")}</p>
 </section>
 <section class="section container"><article class="card article">
 {article_tools(a)}
-{a['body']}
+{a['body']}{article_sources(a, "ko")}
 </article></section>
 <section class="section container">{kana_quiz_card(a["slug"]) if a["topic"] == "kana" else travel_quiz_card(a["slug"])}</section>
 <section class="section container"><nav class="pager">{pager}</nav></section>
@@ -1142,7 +1176,7 @@ def build_japanese():
               "description": a["description"], "inLanguage": "ko",
               "datePublished": a["date"], "dateModified": a.get("updated", a["date"]),
               "mainEntityOfPage": f"{STUDIO['domain']}{url('ko', path)}",
-              "author": {"@type": "Organization", "name": STUDIO["name"], "url": STUDIO["domain"] + "/"},
+              "author": article_author(a, "ko"),
               "publisher": {"@type": "Organization", "name": STUDIO["name"],
                             "logo": {"@type": "ImageObject", "url": f"{STUDIO['domain']}/assets/logo-256.png"}}}
         page("ko", path, a["title"], a["description"], body, active="japanese", translated=False,

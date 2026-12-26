@@ -7,6 +7,7 @@
 STUDIO = {
     "name": "ggook's studio",
     "email": "admin@kysystemstudio.com",
+    "author": "ggook",  # writer shown on articles that list their sources
     "youtube": "https://www.youtube.com/@ggooksstudio",
     "instagram": "https://www.instagram.com/ggooksstudio/",
     "domain": "https://kysystemstudio.com",
@@ -116,6 +117,12 @@ UI = {
         "back_home": "Back to home",
         "rights": "All rights reserved.",
         "last_updated": "Last updated",
+        "written_by": "By {name}",
+        "sources_title": "Sources",
+        "about_article_title": "About this article",
+        "about_article": "Published by {name}, who runs ggook's studio in Seoul. AI tools helped draft the text and look up "
+                         "the sources above. The diagrams and counts were made for this page.",
+        "about_article_fix": "Spotted a mistake? Tell us and we'll check it and correct it:",
         "scan_qr": "Scan with your phone to install",
         "qr_label": "QR code for Google Play",
         "privacy_desc": "How our apps and website handle your data: ads through Google AdMob and AdSense, cookies, visitor statistics, optional online features in Updraft, and how to request data deletion.",
@@ -239,6 +246,13 @@ UI = {
         "back_home": "홈으로",
         "rights": "All rights reserved.",
         "last_updated": "최종 업데이트",
+        "article_updated": "고친 날",
+        "written_by": "글 {name}",
+        "sources_title": "참고 자료",
+        "about_article_title": "이 글에 대하여",
+        "about_article": "서울에서 ggook's studio를 운영하는 {name}의 글입니다. 초안을 쓰고 위의 자료를 찾는 데 AI 도구의 "
+                         "도움을 받았습니다. 그림과 집계는 이 글을 위해 새로 만들었습니다.",
+        "about_article_fix": "틀린 내용을 발견하시면 알려 주세요. 확인해서 바로잡겠습니다.",
         "scan_qr": "휴대폰 카메라로 스캔해서 설치하세요",
         "qr_label": "Google Play QR 코드",
         "privacy_desc": "앱과 웹사이트가 처리하는 정보: Google AdMob·AdSense 광고와 쿠키, 방문 통계, Updraft 온라인 기능(선택 로그인·클라우드 저장·랭킹), 국외 이전, 데이터 삭제 요청.",

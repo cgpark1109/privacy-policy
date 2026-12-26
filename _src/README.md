@@ -82,3 +82,11 @@ English, and whether it belongs to the Korean history deck). The game script and
 and `_src/timeline/extra.css` (appended to the shared web game stylesheet). After changing the look, run
 `node _src/timeline/make_images.js` to redraw `og-image.png` and `apple-touch-icon.png`. When you add history
 articles, add their events to `_src/timeline.py` and update the event counts ("83") in `_src/content.py`.
+
+## Articles with sources
+
+An article (`_src/history/`, `_src/japanese/`, `_src/learn/`) can carry a `"sources"` list in its metadata:
+`{"title", "by", "url", "for"}` (page title, publisher, link, what it was used for). The build then adds the source list, an
+"about this article" box and the writer's name (`STUDIO["author"]`), and names the writer in the structured data. Set
+`"updated"` to the day the text changed. Figures go in `<figure>`; `<ul class="bars">` draws a simple bar list. Only list
+pages that were actually used to check the text.
