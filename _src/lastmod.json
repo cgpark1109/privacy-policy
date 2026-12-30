@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-12-28",
-  "hash": "3bad45420af96b1e75d6061d962ba322b5a2a862"
+  "date": "2026-12-31",
+  "hash": "ab5a0d6f7fb0b3c05697e5798faecdc0d657beec"
  },
  "/about/": {
   "date": "2026-11-30",
@@ -532,12 +532,12 @@
   "hash": "10f2ad66620118af8fa54bc2e3cb74390287412e"
  },
  "/ko/news/": {
-  "date": "2026-12-28",
-  "hash": "e611ef0d0708dc52dca8619ed5ff2a6ce37b9820"
+  "date": "2026-12-31",
+  "hash": "b7315ba1f907d3e201d6227e7758536cd29e0df8"
  },
  "/ko/news/archive/": {
-  "date": "2026-12-28",
-  "hash": "62395e9fe7bdf483fbf1ad75f2fbb1b693e4268b"
+  "date": "2026-12-31",
+  "hash": "f96c0e18fda6bc18239274df2b302cdf8430887f"
  },
  "/ko/play/": {
   "date": "2026-12-05",
@@ -600,8 +600,8 @@
   "hash": "80b74dd58041be297800bc6a1dfb423cbdc0462c"
  },
  "/learn/": {
-  "date": "2026-12-28",
-  "hash": "b76ace4509816fe19de6cabe8b13fa266c53c509"
+  "date": "2026-12-31",
+  "hash": "d7f84ad09f766755fa25742a4039ab97e0c56ea8"
  },
  "/learn/at-a-cafe/": {
   "date": "2026-12-13",
@@ -620,8 +620,8 @@
   "hash": "1a8739abff38f6df6283faf093ad1856e54a22cf"
  },
  "/learn/feelings-and-emotions/": {
-  "date": "2026-12-25",
-  "hash": "794241a50f1aacd6031cfbe6c469c88ba7c38910"
+  "date": "2026-12-31",
+  "hash": "dbba23484752ad28b49b11540d39fb42e9517c76"
  },
  "/learn/future-tense/": {
   "date": "2026-12-25",
@@ -656,8 +656,8 @@
   "hash": "dcc2e576de3cbb96c1e7171c5b3cd2c369033be3"
  },
  "/learn/korean-holidays/": {
-  "date": "2026-12-22",
-  "hash": "7feb77e3cd8ec59ce6ccbaca9c8c5263abc1d62b"
+  "date": "2026-12-31",
+  "hash": "53150eb2815925a511268b2dbee63216ee02d656"
  },
  "/learn/korean-numbers/": {
   "date": "2026-12-04",
@@ -704,8 +704,8 @@
   "hash": "d28b3c7bc965a4593555acef9ee7f087477545c4"
  },
  "/learn/staying-at-a-hotel/": {
-  "date": "2026-12-28",
-  "hash": "005a7016cfec352c9be84b8d65bcf4ca6b26b7ba"
+  "date": "2026-12-31",
+  "hash": "bcfd66106722a95c6152c17ad4e77a8ad175849c"
  },
  "/learn/texting-in-korean/": {
   "date": "2026-12-16",
@@ -723,13 +723,17 @@
   "date": "2026-12-16",
   "hash": "078679fd5cdaaaec5bdea79adcc1c17c69241e25"
  },
+ "/learn/where-is-it/": {
+  "date": "2026-12-31",
+  "hash": "c84561073a0595faae1b441c8b2d17394f1acc65"
+ },
  "/news/": {
-  "date": "2026-12-28",
-  "hash": "e5db1886cf22b93c2e9d892c922d15fc55f8702b"
+  "date": "2026-12-31",
+  "hash": "f2160d3515d879c72b4f5669dc8d23aa19b75c76"
  },
  "/news/archive/": {
-  "date": "2026-12-28",
-  "hash": "45bfcb5eed91727eb7c5552d0a1a52b8d0ea9e05"
+  "date": "2026-12-31",
+  "hash": "406e56ad0cac10337b53f605e52180c167c4e32f"
  },
  "/play/": {
   "date": "2026-11-30",
